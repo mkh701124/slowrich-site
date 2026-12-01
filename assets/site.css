@@ -34,7 +34,7 @@ section{padding:36px 0}h2{color:var(--b);font-size:24px;margin:0 0 6px;line-heig
 .more{color:#b45309;font-weight:700;font-size:14px}.tcard{border-left:4px solid var(--g)}
 .leadbox{background:#fff;border-radius:20px;padding:26px;border:2px solid var(--g);display:grid;gap:16px}.leadbox h2{margin:0}
 .prom{display:grid;gap:10px}.prom div{background:var(--bg);border-radius:12px;padding:12px 16px}
-.pagehead{background:linear-gradient(135deg,#1E3A8A,#2c4fb0);color:#fff;padding:34px 0}.pagehead h1{margin:0;font-size:28px;line-height:1.35}.pagehead p{margin:8px 0 0;opacity:.9}
+.pagehead{background:linear-gradient(135deg,#1E3A8A,#2c4fb0);color:#fff;padding:34px 0}.pagehead h1{margin:0;font-size:28px;line-height:1.35}.pagehead p{margin:8px 0 0;opacity:.9}.pagehead p a{color:#FEF3C7;font-weight:700;text-decoration:underline;text-decoration-color:#F59E0B;text-decoration-thickness:2px;text-underline-offset:.18em}.pagehead p a:focus-visible{outline:2px solid #F59E0B;outline-offset:3px}
 .crumb{font-size:13px;opacity:.85;margin-bottom:8px}.crumb a{color:#fff}
 article.prose,.prose{background:#fff;border-radius:16px;padding:24px 20px;margin-top:-20px;position:relative;box-shadow:0 2px 10px rgba(30,58,138,.06)}
 .prose h2{font-size:21px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--g)}.prose h2:first-child{margin-top:0}
