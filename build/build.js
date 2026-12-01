@@ -7,6 +7,8 @@ global.window={};require('./glossary-data.js');const G=window.GLOSSARY;
 const ARTS=require('./articles.js');
 const NOTES=require('./notes.js');
 const {termBilingual,termMetaDescription}=require('./term-bilingual.js');
+const {termLedeHtml,assertUniqueTermLinks}=require('./term-lede.js');
+const {assertBuiltDividendPages}=require('./term-lede.test.js');
 require('./save-to-18.test.js');
 require('./goal-1m.test.js');
 const noteSlugOk=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;const noteSeen=new Set();
@@ -286,11 +288,17 @@ for(const t of G.terms){const c=C[t.category];const rel=(t.related||[]).filter(i
  const bi=termBilingual(t);
  const title=termSeoTitle(t,bi);
  const desc=termSeoDesc(t,bi);
- const lede=bi?`${esc(bi.line)}。${esc(t.plain)}`:esc(t.plain);
+ // 有 lede 才改導語；沒填仍是「中文 英文：English。plain」。H1、一句話白話、JSON-LD 仍用 plain。
+ const lede=termLedeHtml(t,bi,id=>slug[id]||'');
  const noteHtml=termFurtherReading(t);
- out.push(page({p:`terms/${slug[t.id]}/`,type:'article',title,desc,jsonLd:definedTermLd(t,termUrl,bi),body:head(`${esc(t.name)} <span style="font-size:.55em;opacity:.8">${esc(t.aliases.join('・'))}</span>`,lede,`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}terms/">股票新手翻譯器</a> › ${esc(c.name)}</div>`)+`<div class="w narrow"><article class="prose"><dl class="term">
+ const linkPaths=lede.paths.slice();
+ if(noteHtml)linkPaths.push('/notes/'+String(t.note).trim()+'/');
+ for(const id of rel)linkPaths.push('/terms/'+slug[id]+'/');
+ assertUniqueTermLinks(t.id,linkPaths);
+ out.push(page({p:`terms/${slug[t.id]}/`,type:'article',title,desc,cssVer:lede.custom?'7':'6',jsonLd:definedTermLd(t,termUrl,bi),body:head(`${esc(t.name)} <span style="font-size:.55em;opacity:.8">${esc(t.aliases.join('・'))}</span>`,lede.html,`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}terms/">股票新手翻譯器</a> › ${esc(c.name)}</div>`)+`<div class="w narrow"><article class="prose"><dl class="term">
 <dt>一句話白話</dt><dd>${esc(t.plain)}</dd><dt>舉個例子</dt><dd><div class="ex" style="margin:4px 0">${esc(t.example)}</div></dd><dt>怎麼算</dt><dd>${esc(t.formula)}</dd><dt>代表什麼</dt><dd>${esc(t.meaning)}</dd><dt>常見誤解</dt><dd>${esc(t.myth)}</dd><dt>怎麼判斷</dt><dd>${esc(t.judgement)}</dd></dl>
 ${noteHtml}${rel.length?`<h2>相關名詞</h2><div class="chips">${rel.map(id=>`<a href="{R}terms/${slug[id]}/">${esc(T[id].name)}</a>`).join('')}</div>`:''}<div class="warn">⚠️ 名詞解釋為簡化說明，僅供教育參考，非投資建議。</div><p style="margin-top:18px"><a href="{R}terms/">← 回股票新手翻譯器</a></p></article></div>`}));}
+assertBuiltDividendPages(ROOT);
 // ABOUT / PRIVACY / DISCLAIMER
 const prose=(h,s,b)=>head(h,s)+`<div class="w narrow"><article class="prose">${b}</article></div>`;
 out.push(page({p:'about/',title:'關於慢慢變有錢',desc:'慢慢變有錢是給投資新手的白話筆記，不報明牌、不帶單、不給買賣建議。',body:prose('關於慢慢變有錢','投資不用急，慢慢變有錢就好。',`
