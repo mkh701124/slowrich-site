@@ -316,4 +316,114 @@ ${'EX2'}
 <figcaption>重點整理，不是推薦。持股比重資料日 2026/11/13，元大投信。</figcaption>
 </figure>
 <p>來源：元大投信 0056 基本資訊與持股比重（資料日 2026/11/13）、證交所 ETF e添富 0056 商品頁、臺灣指數公司臺灣高股息指數基本規則 V4.1 與定審公告（2022/12/02、2026/06/05）、證交所 2025/10/01 基本規則更新說明、證交所 e添富〈收益平準金對ETF之功用〉。</p>`},
+{slug:'etf-rebalance-1201',igUrl:'',n:15,cat:'觀念',title:'ETF 為什麼要換股？',desc:'指數型 ETF 照名單買股票。0050、006208 追蹤臺灣 50 指數，3、6、9、12 月審核；這次 12/4 收盤後公布、12/18 收盤後生效。持有人不用自己買賣。',coverAlt:'封面：ETF 為什麼要換股？指數名單每季檢查一次。深藍與金色說明圖，僅供教育參考，非投資建議。',w:1080,h:1350,terms:['t40','t12','t44'],body:`
+<figure class="fig">
+<div class="facts" role="img" aria-label="指數型 ETF 照指數名單買。市值排名會變，所以名單要更新。臺灣 50 指數每季審核，在 3、6、9、12 月。持有人不用自己買賣成分股。">
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.4" fill="currentColor"/></svg></span><span class="k">怎麼買</span><span class="v">照指數名單</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16l5-6 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="k">為什麼換</span><span class="v">市值排名會變</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="k">多久審</span><span class="v">3、6、9、12 月</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 19c.8-2.6 3-4 6-4s5.2 1.4 6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="k">持有人</span><span class="v">不用自己買賣</span></div>
+</div>
+<figcaption>觀念整理。0050、006208 追蹤富時臺灣證交所臺灣 50 指數。來源：指數基本規則、0050 簡式公開說明書。</figcaption>
+</figure>
+<h2>指數型 ETF，是照名單買</h2>
+<p>指數型 ETF 的工作，是盡量照著一份名單買股票。這份名單叫指數。經理人不是每天自由選股，而是讓持股跟著名單與權重走。還不確定 ETF 是什麼，可以先看<a href="{R}learn/what-is-etf/">ETF 是什麼</a>。</p>
+<p>0050（元大台灣卓越50）和 006208（富邦台 50）追的是同一條指數：富時臺灣證券交易所臺灣 50 指數，簡稱臺灣 50 指數。它從證交所上市股票裡，挑總市值最大的 50 家。<a href="{R}terms/market-capitalization/">市值</a>就是市場用現在的股價，給整家公司股票的總價值。</p>
+<figure class="fig">
+<div class="flow" role="img" aria-label="公司市值排名變了，指數更新名單。ETF 照新名單調整持股。持有人不用自己買賣成分股。">
+<div class="flow-row">
+<div class="step"><small>市值會變</small><b>排名改了</b><span>不再是原來的<br>前 50 大</span></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="step"><small>指數</small><b>更新名單</b><span>每季審一次</span></div>
+</div>
+<div class="flow-row" style="margin-top:8px">
+<div class="step"><small>ETF</small><b>照名單換</b><span>跟著指數走</span></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="step after"><small>持有人</small><b>不用自己買</b><span>單位數不會<br>因此增減</span></div>
+</div>
+<p class="same">換股是在追蹤指數，不是在報明牌</p>
+</div>
+<figcaption>名單更新流程。來源：富時臺灣證交所臺灣指數系列基本規則；0050 簡式公開說明書。</figcaption>
+</figure>
+<h2>市值會變，名單就要更新</h2>
+<p>公司市值會因為股價、股本變化而升降，排名不會永遠一樣。指數若不及時更新名單和權重，就不再代表「現在的前 50 大」。ETF 若也不跟著調，就會跟指數愈差愈遠。</p>
+<p>所以換股的主因是追蹤指數，不是投信覺得哪一檔會漲才換進、哪一檔跌了才換出。被換出，也不等於那家公司一定出了問題。常常只是市值排名被其他公司超車，或掉出下面這套緩衝區。</p>
+<h2>0050、006208 每季審一次</h2>
+<p>這條指數由臺灣證券交易所和富時（FTSE）一起編。富時負責定期審核，並公布納入、剔除和權重；證交所負責交易日盤中的即時計算。決定換誰的，不是某一家投信自己的心情。</p>
+<p>審核一年四次，在 3、6、9、12 月。3 月那一次同時是年度審核，會多做流動性檢驗。規則是：用生效日前四週那個週一的收盤資料來審；結果在該月第一個星期五收盤後公布；變動在該月第三個星期五收盤後生效，下週一開始用新名單。</p>
+<p>依這套規則，2026 年 12 月就是：12 月 4 日（星期五）收盤後公布，12 月 18 日（星期五）收盤後生效，12 月 21 日（星期一）起用新名單。這是規則推算出來的日期，最終仍以指數公司公告為準。寫這篇的時候（2026 年 12 月 1 日），12 月的正式納入、剔除名單還沒有公告，這裡也不猜是哪些公司。</p>
+<figure class="fig">
+<ol class="timeline" role="img" aria-label="每季在 3、6、9、12 月審核。2026 年 12 月：12 月 4 日收盤後公布，12 月 18 日收盤後生效，12 月 21 日起用新名單。">
+<li><b>3、6、9、12 月</b><span>每季審核一次</span></li>
+<li><b>12/4（五）</b><span>收盤後公布結果</span></li>
+<li><b>12/18（五）</b><span>收盤後生效</span></li>
+<li><b>12/21（一）</b><span>開始用新名單</span></li>
+</ol>
+<figcaption>2026 年 12 月日期依基本規則推算（該月第一個星期五收盤後公布、第三個星期五收盤後實施）。截至 2026/12/1，正式名單尚未公告。來源：基本規則 v5.2（2026 年 8 月）。</figcaption>
+</figure>
+<h2>緩衝區：前 40 才進，61 名以後才出</h2>
+<p>合格股票按總市值排名。另外還有公眾流通量、流動性等門檻。新手最容易搞錯的是緩衝區：還沒在名單裡的公司，要升到第 40 名或以上，這次定期審核才納入；已經在名單裡的，要掉到第 61 名或以下，才會被剔除。第 41 名到第 60 名是緩衝帶。在名單裡的通常留著；還沒進來的，就算排進前 50，也不會只因為「剛好第 50 名」就被強制納入。</p>
+<figure class="fig">
+<div class="bars" role="img" aria-label="緩衝區：升到第 40 名或以上才納入。第 41 到 60 名是緩衝帶。掉到第 61 名或以下才剔除。">
+<div class="row"><span class="name">前 40 名</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">才納入</span></div>
+<div class="row is-ref"><span class="name">第 41–60</span><span class="track"><span class="fill" style="width:50%"></span></span><span class="num">緩衝帶</span></div>
+<div class="row"><span class="name">61 名以後</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="num">才剔除</span></div>
+</div>
+<figcaption>長條只表示規則分帶，不是持股比重。排名看的是總市值。來源：基本規則第 6.3 節。</figcaption>
+</figure>
+<p>指數固定 50 檔。若這次該納入的家數和該剔除的家數不一樣，會再依排名補到數目相同。所以「進了前 50」不等於「0050 一定會買進」。</p>
+<p>可以把它想成學校每季公布一份 50 人名單，名次看的是市值。沒在名單上的人，要擠進前 40 才會被寫進去；已經在名單上的人，要掉到 61 名以後才會被劃掉，免得邊緣名次每季進出。0050、006208 像必須照這份名單裝東西的書包。換東西的是投信，不是持有人。</p>
+<h2>11/30 尾盤那一筆，不是 0050 換股</h2>
+<p>2026 年 11 月 30 日尾盤成交突然變大，對上的是另一套名單。MSCI 這次的官方名稱是 November 2026 Index Review，11 月 11 日公布，11 月 30 日收盤後生效。現行做法是在 2、5、8、11 月審核，所以新聞常稱它季度調整。它和臺灣 50 不是同一條指數，也不會因此改寫 0050、006208 的<a href="{R}terms/constituents/">成分股</a>。</p>
+<figure class="fig">
+<div class="facts" role="img" aria-label="2026 年 11 月 30 日加權指數收 41119.55，漲 1811.47 點。尾盤 13 點 30 分這一筆成交差額 2714.66 億元。對上的是 MSCI，不是 0050。">
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 14l3-3 2 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="k">11/30 收盤</span><span class="v">41,119.55</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V6M7 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="k">漲跌</span><span class="v"><span class="fv-up">+1,811.47 點</span></span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="k">尾盤這一筆</span><span class="v">2,714.66 億</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="5" width="7" height="14" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="k">對上的名單</span><span class="v">MSCI，不是 0050</span></div>
+</div>
+<figcaption>收盤與漲跌點：證交所每日市場成交資訊，2026/11/30。尾盤差額：同日每 5 秒統計，13:30:00 減 13:29:55。</figcaption>
+</figure>
+<figure class="fig">
+<div class="bars" role="img" aria-label="13 點 29 分 55 秒累積成交 7241.31 億元，13 點 30 分累積 9955.97 億元，最後一筆差額 2714.66 億元。">
+<div class="row"><span class="name">13:29:55</span><span class="track"><span class="fill" style="width:72.73%"></span></span><span class="num">7,241.31 億</span></div>
+<div class="row"><span class="name">13:30:00</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">9,955.97 億</span></div>
+<div class="row is-ref"><span class="name">最後一筆</span><span class="track"><span class="fill" style="width:27.27%"></span></span><span class="num">2,714.66 億</span></div>
+</div>
+<figcaption>證交所每 5 秒委託成交統計，2026/11/30。欄位單位是百萬元，這裡換成億元。長條以 13:30:00 的累積金額為 100%。</figcaption>
+</figure>
+<figure class="fig">
+<div class="stack" role="img" aria-label="5 秒統計當日累積 9955.97 億元裡，13 點 30 分這一筆 2714.66 億元，約占 27.27%。">
+<div class="stack-bar"><i class="a" style="width:72.73%"></i><i class="b" style="width:27.27%"></i></div>
+<ul class="stack-key"><li>先前累積 72.73%</li><li class="b">最後一筆 27.27%</li></ul>
+</div>
+<figcaption>占的是這份 5 秒統計的當日累積 9,955.97 億元，不是下面那份每日成交金額。來源：證交所，2026/11/30。</figcaption>
+</figure>
+<p>媒體常把這一筆寫成約 2,714 億元。證交所兩筆累積相減是 271,466 百萬元，也就是 2,714.66 億元。時間點對得上 MSCI 生效，但這份統計看不出是誰下的單，不能說這 2,714.66 億元全部都是被動基金在換股。</p>
+<p>同一天，發行量加權股價指數收在 41,119.55，漲 1,811.47 點。每日市場成交資訊裡的成交金額是 1,044,432,522,234 元（約 10,444.33 億元），口徑含大盤、零股、盤後定價和鉅額，不含拍賣、標購。它和 5 秒統計的 9,955.97 億元不是同一把尺，不能拿來和 2,714.66 億元直接相減。</p>
+<figure class="fig">
+<table class="t">
+<thead><tr><th></th><th>0050／006208 換股</th><th>11/30 的 MSCI 調整</th></tr></thead>
+<tbody>
+<tr><td>追蹤什麼</td><td>富時臺灣證交所臺灣 50 指數</td><td>MSCI 自己的指數</td></tr>
+<tr><td>誰編</td><td>證交所與富時合編</td><td>MSCI</td></tr>
+<tr><td>這次時程</td><td>12/4 收盤後公布，12/18 收盤後生效</td><td>11/11 公布，11/30 收盤後已生效</td></tr>
+<tr><td>會改另一套嗎</td><td>不會因為 MSCI 調整就自動換股</td><td>不會自動改寫臺灣 50 的成分</td></tr>
+</tbody>
+</table>
+<figcaption>兩套名單、兩套時程。MSCI 新聞稿標題為 November 2026 Index Review。臺灣 50 的 12 月日期依基本規則推算。查閱日 2026/12/1。</figcaption>
+</figure>
+<h2>持有人要自己買賣嗎</h2>
+<p>不用。換股由投信照指數執行。你持有的單位數，不會因為基金把一家公司換成另一家，就自動變多或變少。買賣成本由基金承擔，反映在淨值裡。要核對的是自己手上的 ETF 追蹤哪一條指數，不要把 MSCI 的新聞當成 0050 明天就要換股。</p>
+<p>0050 怎麼選這 50 家、為什麼不是每家各拿一樣的比重，可以看<a href="{R}learn/0050-intro/">0050 從 2003 走到今天</a>。</p>
+<figure class="fig">
+<div class="facts" role="img" aria-label="重點：照指數名單買。市值變了名單要更新。擠進前 40 名才納入，掉到 61 名以後才剔除。持有人不用自己買賣。">
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.4" fill="currentColor"/></svg></span><span class="v">① 照指數名單買，不是經理人每天挑</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16l5-6 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="v">② 市值會變，名單不更新就不再是前 50 大</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="v">③ 前 40 名才納入，61 名以後才剔除</span></div>
+<div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 19c.8-2.6 3-4 6-4s5.2 1.4 6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="v">④ 換股時，持有人不用自己買賣</span></div>
+</div>
+<figcaption>重點整理，不是買賣建議。緩衝規則見基本規則第 6.3 節。</figcaption>
+</figure>
+<p>名單會更新，是指數在維修，不是一張明牌。被納入不代表一定會漲。僅供教育參考，非投資建議。</p>`},
 ];
