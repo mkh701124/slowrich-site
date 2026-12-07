@@ -14,7 +14,7 @@ require('./goal-1m.test.js');
 const noteSlugOk=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;const noteSeen=new Set();
 for(const n of NOTES){if(!noteSlugOk.test(n.slug)||noteSeen.has(n.slug))throw new Error('note slug 須為 ASCII kebab-case 且不可重複：'+n.slug);noteSeen.add(n.slug);if(!fs.existsSync(path.join(ROOT,'notes',n.slug,'cover.png')))throw new Error('缺少筆記封面：notes/'+n.slug+'/cover.png');}
 // 與 /learn/ 重複、已從 build/notes.js 移除的舊網址。GitHub Pages 沒有 301，只留 meta refresh 殘頁。
-const NOTE_REDIRECTS=['before-you-invest-3-things','10-terms-for-financial-news','dca-vs-lump-sum','what-is-a-stock','compound-interest','5-beginner-mistakes','what-is-etf','open-brokerage-account','5-questions-before-investing','twd-fx-outflow','national-security-fund-what','berkshire-q3-buyback','0050-intro','0056-intro','etf-rebalance-1201'];
+const NOTE_REDIRECTS=['before-you-invest-3-things','10-terms-for-financial-news','dca-vs-lump-sum','what-is-a-stock','compound-interest','5-beginner-mistakes','what-is-etf','open-brokerage-account','5-questions-before-investing','twd-fx-outflow','national-security-fund-what','berkshire-q3-buyback','0050-intro','0056-intro','etf-rebalance-1201','us-23h-trading'];
 const artBySlug=Object.fromEntries(ARTS.map(a=>[a.slug,a]));
 const familyApi=require('./family.js');
 for(const s of NOTE_REDIRECTS){
@@ -246,11 +246,11 @@ ARTS.forEach((a,i)=>{const rel=a.terms.length?`<h2>相關名詞</h2><div class="
  const nav=`<p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px">${i>0?`<a href="{R}learn/${ARTS[i-1].slug}/">← ${esc(ARTS[i-1].title)}</a>`:'<span></span>'}${i<ARTS.length-1?`<a href="{R}learn/${ARTS[i+1].slug}/">${esc(ARTS[i+1].title)} →</a>`:''}</p>`;
  const learnUrl=SITE_URL+'/learn/'+a.slug+'/';
  const cover=learnCover(a);
- out.push(page({p:`learn/${a.slug}/`,type:'article',title:a.title,desc:a.desc,image:cover.image,cssVer:'10',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
+ out.push(page({p:`learn/${a.slug}/`,type:'article',title:a.title,desc:a.desc,image:cover.image,cssVer:'11',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
 // NOTES（IG 短文；/learn/ 課程文保持不變）
 // 筆記列表只交叉連結既有 /learn/ 文章（NOTE_REDIRECTS），不寫回 build/notes.js、也不當權威筆記頁。
-// etf-rebalance-1201 是新寫的入門文，只留 /notes/ 轉址，不進「新手入門也有這些」。
-const LEARN_CROSS_SLUGS=NOTE_REDIRECTS.filter(s=>s!=='etf-rebalance-1201');
+// etf-rebalance-1201、us-23h-trading 是新寫的入門文，只留 /notes/ 轉址，不進「新手入門也有這些」。
+const LEARN_CROSS_SLUGS=NOTE_REDIRECTS.filter(s=>s!=='etf-rebalance-1201'&&s!=='us-23h-trading');
 const learnCrossLinks=LEARN_CROSS_SLUGS.map(s=>artCard(artBySlug[s])).join('');
 out.push(page({p:'notes/',title:'投資新手筆記｜ETF、存錢與財經新聞白話',desc:'把 IG 圖文寫成可以慢慢讀的短文。數字若出現，都是假設例子，僅供教育參考，非投資建議。',body:head('投資新手筆記','把 IG 圖文寫成可以慢慢讀的短文。觀念為主，不報明牌。')+`<section><div class="w"><div class="grid g3">${NOTES.map(noteTile).join('')}</div></div></section>`+`<section style="padding-top:0"><div class="w"><h2>新手入門也有這些</h2><p class="sub">這幾篇完整版在新手入門，點進去讀——避免與筆記重複。</p><div class="grid g3">${learnCrossLinks}</div><p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}learn/">看全部新手入門 →</a></p></div></section>`}));
 // 相關筆記只加在 /notes/<slug>/ 正文頁。候選＝build/notes.js（陣列前面＝較新）。
@@ -433,11 +433,27 @@ fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap:
   const cross=notesIdx.split('新手入門也有這些')[1]||'';
   if(cross.includes('pe-english'))throw new Error('新手入門也有這些不該出現 pe-english');
   if(cross.includes('etf-rebalance-1201'))throw new Error('新手入門也有這些不該出現 etf-rebalance-1201');
+  if(cross.includes('us-23h-trading'))throw new Error('新手入門也有這些不該出現 us-23h-trading');
   const rebal=fs.readFileSync(path.join(ROOT,'learn/etf-rebalance-1201/index.html'),'utf8');
   if(!rebal.includes('learn/etf-rebalance-1201/cover.png')||!rebal.includes('僅供教育參考，非投資建議'))throw new Error('換股文缺封面或免責');
   if(!fs.existsSync(path.join(ROOT,'learn/etf-rebalance-1201/cover.png')))throw new Error('換股文缺封面檔');
   const redir=fs.readFileSync(path.join(ROOT,'notes/etf-rebalance-1201/index.html'),'utf8');
   if(!redir.includes('http-equiv="refresh"')||!redir.includes('/learn/etf-rebalance-1201/'))throw new Error('notes 轉址頁應導向 learn');
+  const night=fs.readFileSync(path.join(ROOT,'learn/us-23h-trading/index.html'),'utf8');
+  if(!night.includes('learn/us-23h-trading/cover.png')||!night.includes('僅供教育參考，非投資建議'))throw new Error('23 小時文缺封面或免責');
+  if(!night.includes('資料日 2026/12/07')||!night.includes('10:00–17:00')||!night.includes('17:00–22:30')||!night.includes('22:30–隔日 05:00')||!night.includes('隔日 05:00–09:00')||!night.includes('09:00–10:00'))throw new Error('23 小時文缺時段或資料日');
+  if(!night.includes('夏令')||!night.includes('提早 1 小時'))throw new Error('23 小時文缺夏令說明');
+  for(const href of ['../../terms/trading-volume/','../../learn/what-is-etf/','../../learn/what-is-a-stock/','../../learn/open-brokerage-account/','../../notes/us-stocks-1109/']){
+    if(!night.includes('href="'+href+'"'))throw new Error('23 小時文缺內鏈：'+href);
+  }
+  for(const banned of ['中信','康和','兆豐','群益','富邦','元大','國泰','輝達','台積電']){
+    if(night.includes(banned))throw new Error('23 小時文不該點名：'+banned);
+  }
+  if(!fs.existsSync(path.join(ROOT,'learn/us-23h-trading/cover.png')))throw new Error('23 小時文缺封面檔');
+  const nightRedir=fs.readFileSync(path.join(ROOT,'notes/us-23h-trading/index.html'),'utf8');
+  if(!nightRedir.includes('http-equiv="refresh"')||!nightRedir.includes('/learn/us-23h-trading/'))throw new Error('notes 轉址頁應導向 23 小時文');
+  if(!all.includes('learn/us-23h-trading/')||all.includes('notes/us-23h-trading/'))throw new Error('sitemap 的 23 小時網址不對');
+  if(fs.readFileSync(path.join(ROOT,'build/notes.js'),'utf8').includes('us-23h-trading'))throw new Error('23 小時文不該寫進 notes.js');
 }
 const skippedBi=G.terms.filter(t=>!termBilingual(t));
 console.log('pages',all.length,'terms',G.terms.length,'articles',ARTS.length,'notes',NOTES.length);
