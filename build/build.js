@@ -9,6 +9,8 @@ const NOTES=require('./notes.js');
 const {termBilingual,termMetaDescription}=require('./term-bilingual.js');
 const {termLedeHtml,assertUniqueTermLinks}=require('./term-lede.js');
 const {assertBuiltDividendPages}=require('./term-lede.test.js');
+const {learnHeadTitle,learnHeadDesc}=require('./learn-seo.js');
+const {assertBuiltLearnSeo}=require('./learn-seo.test.js');
 require('./save-to-18.test.js');
 require('./goal-1m.test.js');
 const noteSlugOk=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;const noteSeen=new Set();
@@ -246,7 +248,8 @@ ARTS.forEach((a,i)=>{const rel=a.terms.length?`<h2>相關名詞</h2><div class="
  const nav=`<p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px">${i>0?`<a href="{R}learn/${ARTS[i-1].slug}/">← ${esc(ARTS[i-1].title)}</a>`:'<span></span>'}${i<ARTS.length-1?`<a href="{R}learn/${ARTS[i+1].slug}/">${esc(ARTS[i+1].title)} →</a>`:''}</p>`;
  const learnUrl=SITE_URL+'/learn/'+a.slug+'/';
  const cover=learnCover(a);
- out.push(page({p:`learn/${a.slug}/`,type:'article',title:a.title,desc:a.desc,image:cover.image,cssVer:'11',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
+ // 入門可選 seoTitle／seoDesc：只進 <title>、meta description、og。H1、頁首描述、JSON-LD、列表卡、封面 alt 仍用 title／desc。
+ out.push(page({p:`learn/${a.slug}/`,type:'article',title:learnHeadTitle(a),desc:learnHeadDesc(a),image:cover.image,cssVer:'11',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
 // NOTES（IG 短文；/learn/ 課程文保持不變）
 // 筆記列表只交叉連結既有 /learn/ 文章（NOTE_REDIRECTS），不寫回 build/notes.js、也不當權威筆記頁。
 // etf-rebalance-1201、us-23h-trading 是新寫的入門文，只留 /notes/ 轉址，不進「新手入門也有這些」。
@@ -300,7 +303,7 @@ for(const t of G.terms){const c=C[t.category];const rel=(t.related||[]).filter(i
  const title=termSeoTitle(t,bi);
  const desc=termSeoDesc(t,bi);
  // 有 lede 才改導語；沒填仍是「中文 英文：English。plain」。H1、一句話白話、JSON-LD 仍用 plain。
- const lede=termLedeHtml(t,bi,id=>slug[id]||'');
+ const lede=termLedeHtml(t,bi,id=>slug[id]||'',s=>!!artBySlug[s]);
  const noteHtml=termFurtherReading(t);
  const linkPaths=lede.paths.slice();
  if(noteHtml)linkPaths.push('/notes/'+String(t.note).trim()+'/');
@@ -382,6 +385,7 @@ function lastmodFor(p){
   return BUILD_DAY;
 }
 const all=[...out.filter(p=>p!=='404/'),'lead/','lead/oneperson/'];
+if(all.length!==124)throw new Error('sitemap 頁數應為 124，實際 '+all.length);
 for(const must of ['family/','family/open-child-account/','family/etf-types/','family/save-to-18/','tools/','calculators/']){if(!all.includes(must))throw new Error('sitemap 缺少 '+must);}
 if(all.includes('learn/etf-types/'))throw new Error('sitemap 不該有 learn/etf-types/');
 if(all.includes('recommend/'))throw new Error('sitemap 不該有 recommend/');
@@ -454,6 +458,7 @@ fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap:
   if(!nightRedir.includes('http-equiv="refresh"')||!nightRedir.includes('/learn/us-23h-trading/'))throw new Error('notes 轉址頁應導向 23 小時文');
   if(!all.includes('learn/us-23h-trading/')||all.includes('notes/us-23h-trading/'))throw new Error('sitemap 的 23 小時網址不對');
   if(fs.readFileSync(path.join(ROOT,'build/notes.js'),'utf8').includes('us-23h-trading'))throw new Error('23 小時文不該寫進 notes.js');
+  assertBuiltLearnSeo(ROOT, ARTS);
 }
 const skippedBi=G.terms.filter(t=>!termBilingual(t));
 console.log('pages',all.length,'terms',G.terms.length,'articles',ARTS.length,'notes',NOTES.length);

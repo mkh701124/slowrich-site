@@ -99,7 +99,8 @@ ${'EX2'}
 <p>圖上有人稱之為史上最大單季回購，這季約 94 億的數字對得上財報；這說的是單季，不是全年。更重要的是時間：這筆錢花在 7 到 9 月，不是 11 月初股市大跌之後才出手。美聯社寫到，A 股後來漲過大約 87.8 萬美元之後，回購很可能又停了。股價變高，就不一定還符合「低於內在價值」才能買的條件。</p>
 <p>聽這則新聞，可以先記住：回購代表當時經營階層覺得自家股票便宜，不是保證之後會漲，更不是現在該跟單的訊號。財報數字和股價不一定同向，可以再看<a href="{R}notes/intel-guidance-earnings/">英特爾財測為何股價反而大跌</a>；大跌時新聞變多，也可以回顧<a href="{R}notes/pullback-correction-bear/">回檔、修正和熊市差在哪</a>。</p>
 <p>剛開始接觸投資的話，可以先<a href="{R}lead/">免費領取《投資新手入門清單》</a>。</p>`},
-{slug:'0050-intro',n:13,cat:'名詞',title:'台灣第一檔 ETF：0050 從 2003 走到今天，規模約 2.56 兆',desc:'0050 是台灣第一檔上市 ETF，追蹤臺灣50指數。白話看懂它怎麼選股、為什麼不是 50 家平均持有、2025 年「1 拆 4」是什麼，以及費用怎麼算。',coverAlt:'台灣第一檔 ETF：0050 從 2003 走到今天，規模約 2.56 兆（台灣 ETF 規模排名 ①）',terms:['t40','t12'],body:`
+{slug:'0050-intro',n:13,cat:'名詞',title:'台灣第一檔 ETF：0050 從 2003 走到今天，規模約 2.56 兆',desc:'0050 是台灣第一檔上市 ETF，追蹤臺灣50指數。白話看懂它怎麼選股、為什麼不是 50 家平均持有、2025 年「1 拆 4」是什麼，以及費用怎麼算。',seoTitle:'0050 英文名稱：Yuanta/P-shares Taiwan Top 50 ETF',seoDesc:'0050 英文是 Yuanta/P-shares Taiwan Top 50 ETF（元大台灣50），追蹤 FTSE TWSE Taiwan 50 Index。白話看懂它怎麼選股、1 拆 4 和費用。',coverAlt:'台灣第一檔 ETF：0050 從 2003 走到今天，規模約 2.56 兆（台灣 ETF 規模排名 ①）',terms:['t40','t12'],body:`
+<p>0050 英文是 Yuanta/P-shares Taiwan Top 50 ETF（中文簡稱元大台灣50，基金全名元大台灣卓越50證券投資信託基金），追蹤的指數是 FTSE TWSE Taiwan 50 Index（臺灣50指數）。0050 是 ETF，臺灣50指數是它追蹤的指數，兩個不是同一個東西。</p>
 <figure class="fig">
 <div class="facts" role="img" aria-label="追蹤臺灣50指數，成分 50 檔，定期調整 3、6、9、12 月，規模約 2.56 兆元，受益人次 395 萬 6,621 人">
 <div class="fact"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="k">追蹤</span><span class="v">「臺灣50指數」</span></div>
@@ -110,6 +111,34 @@ ${'EX2'}
 </div>
 <figcaption>資料日 2026/11/13，元大投信、證交所 ETF e添富。</figcaption>
 </figure>
+<h2>0050 的中英文名稱對照</h2>
+<figure class="fig">
+<div class="facts" role="img" aria-label="中文簡稱元大台灣50。基金全名元大台灣卓越50證券投資信託基金。英文名稱 Yuanta/P-shares Taiwan Top 50 ETF。標的指數臺灣50指數，英文 FTSE TWSE Taiwan 50 Index。代號 0050。">
+<div class="fact"><span class="k">中文簡稱</span><span class="v">元大台灣50</span><span class="k">證交所 ETF e添富「證券簡稱」。2026/12/08 查。</span></div>
+<div class="fact"><span class="k">基金全名</span><span class="v">元大台灣卓越50證券投資信託基金</span><span class="k">證交所 ETF e添富、元大投信基本資訊頁。2026/12/08 查。</span></div>
+<div class="fact" style="grid-column:1/-1"><span class="k">英文名稱</span><span class="v">Yuanta/P-shares Taiwan Top 50 ETF</span><span class="k">證交所 ETF e添富英文頁。2026/12/08 查。元大投信英文資料同此寫法。</span></div>
+<div class="fact" style="grid-column:1/-1"><span class="k">標的指數（中、英）</span><span class="v">臺灣50指數</span><span class="v">FTSE TWSE Taiwan 50 Index</span><span class="k">元大投信基本資訊頁「指數名稱／指數名稱（英）」，資料日 2026/12/07。證交所中文頁寫「富時臺灣證券交易所臺灣50指數」；英文頁 Benchmark 寫 Taiwan 50 Index。2026/12/08 查。</span></div>
+<div class="fact"><span class="k">代號</span><span class="v">0050</span><span class="k">證交所 ETF e添富、元大投信。2026/12/08 查。</span></div>
+</div>
+<figcaption>每格附查核日或該頁標示的資料日。指數英文名稱各頁寫法不同，上表並列。</figcaption>
+</figure>
+<h2>看英文資料時常見的詞</h2>
+<figure class="fig">
+<table class="t">
+<thead><tr><th>英文</th><th>意思</th></tr></thead>
+<tbody>
+<tr><td>Benchmark Index</td><td>標的指數</td></tr>
+<tr><td>AUM</td><td>資產規模</td></tr>
+<tr><td>NAV</td><td><a href="{R}terms/nav/">淨值</a></td></tr>
+<tr><td>Constituents</td><td><a href="{R}terms/constituents/">成分股</a></td></tr>
+<tr><td>Expense Ratio</td><td>費用率</td></tr>
+<tr><td>Tracking Error</td><td><a href="{R}terms/tracking-error/">追蹤誤差</a></td></tr>
+</tbody>
+</table>
+<figcaption>讀英文報價或指數資料時的對照。</figcaption>
+</figure>
+<h2>臺灣50指數和 0050 是同一個東西嗎？</h2>
+<p>臺灣50指數是一套選股規則和計算結果，不能直接買賣。0050 是追蹤這個指數的 ETF。指數本身和這檔 ETF 不是同一個東西。</p>
 <h2>規模第一，先搞懂它買了什麼</h2>
 <p>很多人第一檔 ETF 就是 0050，但不一定清楚裡面到底裝了什麼。0050 的全名是「元大台灣卓越50」，2003 年 6 月 25 日成立、6 月 30 日上市，是台灣第一檔上市 ETF。截至 2026 年 11 月 13 日，規模約 2.56 兆元，是目前台灣上市櫃 ETF 裡最大的一檔；同一天的受益人次是 395 萬 6,621 人。</p>
 <p>規模第一只說明這檔基金管了多少錢、有多少人持有，不是推薦。如果還不太確定 ETF 是什麼，可以先看<a href="{R}learn/what-is-etf/">ETF 是什麼？一次看懂</a>。</p>
@@ -155,7 +184,7 @@ ${'EX2'}
 </figure>
 <p>前 5 大合計約 72%，後面還有南亞、中信金、富邦金、台光電、聯電等。光是台積電一檔就超過一半，所以 0050 的表現會很靠近籃子裡最大的那幾家。這檔指數也沒有把單一股票壓在某個百分比上限。台積電本身的配息怎麼看，可以對照<a href="{R}notes/tsmc-dividend-9/">台積電季配息拉高到 9 元</a>。權重每天都會變，看的時候請回到元大官網對最新的表。</p>
 <h2>2025 年的「1 拆 4」不是大跌</h2>
-<p>2025 年 6 月 18 日，0050 完成「1 拆 4」後恢復交易：1 個單位變成 4 個單位，單價約變成原來的四分之一。最後交易日收盤 188.65 元，恢復時參考價 47.16 元，剛好是 188.65÷4。單位變多、單價變低，乘起來的總價值一樣，持有人也不用自己辦手續。這是機械調整，不是股價大跌。</p>
+<p>1 拆 4 之後，持有單位變成 4 倍、每單位成本變成 1/4，總成本與總價值不變。2025 年 6 月 18 日，0050 完成「1 拆 4」後恢復交易：1 個單位變成 4 個單位，單價約變成原來的四分之一。最後交易日收盤 188.65 元，恢復時參考價 47.16 元，剛好是 188.65÷4。單位變多、單價變低，乘起來的總價值一樣，持有人也不用自己辦手續。這是機械調整，不是股價大跌。</p>
 <figure class="fig">
 <div class="flow" role="img" aria-label="分割前 1 單位乘 188.65 元，變成分割後 4 單位乘 47.16 元。總價值不變，188.65 除以 4 等於 47.16。">
 <div class="flow-row">
@@ -168,7 +197,7 @@ ${'EX2'}
 <figcaption>2025/6/18 恢復交易。來源：元大 0050 分割公告（證交所 e添富轉載）。</figcaption>
 </figure>
 <h2>費用從淨值裡扣</h2>
-<p>經理費、保管費會從淨值裡扣，不會另外寄帳單。0050 的經理費依規模分段加總：1,000 億元以內的部分 0.15%，1,000 億到 5,000 億 0.10%，5,000 億到 1 兆 0.08%，超過 1 兆的部分 0.05%。整檔平均下來，官網在 2026 年 11 月 13 日揭示經理費約 0.0676%；保管費同樣分段計算。實際以公開說明書為準。若有配息，金額會從淨值扣除，不是額外多出來的錢。</p>
+<p>經理費、保管費會從淨值裡扣，不會另外寄帳單。0050 的經理費依規模分段加總：1,000 億元以內的部分 0.15%，1,000 億到 5,000 億 0.10%，5,000 億到 1 兆 0.08%，超過 1 兆的部分 0.05%。整檔平均下來，經理費約 0.0685%（資料日 2026/12/07）；保管費同樣分段計算。實際以公開說明書為準。若有配息，金額會從淨值扣除，不是額外多出來的錢。</p>
 <figure class="fig">
 <table class="t">
 <thead><tr><th>費用</th><th>級距</th><th>費率</th></tr></thead>
@@ -181,9 +210,10 @@ ${'EX2'}
 <tr><td>保管費</td><td>超過 1 兆</td><td>0.025%</td></tr>
 </tbody>
 </table>
-<figcaption>依規模分段加總；2026/11/13 官網揭示經理費約 0.0676%；以公開說明書為準。</figcaption>
+<figcaption>依規模分段加總；經理費約 0.0685%（資料日 2026/12/07）；以公開說明書為準。</figcaption>
 </figure>
 <p>想比較 0050 這類市值型和高股息 ETF，可以看<a href="{R}family/etf-types/">市值型 vs 高股息 ETF 差在哪</a>；新聞裡常見的市值、殖利率這些詞，可以先看<a href="{R}learn/10-terms-for-financial-news/">看不懂財經新聞？先學這 10 個詞</a>。</p>
+<p>想看三種費用數字怎麼分，見<a href="{R}terms/internal-fees/">內扣費用</a>。</p>
 <h2>一句話記住</h2>
 <p>這是「台灣 ETF 規模排名」第 1 集，之後會依規模陸續介紹每一檔，名次會變，數字請以當日官方揭露為準。搞懂 0050，先看它追蹤誰、權重怎麼分配，再看規模和費用：你買到的是「市值最大的 50 家」這套規則，不是 50 家平均的持股清單。</p>
 <figure class="fig">

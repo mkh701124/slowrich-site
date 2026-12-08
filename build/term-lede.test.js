@@ -60,6 +60,38 @@ assert.throws(
   /缺少錨字：t14 → t13/
 );
 
+// [[L:slug|錨字]]：成功、未知 slug、重複、空錨字、自連。
+const learnExists = slug => slug === '0050-intro';
+{
+  const got = renderTermLede('完整對照見[[L:0050-intro|0050 介紹]]。', { selfId: 't61', slugFor, learnExists });
+  assert.strictEqual(got.html, '完整對照見<a href="{R}learn/0050-intro/">0050 介紹</a>。');
+  assert.deepStrictEqual(got.paths, ['/learn/0050-intro/']);
+}
+{
+  const got = renderTermLede('[[t13|股利]]與[[L:0050-intro|0050 介紹]]', { selfId: 't61', slugFor, learnExists });
+  assert.deepStrictEqual(got.paths, ['/terms/dividend/', '/learn/0050-intro/']);
+}
+assert.throws(
+  () => renderTermLede('連到[[L:no-such-intro|沒有]]。', { selfId: 't61', slugFor, learnExists }),
+  /不存在的入門文章：t61 → no-such-intro/
+);
+assert.throws(
+  () => renderTermLede('[[L:0050-intro|甲]]又[[L:0050-intro|乙]]', { selfId: 't61', slugFor, learnExists }),
+  /只能連一次：t61 → 0050-intro/
+);
+assert.throws(
+  () => renderTermLede('[[L:0050-intro| ]]', { selfId: 't61', slugFor, learnExists }),
+  /缺少錨字：t61 → L:0050-intro/
+);
+assert.throws(
+  () => renderTermLede('[[L:0050-intro|自己]]', { selfId: 't61', slugFor, learnExists, selfLearnSlug: '0050-intro' }),
+  /不可連到自己：0050-intro/
+);
+assert.throws(
+  () => renderTermLede('[[L:0050-intro|甲]]', { selfId: 't61', slugFor }),
+  /無法檢查入門文章：t61 → 0050-intro/
+);
+
 // 導語已經連過的路徑，不可再出現在延伸閱讀或相關名詞。
 assert.throws(
   () => assertUniqueTermLinks('t14', ['/terms/dividend/', '/terms/ex-dividend/', '/terms/dividend/']),
