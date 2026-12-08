@@ -106,8 +106,13 @@ function assertBuiltLearnSeo(root, arts) {
   must(fees, '<h1>內扣費用 <span style="font-size:.55em;opacity:.8">Internal Fees</span></h1>', 'internal-fees H1');
   must(fees, 'href="../../learn/0050-intro/">0050 介紹</a>', 'internal-fees 導語');
   if (fees.split('../../learn/0050-intro/').length !== 2) throw new Error('internal-fees 連到 0050 介紹應只有一次');
-  for (const bit of ['2026/12/07', '0.0685%', '0.0956%', '0.22%', '2025 全年', '假設例子', '956', '2,200']) {
+  for (const bit of ['2026/12/07', '0.0685%', '0.0956%', '0.22%', '2025 全年', '假設例子', '956', '2,200', '2025 全年實際費用率約 0.22%（公開說明書）', '1 兆元以內 0.03%', '逾 1 兆元 0.025%', '24,285.54']) {
     must(fees, bit, 'internal-fees');
+  }
+  if (html.includes('0.0676%')) throw new Error('0050 介紹不該再寫 0.0676%');
+  must(html, '約 0.0685%（資料日 2026/12/07）', '0050 經理費');
+  if ((html.match(/約 0\.0685%（資料日 2026\/12\/07）/g) || []).length < 2) {
+    throw new Error('0050 正文與圖說都應寫上新的經理費');
   }
   const feeLd = JSON.parse(fees.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   if (feeLd.description !== 'ETF／基金每年從資產中扣除的管理成本。你不會收到帳單，但它會直接反映在淨值上。') {
@@ -115,6 +120,11 @@ function assertBuiltLearnSeo(root, arts) {
   }
   must(fees, '名詞解釋為簡化說明，僅供教育參考，非投資建議。', 'internal-fees 免責');
   const head = fees.split('<div class="pagehead">')[1].split('</div></div>')[0];
+  if (!head.includes('依官網級距與同日規模計算的估算值')) throw new Error('導語應說明保管費是估算');
+  if (head.includes('1 兆元以內')) throw new Error('級距括號不該留在導語');
+  if (!fees.includes('保管費級距是 1 兆元以內 0.03%、逾 1 兆元 0.025%，同日基金規模約 24,285.54 億元')) {
+    throw new Error('級距與規模應寫在例子裡');
+  }
   const feeArticle = fees.split('<article class="prose">')[1].split('</article>')[0];
   const hrefs = [];
   for (const chunk of [head, feeArticle]) {
