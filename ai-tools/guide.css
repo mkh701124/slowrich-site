@@ -59,6 +59,16 @@
   margin: 12px 0 14px;
 }
 
+.skill-use-cases {
+  margin: 0 0 14px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.skill-use-cases strong {
+  color: var(--ink);
+}
+
 .skill-actions {
   display: flex;
   align-items: center;
