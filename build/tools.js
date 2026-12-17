@@ -67,7 +67,7 @@ function verifyTools(SITE_URL) {
   const notes = fs.readFileSync(path.join(ROOT, 'notes/index.html'), 'utf8');
   const nav = (notes.match(/<nav>([\s\S]*?)<\/nav>/) || [])[1] || '';
   const labels = [...nav.matchAll(/>([^<]+)<\/a>/g)].map(m => m[1]);
-  const expect = ['新手入門', '筆記', '親子理財', '試算工具', '股票新手翻譯器', '股息找價差', 'AI 工具區', '慢慢推薦', '關於', '免費清單'];
+  const expect = ['新手入門', '筆記', '親子理財', '試算工具', '股票新手翻譯器', '股息找價差', '學習加速工具區', '慢慢推薦', '關於', '免費清單'];
   if (labels.join('|') !== expect.join('|')) throw new Error('筆記頁導覽順序不符：' + labels.join('、'));
   if (nav.includes('aria-current="page">試算工具</a>')) throw new Error('筆記頁不該把試算工具標成目前頁');
   if (!nav.includes('href="../calculators/">試算工具</a>')) throw new Error('筆記頁試算工具沒有連到 /calculators/');
