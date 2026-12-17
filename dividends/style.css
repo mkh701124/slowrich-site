@@ -36,6 +36,9 @@
 .dividend-app .dividend-meta { margin: 14px 0 0; color: #e4edff; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .dividend-app .meta-dot { margin-inline: .45em; color: #ffda82; }
 .dividend-app .dividend-hero .method { margin-top: 16px; color: #d1dfff; font-size: .82rem; }
+.dividend-app .dividend-purpose { max-width: 47rem; }
+.dividend-app .purpose-lead { margin: 0 0 4px; font-weight: 700; }
+.dividend-app .hero-disclaimer { max-width: 54rem; margin: 8px 0 0; color: #d1dfff; font-size: .78rem; line-height: 1.65; }
 .dividend-app .div-content { max-width: 1200px; padding-top: 24px; }
 .dividend-controls, .dividend-app .note, .dividend-app .detail {
   border: 1px solid var(--line);
