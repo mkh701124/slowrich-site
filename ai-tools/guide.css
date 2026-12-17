@@ -1,0 +1,268 @@
+.skill-feature {
+  display: grid;
+  gap: 26px;
+  padding: clamp(22px, 4vw, 48px);
+  border-radius: 22px;
+  background: linear-gradient(130deg, #172855, #352564);
+  color: #fff;
+}
+
+.skill-feature h2 {
+  margin: 10px 0 12px;
+  color: #fff;
+  font-size: clamp(30px, 5vw, 50px);
+  line-height: 1.16;
+}
+
+.skill-kind {
+  color: #f9df9a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.skill-copy p {
+  max-width: 32ch;
+  color: #e4eaff;
+}
+
+.skill-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.skill-preview {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid #9185b4;
+  border-radius: 16px;
+  background: #1d1942;
+}
+
+.skill-preview figcaption,
+.skill-time {
+  color: #d7cbea;
+  font-size: 14px;
+}
+
+.skill-caption {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #35306a;
+}
+
+.skill-caption strong {
+  color: #ffe9a2;
+}
+
+.skill-step-art {
+  min-height: 110px;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  padding: 8px;
+}
+
+.skill-file {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: #e1e9fb;
+  color: var(--b);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.skill-prompt,
+.skill-browser {
+  margin-top: 18px;
+}
+
+.skill-field {
+  display: block;
+  font-weight: 700;
+}
+
+.skill-prompt textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f6f8ff;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.skill-actions button {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skill-actions button[hidden] {
+  display: none;
+}
+
+.skill-browser summary {
+  color: var(--b);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skill-browser {
+  scroll-margin-top: 100px;
+}
+
+@media (min-width: 760px) {
+  .skill-feature {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.guide-heading {
+  margin: 28px 0 14px;
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--b);
+  font-size: 18px;
+}
+
+.guide-steps h3 span {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gbg);
+  color: #78350f;
+  font-size: 14px;
+}
+
+.guide-steps li > p {
+  margin: 12px 0 0;
+}
+
+.guide-note {
+  color: #475569;
+  font-size: 14px;
+}
+
+.guide-figure {
+  display: grid;
+  min-height: 152px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f5f8fe;
+  color: #253658;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.guide-window,
+.guide-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 5px 10px;
+}
+
+.guide-window {
+  background: #e1eafb;
+}
+
+.guide-switch {
+  position: relative;
+  width: 29px;
+  height: 16px;
+  border-radius: 20px;
+  background: var(--b);
+}
+
+.guide-switch::after {
+  position: absolute;
+  inset: 3px 3px 3px auto;
+  width: 10px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.guide-target {
+  padding: 1px 7px;
+  border: 2px solid #a85505;
+  border-radius: 5px;
+  background: var(--gbg);
+  color: #78350f;
+}
+
+.guide-folder,
+.guide-enabled {
+  font-size: 13px;
+}
+
+.guide-video-screen {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 101px;
+  background: #182646;
+  color: #fff;
+}
+
+.guide-play {
+  font-size: 21px;
+}
+
+.guide-launcher {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--gbg);
+  color: #78350f;
+}
+
+.guide-caption {
+  display: grid;
+  place-content: center;
+  padding: 8px 10px;
+  background: #403070;
+  color: #fff;
+  text-align: center;
+}
+
+.guide-caption strong {
+  color: #ffe9a2;
+}

@@ -358,30 +358,10 @@ require('./dividends.js')({page,out});
 out.push(page({
   p:'ai-tools/',
   title:'AI 工具區',
-  desc:'下載 Sing Along!，在 YouTube 影片上顯示同步大字歌詞與中英字幕。',
+  desc:'探索可下載的 AI 技能。用 Sing Along! 讓 Codex 將英文字幕翻成繁體中文或中英雙語。',
   noCta:true,
-  body:head('AI 工具區','下載工具，在桌面瀏覽器試用。')+
-  `<section aria-labelledby="sing-along-title"><div class="w narrow">
-  <article class="card">
-    <h2 id="sing-along-title">Sing Along!｜YouTube 大字歌詞</h2>
-    <p>在 YouTube 播放頁顯示同步大字歌詞。跟唱時文字會逐字變色，也可以慢速播放、重播一句，或匯入繁中字幕一起看。</p>
-    <p><small>試用版 1.0.8 · 桌面版 Chrome／Edge</small></p>
-    <p><a class="btn b" href="sing-along-1.0.8.zip" download>下載 Sing Along! 試用版（ZIP）</a></p>
-
-    <h3>如何安裝與試用</h3>
-    <ol>
-      <li>下載並解壓縮 ZIP。</li>
-      <li>在網址列輸入 <code>chrome://extensions/</code>（Chrome）或 <code>edge://extensions/</code>（Edge）。</li>
-      <li>開啟「開發人員模式」，點選「載入未封裝項目」（Edge 顯示「載入解壓縮」），再選取解壓後的 <code>extension</code> 資料夾。</li>
-      <li>開啟或重新整理一支 YouTube 影片，點右下角「🎵 歌詞」，再按「載入 VTT / SRT」選擇字幕。要先試畫面，可以在任一影片開頭匯入下方的測試字幕。</li>
-    </ol>
-    <p><a href="sing-along-demo.vtt" download>下載測試字幕（VTT）</a></p>
-    <p class="note">測試字幕是自編短句，用於預覽前 12 秒的大字效果。正式跟唱時，請匯入與影片對應的字幕。</p>
-
-    <h3>中英雙語與字幕儲存</h3>
-    <p>匯入英文字幕後，可再匯入繁中字幕。支援內建翻譯的瀏覽器也能試用「即時翻譯」。匯入的字幕和顯示設定會保存在目前的瀏覽器。</p>
-  </article>
-</div></section>`
+  extraHead:'<link rel="stylesheet" href="guide.css">',
+  body:head('AI 工具區','下載技能包，讓 Agent 幫你完成工作。')+fs.readFileSync(path.join(__dirname,'ai-tools-body.html'),'utf8')
 }));
 require('./tools.js')({page,head,out,SITE_URL});
 // FAMILY：親子理財。內容在 build/family.js，頁殼仍由 page() 產生。

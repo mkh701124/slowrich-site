@@ -1,0 +1,124 @@
+<section class="skill-store" aria-labelledby="skill-title">
+  <div class="w">
+    <article class="skill-feature">
+      <div class="skill-copy">
+        <span class="skill-kind">Codex 技能 · 影音翻譯</span>
+        <h2 id="skill-title">Sing Along!<br>影片字幕翻譯</h2>
+        <p>把英文 VTT 或 SRT 交給 Agent，輸出繁中或中英雙語字幕，保留每一段的播放時間。</p>
+        <div class="skill-actions">
+          <a class="btn g" href="sing-along-translate-skill.zip" download>下載技能包</a>
+          <a class="btn o" href="skills/sing-along-translate/SKILL.md" download>取得 SKILL.md</a>
+        </div>
+      </div>
+      <figure class="skill-preview">
+        <figcaption>中英雙語輸出範例</figcaption>
+        <div class="skill-caption">
+          <span class="skill-time">00:04 – 00:08</span>
+          <span lang="en">Clap your hands and count to three.</span>
+          <strong>拍拍手，數到三。</strong>
+        </div>
+        <div class="skill-caption">
+          <span class="skill-time">00:08 – 00:12</span>
+          <span lang="en">One, two, three, sing with me!</span>
+          <strong>一、二、三，跟我一起唱！</strong>
+        </div>
+      </figure>
+    </article>
+
+    <h2 class="guide-heading">在 Codex 使用</h2>
+    <ol class="guide-steps">
+      <li class="card">
+        <h3><span aria-hidden="true">1</span> 下載技能包</h3>
+        <div class="guide-figure skill-step-art" aria-hidden="true">
+          <span class="skill-file">↓</span><b>sing-along-translate-skill.zip</b>
+        </div>
+        <p>下載並解壓縮，會得到 <code>sing-along-translate</code> 資料夾。</p>
+      </li>
+      <li class="card">
+        <h3><span aria-hidden="true">2</span> 放進專案</h3>
+        <div class="guide-figure skill-step-art" aria-hidden="true">
+          <span class="skill-file">▤</span><b>.agents/skills/</b>
+        </div>
+        <p>把整個資料夾放進專案的 <code>.agents/skills/</code>，再用 Codex 開啟該專案。轉檔需要 Python 3。</p>
+      </li>
+      <li class="card">
+        <h3><span aria-hidden="true">3</span> 交給 Agent 翻譯</h3>
+        <div class="guide-figure skill-step-art" aria-hidden="true">
+          <span class="skill-file">$</span><b>sing-along-translate</b>
+        </div>
+        <p>附上英文 VTT 或 SRT，再貼上下面的指令。Agent 會回傳可以匯入播放器的字幕檔。</p>
+      </li>
+    </ol>
+
+    <div class="card skill-prompt">
+      <h3>試用指令</h3>
+      <label class="skill-field" for="skill-command">複製到 Codex</label>
+      <textarea id="skill-command" rows="2" readonly>使用 $sing-along-translate，把我附上的英文字幕做成中英雙語檔，保留原本的時間軸。</textarea>
+      <div class="skill-actions">
+        <button class="btn b" type="button" id="copy-skill-command" hidden>複製指令</button>
+        <a href="sing-along-demo.vtt" download>下載英文範例字幕</a>
+        <span id="skill-copy-status" role="status"></span>
+      </div>
+    </div>
+
+    <details class="card skill-browser" id="browser-extension">
+      <summary>想邊看 YouTube 邊翻譯？使用瀏覽器插件</summary>
+      <p>桌面版 Chrome／Edge 可在播放時顯示繁中翻譯，需要先匯入英文字幕。</p>
+      <a class="btn b" href="sing-along-1.0.8.zip" download>下載即時翻譯插件（ZIP）</a>
+    <h2 class="guide-heading">瀏覽器安裝與翻譯圖解</h2>
+    <ol class="guide-steps">
+      <li class="card">
+        <h3><span aria-hidden="true">1</span> 安裝插件</h3>
+        <div class="guide-figure guide-extension" aria-hidden="true">
+          <div class="guide-window"><span>擴充功能</span></div>
+          <div class="guide-preview-row">開發人員模式 <span class="guide-switch"></span></div>
+          <div class="guide-preview-row"><span class="guide-target">載入未封裝項目</span></div>
+          <div class="guide-preview-row guide-folder">📁 &nbsp;extension</div>
+        </div>
+        <p>解壓縮 ZIP，在網址列輸入 <code>chrome://extensions/</code> 或 <code>edge://extensions/</code>。</p>
+        <p>開啟「開發人員模式」，點「載入未封裝項目」（Edge 為「載入解壓縮」），選取 <code>extension</code> 資料夾。</p>
+      </li>
+      <li class="card">
+        <h3><span aria-hidden="true">2</span> 匯入英文字幕</h3>
+        <div class="guide-figure guide-video" aria-hidden="true">
+          <div class="guide-video-screen"><span class="guide-play">▶</span><span class="guide-launcher">🎵 歌詞</span></div>
+          <div class="guide-preview-row"><span class="guide-target">📄 載入 VTT / SRT</span></div>
+        </div>
+        <p>開啟或重新整理 YouTube 影片。點右下角「🎵 歌詞」開啟插件面板，再點「載入 VTT / SRT」，選取這部影片的英文字幕檔。</p>
+        <p><a href="sing-along-demo.vtt" download>下載英文測試字幕（VTT）</a><br><span class="guide-note">可在任一影片的前 12 秒試看翻譯。</span></p>
+      </li>
+      <li class="card">
+        <h3><span aria-hidden="true">3</span> 開啟即時翻譯</h3>
+        <div class="guide-figure guide-result" aria-hidden="true">
+          <div class="guide-preview-row"><span class="guide-target">即時翻譯</span><span class="guide-enabled">翻譯：開</span></div>
+          <div class="guide-caption"><span lang="en">Clap your hands and count to three.</span><strong>拍拍手，數到三。</strong></div>
+        </div>
+        <p>在面板內點「即時翻譯」，再播放影片。英文與繁體中文字幕會跟著影片更新，第一次使用可能需要下載語言模型。</p>
+        <p class="guide-note">即時翻譯需要瀏覽器支援內建翻譯。如無法啟用，也可點「載入繁中字幕」匯入現成的字幕檔。</p>
+      </li>
+    </ol>
+    </details>
+  </div>
+</section>
+<script>
+  const skillCopyButton = document.getElementById('copy-skill-command');
+  const skillCommand = document.getElementById('skill-command');
+  const skillCopyStatus = document.getElementById('skill-copy-status');
+
+  if (navigator.clipboard?.writeText) {
+    skillCopyButton.hidden = false;
+    skillCopyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(skillCommand.value);
+        skillCopyStatus.textContent = '已複製';
+      } catch {
+        skillCommand.select();
+        skillCopyStatus.textContent = '已選取指令，請手動複製。';
+      }
+    });
+  }
+
+  if (location.hash === '#browser-extension') {
+    document.getElementById('browser-extension').open = true;
+  }
+</script>
