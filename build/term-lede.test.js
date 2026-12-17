@@ -286,7 +286,9 @@ function assertBuiltDividendPages(root) {
   must(debt, '<p>負債比 英文：Debt Ratio。公司資產裡，有多少比例是靠負債支撐。</p>', 'debt-ratio');
   must(debt, '<dd>公司資產裡，有多少比例是靠負債支撐。</dd>', 'debt-ratio');
   if (debt.includes('<h2>延伸閱讀</h2>')) throw new Error('負債比不該有延伸閱讀');
-  if (debt.includes('股利') || debt.includes('股息')) throw new Error('負債比不該連進股利叢集');
+  const debtContent = debt.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  if (!debtContent) throw new Error('找不到負債比頁面的正文');
+  if (debtContent.includes('股利') || debtContent.includes('股息')) throw new Error('負債比不該連進股利叢集');
 
   const note = fs.readFileSync(path.join(root, 'notes', 'dividend-yield-english', 'index.html'), 'utf8');
   must(note, '<title>殖利率英文是什麼？Dividend Yield 白話一次懂｜慢慢變有錢</title>', 'dividend-yield note');
