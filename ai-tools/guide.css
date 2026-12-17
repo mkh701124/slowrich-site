@@ -266,3 +266,25 @@
 .guide-caption strong {
   color: #ffe9a2;
 }
+
+.skill-example {
+  margin: 18px 0 0;
+}
+
+.skill-example h3 {
+  margin: 0;
+  color: var(--b);
+}
+
+.skill-example a {
+  display: block;
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
