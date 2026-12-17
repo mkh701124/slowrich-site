@@ -358,7 +358,7 @@ require('./dividends.js')({page,out});
 out.push(page({
   p:'ai-tools/',
   title:'AI 工具區',
-  desc:'探索可下載的 AI 技能。用 Sing Along! 讓 Codex 將英文字幕翻成繁體中文或中英雙語。',
+  desc:'探索可下載的 AI 技能。用雙語隨看讓 Codex 將英文字幕翻成繁體中文或中英雙語。',
   noCta:true,
   extraHead:'<link rel="stylesheet" href="guide.css?v='+require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT,'ai-tools','guide.css'))).digest('hex').slice(0,12)+'">',
   body:fs.readFileSync(path.join(__dirname,'ai-tools-body.html'),'utf8')
