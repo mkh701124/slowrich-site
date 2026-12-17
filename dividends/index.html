@@ -2,7 +2,7 @@
 <title>跟著股息找價差｜慢慢變有錢</title><meta name="description" content="台股預估股利與 5%、6%、7% 殖利率目標價，附信心度與公式失真警示。"><link rel="canonical" href="https://slowrichnotes.com/dividends/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="跟著股息找價差｜慢慢變有錢"><meta property="og:description" content="台股預估股利與 5%、6%、7% 殖利率目標價，附信心度與公式失真警示。"><meta property="og:url" content="https://slowrichnotes.com/dividends/"><meta property="og:image" content="https://slowrichnotes.com/assets/og.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://slowrichnotes.com/assets/og.png">
 <meta name="theme-color" content="#1E3A8A"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css?v=6"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css?v=6"><link rel="stylesheet" href="style.css?v=97e328dc1a00"></head><body>
 <header class="top"><div class="w nav"><a class="logo" href="../">慢慢變有錢<span>.</span></a><input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label><nav><a href="../learn/">新手入門</a><a href="../notes/">筆記</a><a href="../family/">親子理財</a><a href="../calculators/">試算工具</a><a href="../terms/">股票新手翻譯器</a><a href="../dividends/" aria-current="page">股息找價差</a><a href="../tools/">慢慢推薦</a><a href="../about/">關於</a><a class="cta" href="../lead/">免費清單</a></nav></div></header>
 <main><div class="dividend-app">
 <header class="dividend-hero">
@@ -36,6 +36,13 @@
     <button data-rank="stable">配發最穩</button>
     <button data-rank="gap">殖利率偏離最大</button>
   </section>
+  <fieldset class="highlight-options" aria-describedby="highlightHelp">
+    <legend>紅框標示</legend>
+    <label><input type="checkbox" id="highlightGap" autocomplete="off"> 現價低於目標價 10% 以上</label>
+    <label><input type="checkbox" id="highlightPe" autocomplete="off"> 本益比低於同業</label>
+    <label><input type="checkbox" id="highlightConfidence" autocomplete="off"> 信心度高</label>
+    <p class="hint" id="highlightHelp">勾選條件就標出符合的欄位。三項全開且全符合時，也會框住股票名稱。</p>
+  </fieldset>
   </div>
 
   <div class="dividend-results">
@@ -49,9 +56,12 @@
   <section class="table-scroll" tabindex="0" aria-label="股票預估表，可左右捲動">
     <table id="rankTable">
       <thead><tr>
-        <th>#</th><th>股票</th><th class="mobile-hide">現價</th><th>預估股利</th><th>預估殖利率</th>
+        <th>#</th><th>股票</th><th class="mobile-hide">現價</th><th>預估股利</th>
+        <th>預估殖利率 <button type="button" class="help-trigger" aria-label="預估殖利率說明" aria-expanded="false" aria-controls="estimatedYieldHelp">?</button></th>
         <th class="history-heading"><button type="button" class="column-sort" data-sort-field="avg_yield_5y">近 5 年平均殖利率 <span aria-hidden="true">↕</span></button></th>
-        <th class="history-heading" aria-describedby="impliedPriceHelp"><button type="button" class="column-sort" data-sort-field="implied_price">還原價 <span aria-hidden="true">↕</span></button></th>
+        <th class="history-heading"><button type="button" class="column-sort" data-sort-field="implied_price">還原價 <span aria-hidden="true">↕</span></button> <button type="button" class="help-trigger" aria-label="還原價說明" aria-expanded="false" aria-controls="impliedPricePopover">?</button></th>
+        <th><button type="button" class="column-sort" data-sort-field="pe">本益比 <span aria-hidden="true">↕</span></button></th>
+        <th aria-describedby="valuationHelp"><button type="button" class="column-sort" data-sort-field="peer_pe">同業本益比 <span aria-hidden="true">↕</span></button></th>
         <th id="targetHeader">6% 目標價</th><th aria-describedby="targetGapHelp"><button type="button" class="column-sort" data-sort-field="targetGap">現價與目標價差 <span aria-hidden="true">↕</span></button></th>
         <th>信心 <button type="button" class="help-trigger" aria-label="信心說明" aria-expanded="false" aria-controls="confidenceHelp">?</button></th>
         <th>偏離度 <button type="button" class="help-trigger" aria-label="偏離度說明" aria-expanded="false" aria-controls="gapHelp">?</button></th><th></th>
@@ -61,7 +71,10 @@
   </section>
   <div class="help-popover" id="confidenceHelp" role="tooltip" hidden>信心度反映預估股利的可靠程度，參考獲利、配發紀錄與不確定性，分為高、中、低。各檔的原因可點「看算法」查看。</div>
   <div class="help-popover" id="gapHelp" role="tooltip" hidden>偏離度比較預估殖利率與近 5 年平均殖利率。例如 +50% 表示預估殖利率比歷史平均高 50%，不是相差 50 個百分點。</div>
-  <p class="hint" id="impliedPriceHelp"><b>還原價：</b>假設預估股利成立，且殖利率回到過去 5 年平均時的理論價格。</p>
+  <div class="help-popover" id="estimatedYieldHelp" role="tooltip" hidden>預估殖利率＝預估每股現金股利的中間值 ÷ 表列現價 × 100%。例如預估每股配 2～3 元，取中間值 2.5 元，股價 50 元，預估殖利率就是 5%。預估股利通常由預估全年每股盈餘（EPS）乘上預估配發率推算。</div>
+  <div class="help-popover" id="impliedPricePopover" role="tooltip" hidden>還原價＝預估每股股利 ÷ 近 5 年平均殖利率。例如預估每股配 2 元、五年平均殖利率為 5%，還原價就是 40 元。</div>
+  <p class="hint"><b>還原價：</b>假設預估股利成立，且殖利率回到過去 5 年平均時的理論價格。例如預估股利 2 元 ÷ 歷史平均殖利率 5% ＝ 40 元。</p>
+  <p class="hint" id="valuationHelp"><b>本益比：</b>股價相當於每股盈餘的幾倍。<b>同業本益比：</b>同市場、同產業的其他公司中，取有效正本益比的中位數，至少需要 3 家。資料日期 <span id="valuationDates">載入中…</span>。來源：<a href="https://openapi.twse.com.tw/">臺灣證交所</a>、<a href="https://www.tpex.org.tw/openapi/">櫃買中心</a>。</p>
 
   <section class="note">
     <h2>怎麼看這張表</h2>
@@ -78,6 +91,6 @@
     <p class="src">資料來源：公開資訊觀測站、證交所、公司法說會、Finnhub 預估。資料與研究說明沿用交接版本，預估仍須以公司正式公告核對。</p>
   </section>
 </div>
-<noscript>請啟用 JavaScript 以使用搜尋與排名。</noscript></div><script src="app.js" defer></script>
+<noscript>請啟用 JavaScript 以使用搜尋與排名。</noscript></div><script src="app.js?v=ddc0eb5dc449" defer></script>
 </main>
 <footer><div class="w"><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a><br><a href="../privacy/">隱私權政策</a>・<a href="../disclaimer/">免責聲明</a>・<a href="../family/">親子理財</a>・<a href="../calculators/">試算工具</a>・<a href="../tools/">慢慢推薦</a>・<a href="../about/">關於</a><br><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></footer></body></html>

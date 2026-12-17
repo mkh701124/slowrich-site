@@ -30,6 +30,13 @@
     <button data-rank="stable">配發最穩</button>
     <button data-rank="gap">殖利率偏離最大</button>
   </section>
+  <fieldset class="highlight-options" aria-describedby="highlightHelp">
+    <legend>紅框標示</legend>
+    <label><input type="checkbox" id="highlightGap" autocomplete="off"> 現價低於目標價 10% 以上</label>
+    <label><input type="checkbox" id="highlightPe" autocomplete="off"> 本益比低於同業</label>
+    <label><input type="checkbox" id="highlightConfidence" autocomplete="off"> 信心度高</label>
+    <p class="hint" id="highlightHelp">勾選條件就標出符合的欄位。三項全開且全符合時，也會框住股票名稱。</p>
+  </fieldset>
   </div>
 
   <div class="dividend-results">
@@ -43,9 +50,12 @@
   <section class="table-scroll" tabindex="0" aria-label="股票預估表，可左右捲動">
     <table id="rankTable">
       <thead><tr>
-        <th>#</th><th>股票</th><th class="mobile-hide">現價</th><th>預估股利</th><th>預估殖利率</th>
+        <th>#</th><th>股票</th><th class="mobile-hide">現價</th><th>預估股利</th>
+        <th>預估殖利率 <button type="button" class="help-trigger" aria-label="預估殖利率說明" aria-expanded="false" aria-controls="estimatedYieldHelp">?</button></th>
         <th class="history-heading"><button type="button" class="column-sort" data-sort-field="avg_yield_5y">近 5 年平均殖利率 <span aria-hidden="true">↕</span></button></th>
-        <th class="history-heading" aria-describedby="impliedPriceHelp"><button type="button" class="column-sort" data-sort-field="implied_price">還原價 <span aria-hidden="true">↕</span></button></th>
+        <th class="history-heading"><button type="button" class="column-sort" data-sort-field="implied_price">還原價 <span aria-hidden="true">↕</span></button> <button type="button" class="help-trigger" aria-label="還原價說明" aria-expanded="false" aria-controls="impliedPricePopover">?</button></th>
+        <th><button type="button" class="column-sort" data-sort-field="pe">本益比 <span aria-hidden="true">↕</span></button></th>
+        <th aria-describedby="valuationHelp"><button type="button" class="column-sort" data-sort-field="peer_pe">同業本益比 <span aria-hidden="true">↕</span></button></th>
         <th id="targetHeader">6% 目標價</th><th aria-describedby="targetGapHelp"><button type="button" class="column-sort" data-sort-field="targetGap">現價與目標價差 <span aria-hidden="true">↕</span></button></th>
         <th>信心 <button type="button" class="help-trigger" aria-label="信心說明" aria-expanded="false" aria-controls="confidenceHelp">?</button></th>
         <th>偏離度 <button type="button" class="help-trigger" aria-label="偏離度說明" aria-expanded="false" aria-controls="gapHelp">?</button></th><th></th>
@@ -55,7 +65,10 @@
   </section>
   <div class="help-popover" id="confidenceHelp" role="tooltip" hidden>信心度反映預估股利的可靠程度，參考獲利、配發紀錄與不確定性，分為高、中、低。各檔的原因可點「看算法」查看。</div>
   <div class="help-popover" id="gapHelp" role="tooltip" hidden>偏離度比較預估殖利率與近 5 年平均殖利率。例如 +50% 表示預估殖利率比歷史平均高 50%，不是相差 50 個百分點。</div>
-  <p class="hint" id="impliedPriceHelp"><b>還原價：</b>假設預估股利成立，且殖利率回到過去 5 年平均時的理論價格。</p>
+  <div class="help-popover" id="estimatedYieldHelp" role="tooltip" hidden>預估殖利率＝預估每股現金股利的中間值 ÷ 表列現價 × 100%。例如預估每股配 2～3 元，取中間值 2.5 元，股價 50 元，預估殖利率就是 5%。預估股利通常由預估全年每股盈餘（EPS）乘上預估配發率推算。</div>
+  <div class="help-popover" id="impliedPricePopover" role="tooltip" hidden>還原價＝預估每股股利 ÷ 近 5 年平均殖利率。例如預估每股配 2 元、五年平均殖利率為 5%，還原價就是 40 元。</div>
+  <p class="hint"><b>還原價：</b>假設預估股利成立，且殖利率回到過去 5 年平均時的理論價格。例如預估股利 2 元 ÷ 歷史平均殖利率 5% ＝ 40 元。</p>
+  <p class="hint" id="valuationHelp"><b>本益比：</b>股價相當於每股盈餘的幾倍。<b>同業本益比：</b>同市場、同產業的其他公司中，取有效正本益比的中位數，至少需要 3 家。資料日期 <span id="valuationDates">載入中…</span>。來源：<a href="https://openapi.twse.com.tw/">臺灣證交所</a>、<a href="https://www.tpex.org.tw/openapi/">櫃買中心</a>。</p>
 
   <section class="note">
     <h2>怎麼看這張表</h2>

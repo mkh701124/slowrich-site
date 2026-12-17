@@ -76,6 +76,14 @@ function compareColumn(a, b, {field, direction}){
   if (!Number.isFinite(right)) return -1;
   return direction === 'ascending' ? left - right : right - left;
 }
+const highlightGap = document.getElementById('highlightGap');
+const highlightPe = document.getElementById('highlightPe');
+const highlightConfidence = document.getElementById('highlightConfidence');
+
+function markMatch(content, matches) {
+  return matches ? `<span class="condition-match">${content}<span class="match-label">（符合標示條件）</span></span>` : content;
+}
+
 function render(){
   document.querySelectorAll(".thresh button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.threshold)===currentThreshold)));
   const body=document.getElementById("rankBody");
@@ -101,16 +109,20 @@ function render(){
   if(currentRank==='gap') document.getElementById('loadStatus').textContent = sorted.length ? `找到 ${sorted.length} 檔可比較股票（排除失真及歷史資料不足者）` : '目前沒有符合條件且具備近 5 年平均殖利率的股票；歷史資料待補齊。';
   body.innerHTML=sorted.map((s,i)=>{
     const d = distFor(s);
+    const gapMatches = highlightGap.checked && Number.isFinite(d) && d <= -10;
+    const peMatches = highlightPe.checked && Number.isFinite(s.pe) && Number.isFinite(s.peer_pe) && s.pe < s.peer_pe;
+    const confidenceMatches = highlightConfidence.checked && s.confidence === '高';
     const dist = d===null ? "—" : (d>0 ? `+${d}%` : `${d}%`);
     const y = s.yield_mid>=currentThreshold ? `<span class="badge">${s.yield_mid}%</span>` : s.yield_mid>=currentThreshold-1 ? `<span class="badge warn">${s.yield_mid}%</span>` : `${s.yield_mid}%`;
     const comparisonNotApplicable = (s.confidence_note || '').startsWith('⚠️公式失真警示') || s.avg_yield_5y === 0;
     const impliedPrice = comparisonNotApplicable ? '不適用' : displayMetric(s.implied_price, ' 元');
     const yieldGap = comparisonNotApplicable ? '不適用' : displayMetric(s.yield_gap_pct, '%');
     return `<tr>
-      <td>${i+1}</td><td>${stockChartLink(s)}</td><td class="num mobile-hide">${s.price}</td>
+      <td>${i+1}</td><td>${markMatch(stockChartLink(s), gapMatches && peMatches && confidenceMatches)}</td><td class="num mobile-hide">${s.price}</td>
       <td class="num">${s.div_low} - ${s.div_high}元</td><td class="num">${y}</td>
       <td class="num history-value">${displayMetric(s.avg_yield_5y, '%')}</td><td class="num history-value">${impliedPrice}</td>
-      <td class="num">${targetFor(s)}元</td><td class="num">${dist}</td><td>${s.confidence}</td>
+      <td class="num valuation-value">${markMatch(displayMetric(s.pe, ' 倍'), peMatches)}</td><td class="num valuation-value">${displayMetric(s.peer_pe, ' 倍')}</td>
+      <td class="num">${targetFor(s)}元</td><td class="num">${markMatch(dist, gapMatches)}</td><td>${markMatch(s.confidence, confidenceMatches)}</td>
       <td class="num">${yieldGap}</td><td><button class="detail-btn" onclick="showDetail('${s.code}')">看算法</button></td>
     </tr>`;
   }).join("");
@@ -193,14 +205,22 @@ document.getElementById("searchInput").addEventListener("input",(e)=>{
   render();
 });
 async function loadStocks(){
-  const controls=document.querySelectorAll('.dividend-app button, #searchInput');
+  const controls=document.querySelectorAll('.dividend-app button, #searchInput, .highlight-options input');
   controls.forEach(el=>el.disabled=true);
   try {
+    const valuationRequest = fetch('data/valuation.json')
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null);
     const response=await fetch('data/stocks.json');
     if(!response.ok) throw new Error('Data unavailable');
     const data=await response.json();
     if(!Array.isArray(data.stocks)||!data.stocks.length) throw new Error('Invalid data');
-    STOCKS=data.stocks.map(historicalMetrics); currentList=[...STOCKS]; priceAsOf=data.price_as_of;
+    const valuation = await valuationRequest;
+    STOCKS=data.stocks.map(stock => ({...historicalMetrics(stock), ...valuation?.stocks?.[stock.code]}));
+    currentList=[...STOCKS]; priceAsOf=data.price_as_of;
+    document.getElementById('valuationDates').textContent = valuation?.asOf
+      ? `上市 ${valuation.asOf.tw}、上櫃 ${valuation.asOf.tp}`
+      : '暫無資料';
     document.getElementById('updatedAt').textContent=data.updated_at;
     document.getElementById('priceAsOf').textContent=priceAsOf;
     document.getElementById('stockCount').textContent=STOCKS.length;
@@ -208,4 +228,5 @@ async function loadStocks(){
     render();
   } catch(error){document.getElementById('loadStatus').textContent='資料暫時無法載入，請重新整理再試。';}
 }
+[highlightGap, highlightPe, highlightConfidence].forEach(input => input.addEventListener('change', render));
 loadStocks();
