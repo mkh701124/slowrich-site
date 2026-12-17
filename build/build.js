@@ -95,7 +95,7 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}">${ogUrlTag}<meta property="og:image" content="${ogImage}"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}">
 <meta name="theme-color" content="#1E3A8A"><link rel="icon" href="${R}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}">${extraHead}${ld}</head><body>
-<header class="top"><div class="w nav"><a class="logo" href="${R}">慢慢變有錢<span>.</span></a><input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label><nav><a href="${R}learn/">新手入門</a><a href="${R}notes/">筆記</a><a href="${R}family/"${p==='family/'||p.startsWith('family/')?' aria-current="page"':''}>親子理財</a><a href="${R}calculators/"${p==='calculators/'||p.startsWith('calculators/')?' aria-current="page"':''}>試算工具</a><a href="${R}terms/">股票新手翻譯器</a><a href="${R}dividends/"${p==='dividends/'?' aria-current="page"':''}>股息找價差</a><a href="${R}tools/">慢慢推薦</a><a href="${R}about/">關於</a><a class="cta" href="${R}lead/">免費清單</a></nav></div></header>
+<header class="top"><div class="w nav"><a class="logo" href="${R}">慢慢變有錢<span>.</span></a><input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label><nav><a href="${R}learn/">新手入門</a><a href="${R}notes/">筆記</a><a href="${R}family/"${p==='family/'||p.startsWith('family/')?' aria-current="page"':''}>親子理財</a><a href="${R}calculators/"${p==='calculators/'||p.startsWith('calculators/')?' aria-current="page"':''}>試算工具</a><a href="${R}terms/">股票新手翻譯器</a><a href="${R}dividends/"${p==='dividends/'?' aria-current="page"':''}>股息找價差</a><a href="${R}ai-tools/"${p==='ai-tools/'?' aria-current="page"':''}>AI 工具區</a><a href="${R}tools/">慢慢推薦</a><a href="${R}about/">關於</a><a class="cta" href="${R}lead/">免費清單</a></nav></div></header>
 <main>${rel(body)}${igCta}${rel(afterCta)}${noCta?'':cta(R)}</main>
 <footer><div class="w"><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a><br><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子理財</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a><br><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></footer></body></html>`;
   const dir=path.join(ROOT,p);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,p==='404/'?'../404.html':'index.html'),html);
@@ -355,6 +355,34 @@ rc('動盪時代的資產配置：王伯達人生財務規劃學','王伯達｜H
 <section class="tsec"><div class="w narrow"><div class="warn">⚠️ 本頁為教育性質整理，不推薦任何個股、ETF 或特定投資標的；推薦連結內容請自行評估。僅供教育參考，非投資建議。</div></div></section>`,noCta:true}));}
 // 試算工具。內容在 build/tools.js，頁殼仍由 page() 產生。要先寫出 /calculators/，存到 18 歲的「更多試算工具」才有得連。
 require('./dividends.js')({page,out});
+out.push(page({
+  p:'ai-tools/',
+  title:'AI 工具區',
+  desc:'下載 Sing Along!，在 YouTube 影片上顯示同步大字歌詞與中英字幕。',
+  noCta:true,
+  body:head('AI 工具區','下載工具，在桌面瀏覽器試用。')+
+  `<section aria-labelledby="sing-along-title"><div class="w narrow">
+  <article class="card">
+    <h2 id="sing-along-title">Sing Along!｜YouTube 大字歌詞</h2>
+    <p>在 YouTube 播放頁顯示同步大字歌詞。跟唱時文字會逐字變色，也可以慢速播放、重播一句，或匯入繁中字幕一起看。</p>
+    <p><small>試用版 1.0.8 · 桌面版 Chrome／Edge</small></p>
+    <p><a class="btn b" href="sing-along-1.0.8.zip" download>下載 Sing Along! 試用版（ZIP）</a></p>
+
+    <h3>如何安裝與試用</h3>
+    <ol>
+      <li>下載並解壓縮 ZIP。</li>
+      <li>在網址列輸入 <code>chrome://extensions/</code>（Chrome）或 <code>edge://extensions/</code>（Edge）。</li>
+      <li>開啟「開發人員模式」，點選「載入未封裝項目」（Edge 顯示「載入解壓縮」），再選取解壓後的 <code>extension</code> 資料夾。</li>
+      <li>開啟或重新整理一支 YouTube 影片，點右下角「🎵 歌詞」，再按「載入 VTT / SRT」選擇字幕。要先試畫面，可以在任一影片開頭匯入下方的測試字幕。</li>
+    </ol>
+    <p><a href="sing-along-demo.vtt" download>下載測試字幕（VTT）</a></p>
+    <p class="note">測試字幕是自編短句，用於預覽前 12 秒的大字效果。正式跟唱時，請匯入與影片對應的字幕。</p>
+
+    <h3>中英雙語與字幕儲存</h3>
+    <p>匯入英文字幕後，可再匯入繁中字幕。支援內建翻譯的瀏覽器也能試用「即時翻譯」。匯入的字幕和顯示設定會保存在目前的瀏覽器。</p>
+  </article>
+</div></section>`
+}));
 require('./tools.js')({page,head,out,SITE_URL});
 // FAMILY：親子理財。內容在 build/family.js，頁殼仍由 page() 產生。
 familyApi({page,head,out,articleLd,crumbLd,SITE_URL});
