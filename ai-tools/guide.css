@@ -125,25 +125,46 @@
   font-size: 13px;
 }
 
-.skill-step-art {
-  min-height: 76px;
-  place-content: center;
-  justify-items: center;
-  gap: 6px;
-  overflow-wrap: anywhere;
-  padding: 8px;
+.skill-platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
 }
 
-.skill-file {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border-radius: 11px;
-  background: #e1e9fb;
+.skill-platforms h3 {
+  margin: 0 0 8px;
   color: var(--b);
-  font-size: 22px;
-  font-weight: 900;
+}
+
+.skill-platforms dl {
+  margin: 10px 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #f5f8fe;
+}
+
+.skill-platforms dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding: 5px 0;
+}
+
+.skill-platforms dl div + div {
+  border-top: 1px solid var(--line);
+}
+
+.skill-platforms dd {
+  margin: 0;
+}
+
+.skill-platforms ol {
+  padding-left: 22px;
+}
+
+.skill-platforms li + li {
+  margin-top: 8px;
 }
 
 .skill-prompt,

@@ -6,7 +6,7 @@
         <div class="skill-identity">
           <span class="skill-icon" aria-hidden="true">CC</span>
           <div>
-            <p class="skill-kind">Codex 技能 · 影音翻譯</p>
+            <p class="skill-kind">Agent 技能 · 影音翻譯</p>
             <h2 id="skill-title">雙語隨看</h2>
           </div>
         </div>
@@ -26,35 +26,36 @@
       </figure>
     </article>
 
-    <h2 class="guide-heading">在 Codex 使用</h2>
-    <ol class="guide-steps">
-      <li class="card">
-        <h3><span aria-hidden="true">1</span> 下載技能包</h3>
-        <div class="guide-figure skill-step-art" aria-hidden="true">
-          <span class="skill-file">↓</span><b>sing-along-translate-skill.zip</b>
-        </div>
-        <p>下載並解壓縮，會得到 <code>sing-along-translate</code> 資料夾。</p>
-      </li>
-      <li class="card">
-        <h3><span aria-hidden="true">2</span> 放進專案</h3>
-        <div class="guide-figure skill-step-art" aria-hidden="true">
-          <span class="skill-file">▤</span><b>.agents/skills/</b>
-        </div>
-        <p>把整個資料夾放進專案的 <code>.agents/skills/</code>，再用 Codex 開啟該專案。轉檔需要 Python 3。</p>
-      </li>
-      <li class="card">
-        <h3><span aria-hidden="true">3</span> 交給 Agent 翻譯</h3>
-        <div class="guide-figure skill-step-art" aria-hidden="true">
-          <span class="skill-file">$</span><b>sing-along-translate</b>
-        </div>
-        <p>附上英文 VTT 或 SRT，再貼上下面的指令。Agent 會回傳可以匯入播放器的字幕檔。</p>
-      </li>
-    </ol>
+    <h2 class="guide-heading" id="platforms">在不同 AI 工具使用</h2>
+    <div class="skill-platforms">
+      <article class="card">
+        <h3>安裝技能包</h3>
+        <p>解壓縮後，把整個 <code>sing-along-translate</code> 資料夾放進所用工具的專案目錄。執行轉檔需要 Python 3。</p>
+        <dl>
+          <div><dt><a href="https://learn.chatgpt.com/docs/build-skills">Codex</a></dt><dd><code>.agents/skills/</code></dd></div>
+          <div><dt><a href="https://code.claude.com/docs/en/skills">Claude Code</a></dt><dd><code>.claude/skills/</code></dd></div>
+          <div><dt><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></dt><dd><code>.gemini/skills/</code></dd></div>
+          <div><dt><a href="https://cursor.com/blog/agent-best-practices">Cursor</a></dt><dd><code>.cursor/skills/</code></dd></div>
+          <div><dt><a href="https://code.visualstudio.com/docs/agents/reference/agent-skills-reference">GitHub Copilot（VS Code）</a></dt><dd><code>.github/skills/</code></dd></div>
+        </dl>
+        <p>開啟專案後，請 Agent 使用 <code>sing-along-translate</code> 處理你的英文字幕。</p>
+        <p><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude 網頁版</a>如果有開放自訂技能，可到「Plugins」上傳原始 ZIP 並啟用。</p>
+      </article>
+      <article class="card">
+        <h3>直接用 AI 對話翻譯</h3>
+        <p>在 <a href="https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt">ChatGPT</a>、<a href="https://support.google.com/gemini/answer/14903178">Gemini 網頁版</a>或 Claude 對話，附上英文字幕並貼上下面的通用指令。</p>
+        <ol>
+          <li>上傳 VTT 或 SRT。如果平台拒收，另存一份 <code>.txt</code> 或直接貼上字幕內容。</li>
+          <li>貼上通用指令，要求同格式的中英雙語字幕。</li>
+          <li>下載輸出檔；如果只有文字回覆，將完整字幕內容另存為原格式。長篇訪談可分段翻譯，每段沿用原始時間碼。</li>
+        </ol>
+      </article>
+    </div>
 
     <div class="card skill-prompt">
       <h3>試用指令</h3>
-      <label class="skill-field" for="skill-command">複製到 Codex</label>
-      <textarea id="skill-command" rows="2" readonly>使用 $sing-along-translate，把我附上的英文字幕做成中英雙語檔，保留原本的時間軸。</textarea>
+      <label class="skill-field" for="skill-command">複製到 AI 對話</label>
+      <textarea id="skill-command" rows="2" readonly>請把我提供的英文 VTT 或 SRT 轉成中英雙語字幕。保留原格式、每段時間碼及字幕順序，每段先放英文原文，再放台灣繁體中文。請回傳完整字幕檔，或只輸出可另存為字幕檔的完整內容。</textarea>
       <div class="skill-actions">
         <button class="btn b" type="button" id="copy-skill-command" hidden>複製指令</button>
         <a href="sing-along-demo.vtt" download>下載英文範例字幕</a>
