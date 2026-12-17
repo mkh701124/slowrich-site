@@ -360,8 +360,8 @@ out.push(page({
   title:'AI 工具區',
   desc:'探索可下載的 AI 技能。用 Sing Along! 讓 Codex 將英文字幕翻成繁體中文或中英雙語。',
   noCta:true,
-  extraHead:'<link rel="stylesheet" href="guide.css">',
-  body:head('AI 工具區','下載技能包，讓 Agent 幫你完成工作。')+fs.readFileSync(path.join(__dirname,'ai-tools-body.html'),'utf8')
+  extraHead:'<link rel="stylesheet" href="guide.css?v='+require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT,'ai-tools','guide.css'))).digest('hex').slice(0,12)+'">',
+  body:fs.readFileSync(path.join(__dirname,'ai-tools-body.html'),'utf8')
 }));
 require('./tools.js')({page,head,out,SITE_URL});
 // FAMILY：親子理財。內容在 build/family.js，頁殼仍由 page() 產生。
