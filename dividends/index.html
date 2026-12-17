@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生生不息情報站｜慢慢變有錢</title><meta name="description" content="台股預估股利與 5%、6%、7% 殖利率目標價，附信心度與公式失真警示。"><link rel="canonical" href="https://slowrichnotes.com/dividends/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="生生不息情報站｜慢慢變有錢"><meta property="og:description" content="台股預估股利與 5%、6%、7% 殖利率目標價，附信心度與公式失真警示。"><meta property="og:url" content="https://slowrichnotes.com/dividends/"><meta property="og:image" content="https://slowrichnotes.com/assets/og.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://slowrichnotes.com/assets/og.png">
+<meta name="theme-color" content="#1E3A8A"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css?v=6"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="w nav"><a class="logo" href="../">慢慢變有錢<span>.</span></a><input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label><nav><a href="../learn/">新手入門</a><a href="../notes/">筆記</a><a href="../family/">親子理財</a><a href="../calculators/">試算工具</a><a href="../terms/">股票新手翻譯器</a><a href="../tools/">慢慢推薦</a><a href="../about/">關於</a><a class="cta" href="../lead/">免費清單</a></nav></div></header>
+<main><div class="dividend-app">
+<header>
+  <h1>生生不息情報站</h1>
+  <p class="sub">生生不息情報站 — 年底撿漏專區 · 在董事會公告前，先估今年有沒有機會配到 5% / 6% / 7% · 共 <span id="stockCount">—</span> 檔 · 資料日期 <span id="updatedAt">—</span></p>
+  <p class="method">預估股利 = 預估全年 EPS × 配發率 ｜ 預估殖利率 = 預估股利 ÷ 現價 ｜ 目標價 = 預估股利 ÷ 門檻（5% / 6% / 7%）</p>
+</header>
+
+<div class="div-content">
+  <section class="search-box">
+    <label for="searchInput">搜尋股票</label><input id="searchInput" type="text" placeholder="輸入代號或名稱，例如 2881、富邦金、中華電…" autocomplete="off">
+    <div class="hint">試試：2881 富邦金 · 2891 中信金 · 2412 中華電 · 2317 鴻海</div>
+  </section>
+
+  <section class="thresh">
+    <span class="thresh-label">殖利率門檻：</span>
+    <button data-threshold="5">5%</button>
+    <button data-threshold="6" class="active">6%</button>
+    <button data-threshold="7">7%</button>
+  </section>
+
+  <section class="tabs">
+    <button data-rank="score" class="active">最可能達 6%</button>
+    <button data-rank="yield">預估殖利率最高</button>
+    <button data-rank="distance">離 6% 最近</button>
+    <button data-rank="stable">配發最穩</button>
+  </section>
+
+  <p id="loadStatus" role="status">正在載入資料…</p><p class="hint">價格基準：<span id="priceAsOf">—</span>。此為資料快照，非即時報價。</p><section id="detail" class="detail hidden"></section>
+
+  <section class="table-scroll" tabindex="0" aria-label="股票預估表，可左右捲動">
+    <table id="rankTable">
+      <thead><tr><th>#</th><th>股票</th><th>現價</th><th>預估股利</th><th>預估殖利率</th><th id="targetHeader">6% 目標價</th><th>離目標</th><th>信心</th><th></th></tr></thead>
+      <tbody id="rankBody"></tbody>
+    </table>
+  </section>
+
+  <section class="note">
+    <h2>怎麼看這張表</h2>
+    <ul>
+      <li><b>門檻切換：</b>上方 5% / 6% / 7% 按鈕可切換，目標價、離目標、「最可能達標」和「離門檻最近」排名都會跟著重算。6% 包含 7% 以上——切到 7% 只是把標準拉得更嚴，不是把 7% 排除在外。</li>
+      <li><b>預估殖利率達門檻</b> 不代表一定配得到，要看信心度。金融股用調整後獲利算，信心標「中」。</li>
+      <li><b>離目標負數</b> 代表現價已低於該門檻目標價；正數代表現價高於目標價的比例（以目標價為分母），不是以現價計算的所需跌幅。</li>
+      <li><b>⚠️公式失真警示：</b>南亞 1303、創見 2451、興富發 2542、南亞科 2408、華邦電 2344、威剛 3260、群聯 8299、力積電 6770、華新 1605、南港 2101、藍天 2362、京城銀 2809、華固 2548、潤泰新 9945、潤泰全 2915 的預估殖利率是配發率失真 / 一次性獲利 / 超額配發 / 權益法收益造成的，數字保留在表裡但不可直接採信，綜合分已壓到 60 分以下。</li>
+      <li><b>填息</b> 才是真的賺，領到股息當下總資產不變，之後漲回除息前價格才算賺。</li>
+      <li>預估不是保證，不構成投資建議。股價每天變，排名以更新日期為準。</li>
+    </ul>
+    <p class="src">資料來源：公開資訊觀測站、證交所、公司法說會、Finnhub 預估。資料與研究說明沿用交接版本，預估仍須以公司正式公告核對。</p>
+  </section>
+</div>
+<noscript>請啟用 JavaScript 以使用搜尋與排名。</noscript></div><script src="app.js" defer></script></main>
+<footer><div class="w"><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a><br><a href="../privacy/">隱私權政策</a>・<a href="../disclaimer/">免責聲明</a>・<a href="../family/">親子理財</a>・<a href="../calculators/">試算工具</a>・<a href="../tools/">慢慢推薦</a>・<a href="../about/">關於</a><br><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></footer></body></html>

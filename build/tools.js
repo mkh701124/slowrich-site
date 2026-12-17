@@ -9,6 +9,7 @@ const WARN = '⚠️ 本內容僅供教育參考，非投資建議，投資有�
 
 // href 是站內路徑，不含開頭斜線。產生頁面時會加上該頁的相對前綴。
 const TOOLS = [
+  {title:'生生不息情報站',href:'dividends/',desc:'比較台股預估股利與 5% / 6% / 7% 殖利率目標價；預估不是保證，請搭配信心度與公式失真警示。'},
   {
     title: CALC_TITLE,
     href: 'family/save-to-18/',

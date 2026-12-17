@@ -215,6 +215,7 @@ ${relItem('family/etf-types/','親子理財',familyApi.ETF_TITLE)}
 // HOME
 out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'你的第一個 100 萬，比你想的還近。每月該投入多少、該投多久？從 0 開始的教育試算，報酬是假設、不是保證。也有給投資新手的白話筆記。',jsonLd:websiteLd(),cssVer:'12',body:`
 ${homeGoalSection()}
+<section><div class="w"><a class="card" href="{R}dividends/"><small>股利預估工具</small><h2>生生不息情報站</h2><p>比較台股 5% / 6% / 7% 殖利率目標價，查看預估股利、信心度與公式失真警示。</p><span class="more">查看情報站</span></a></div></section>
 <section><div class="w"><h2>第一次投資？從這三步開始</h2><p class="sub">照順序讀，先把基本觀念建立起來。</p><div class="grid g3">
 <a class="card" href="{R}learn/before-you-invest-3-things/"><div class="i">①</div><b>先顧好地基</b><p>緊急預備金、高利率負債、寫下目標，投資前先做好。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}terms/"><div class="i">②</div><b>看懂基本名詞</b><p>ETF、殖利率、本益比……用一句白話講清楚。</p><span class="more">打開股票新手翻譯器 →</span></a>
@@ -353,6 +354,7 @@ rc('動盪時代的資產配置：王伯達人生財務規劃學','王伯達｜H
 <section class="tsec"><div class="w"><div class="tcta"><picture><source srcset="{R}assets/img/manman.webp" type="image/webp"><img src="{R}assets/img/manman.png" width="210" height="720" alt="品牌大使慢慢"></picture><div><h2>還不知道從哪開始？</h2><p>先領取免費的《投資新手入門清單》，跟著勾選，一次做一件事。</p><a class="btn g" href="{R}lead/">領取《投資新手入門清單》→</a><p style="margin:10px 0 0;font-size:14px"><a href="{R}lead/oneperson/" style="color:#F59E0B;font-weight:700">你要的是一人公司做事系統？</a></p></div></div></div></section>
 <section class="tsec"><div class="w narrow"><div class="warn">⚠️ 本頁為教育性質整理，不推薦任何個股、ETF 或特定投資標的；推薦連結內容請自行評估。僅供教育參考，非投資建議。</div></div></section>`,noCta:true}));}
 // 試算工具。內容在 build/tools.js，頁殼仍由 page() 產生。要先寫出 /calculators/，存到 18 歲的「更多試算工具」才有得連。
+require('./dividends.js')({page,out});
 require('./tools.js')({page,head,out,SITE_URL});
 // FAMILY：親子理財。內容在 build/family.js，頁殼仍由 page() 產生。
 familyApi({page,head,out,articleLd,crumbLd,SITE_URL});
