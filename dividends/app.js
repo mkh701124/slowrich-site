@@ -84,10 +84,96 @@ function markMatch(content, matches) {
   return matches ? `<span class="condition-match">${content}<span class="match-label">（符合標示條件）</span></span>` : content;
 }
 
-function render(){
+const byId = id => document.getElementById(id);
+const narrow = matchMedia('(max-width: 760px)');
+let chosenView = null, filter = '', limit = 10;
+const icon = name => `<svg class="div-icon" aria-hidden="true"><use href="#div-${name}"/></svg>`;
+function conditions(s) {
+  const gap = targetFor(s) > 0 && distFor(s) <= -10;
+  const pe = Number.isFinite(s.pe) && Number.isFinite(s.peer_pe) && s.pe < s.peer_pe;
+  const confidence = s.confidence === '高';
+  return {gap, pe, confidence, all: gap && pe && confidence};
+}
+function bars(rows, unit) {
+  const max = Math.max(0, ...rows.map(([,v])=>Number.isFinite(v)?v:0));
+  return rows.map(([label,v,tone])=>`<div class="price-line ${tone||''}"><span>${label}</span>
+    <i aria-hidden="true"><em style="width:${max && Number.isFinite(v)?100*v/max:0}%"></em></i>
+    <b>${Number.isFinite(v)?Number(v.toFixed(2))+' '+unit:'—'}</b></div>`).join('');
+}
+function historyChart(s, key) {
+  const years = s.dividend_history || [];
+  const cash = key === 'cash';
+  const max = Math.max(0,...years.map(y=>y[key]||0));
+  const yPos = v=>max ? 94-86*v/max : 94;
+  const xPos = i=>50+i*100;
+  const plot = years.map((y,i)=>{
+    const v=y[key], prev=years[i-1]?.[key];
+    if(!Number.isFinite(v)) return '';
+    if(cash) return `<rect x="${xPos(i)-23}" y="${yPos(v)}" width="46" height="${94-yPos(v)}" rx="5" fill="#557ed8"/>`;
+    const line=Number.isFinite(prev)?`<line x1="${xPos(i-1)}" y1="${yPos(prev)}" x2="${xPos(i)}" y2="${yPos(v)}" stroke="#198678" stroke-width="3"/>`:'';
+    return line+`<circle cx="${xPos(i)}" cy="${yPos(v)}" r="6" fill="#198678"/>`;
+  }).join('');
+  const labels = field=>years.map(y=>`<span>${field?displayMetric(y[key]):y.year}</span>`).join('');
+  return `<div class="plot"><b>${cash?'每股現金股利（元）':'年度殖利率（%）'}</b>
+    <div>${labels(true)}</div><svg viewBox="0 0 500 102" preserveAspectRatio="none" aria-hidden="true">${plot}</svg>
+    <div>${labels(false)}</div></div>`;
+}
+function analysis(s) {
+  const t=targetFor(s);
+  return `<div class="plots">${historyChart(s,'cash')}${historyChart(s,'yield_pct')}
+    <div class="plot"><b>本益比比較</b>${bars([['個股',s.pe],['同業',s.peer_pe,'mint']],'倍')}
+    <small>同業採同市場、同產業其他公司的有效本益比中位數。</small></div>
+    <div class="plot"><b>價格比較</b>${bars([['現價',s.price],['還原價',s.implied_price,'mint'],...[5,6,7].map(n=>[n+'% 目標',s['target_'+n+'pct']||null,n===currentThreshold?'gold':''])],'元')}</div></div>
+    <p class="hint">「—」表示不適用或缺少資料。歷史圖依除息年度統計，最近一年截至資料日。</p>
+    <div class="math-box"><b>代入預估股利中間值</b>
+    <p>預估殖利率 ＝ ${s.div_mid} 元 ÷ ${s.price} 元 × 100% ≈ ${s.yield_mid}%</p>
+    <p>還原價${Number.isFinite(s.implied_price)?' ＝ '+s.div_mid+' 元 ÷ '+displayMetric(s.avg_yield_5y,'%')+' ≈ '+displayMetric(s.implied_price,' 元'):'無法比較'}</p>
+    <p>${currentThreshold}% 目標價${t?' ＝ '+s.div_mid+' 元 ÷ '+currentThreshold+'% ≈ '+t+' 元':'無法估算'}</p></div>`;
+}
+function bindViews() {
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{chosenView=b.dataset.view;render()});
+  narrow.addEventListener('change',()=>{if(!chosenView) render()});
+  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+    filter=filter===b.dataset.filter?'':b.dataset.filter; render();
+  });
+  byId('resetScan').onclick=()=>{filter='';render()};
+  byId('moreCards').onclick=()=>{limit+=10;render(true)};
+  for(const b of document.querySelectorAll('.column-sort')){
+    for(const dir of ['descending','ascending']){
+      byId('cardSort').add(new Option(b.firstChild.textContent.trim()+(dir==='descending'?' ↓':' ↑'),b.dataset.sortField+':'+dir));
+    }
+  }
+  byId('cardSort').onchange=e=>{
+    const [field,direction]=e.target.value.split(':');
+    columnSort=field?{field,direction}:null;render();
+  };
+}
+bindViews();
+
+function render(append=false){
+  if(append!==true) limit=10;
+  const cards=(chosenView|| (narrow.matches?'cards':'table'))==='cards';
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.view==='cards')===cards)));
+  document.querySelector('.table-scroll').hidden=cards;
+  byId('targetGapHelp').hidden=cards;
+  byId('stockCards').hidden=byId('cardSort').hidden=!cards;
+  byId('cardSort').value=columnSort?columnSort.field+':'+columnSort.direction:'';
+  byId('thresholdExample').textContent='假設每股配 3 元，選 '+currentThreshold+'% 時，目標價約為 '+Number((300/currentThreshold).toFixed(2))+' 元。';
+
   document.querySelectorAll(".thresh button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.threshold)===currentThreshold)));
   const body=document.getElementById("rankBody");
-  const sorted=sortList(currentRank, currentList);
+  const base=sortList(currentRank, currentList);
+  const sorted=filter?base.filter(s=>conditions(s)[filter]):base;
+  byId('scanInfo').textContent=currentThreshold+'% 門檻 · 共 '+base.length+' 檔';
+  document.querySelectorAll('[data-filter]').forEach(b=>{
+    const key=b.dataset.filter;
+    const count=base.filter(s=>conditions(s)[key]).length;
+    b.querySelector('strong').textContent=key!=='gap'&&!STOCKS.some(s=>Number.isFinite(s.peer_pe))?'缺資料':count+' 檔';
+    b.setAttribute('aria-pressed',String(filter===key));
+  });
+  byId('resetScan').hidden=!filter;
+  byId('moreCards').hidden=!cards||limit>=sorted.length;
+
   if (columnSort) sorted.sort((a,b) => compareColumn(a,b,columnSort));
   document.querySelectorAll('.column-sort').forEach(button => {
     const header = button.closest('th');
@@ -106,43 +192,61 @@ function render(){
     b.setAttribute("aria-pressed", String(b.dataset.rank === currentRank));
   });
   document.getElementById("loadStatus").textContent = sorted.length ? `找到 ${sorted.length} 檔股票` : "找不到符合的股票，請試試其他代號或名稱。";
-  if(currentRank==='gap') document.getElementById('loadStatus').textContent = sorted.length ? `找到 ${sorted.length} 檔可比較股票（排除失真及歷史資料不足者）` : '目前沒有符合條件且具備近 5 年平均殖利率的股票；歷史資料待補齊。';
-  body.innerHTML=sorted.map((s,i)=>{
+  if(currentRank==='gap') byId('loadStatus').textContent='可比較 '+sorted.length+' 檔（排除公式失真及歷史資料不足者）';
+  if(filter) byId('loadStatus').textContent='篩選中 · '+({gap:'低於目標價 10% 以上',pe:'本益比低於同業',all:'三項皆符合'})[filter]+' · '+sorted.length+' 檔';
+  (cards?body:byId('stockCards')).replaceChildren();
+  const container=cards?byId('stockCards'):body;
+  const visible=cards?sorted.slice(0,limit):sorted;
+  container.innerHTML=visible.map((s,i)=>{
     const d = distFor(s);
-    const gapMatches = highlightGap.checked && Number.isFinite(d) && d <= -10;
-    const peMatches = highlightPe.checked && Number.isFinite(s.pe) && Number.isFinite(s.peer_pe) && s.pe < s.peer_pe;
-    const confidenceMatches = highlightConfidence.checked && s.confidence === '高';
+    const match=conditions(s);
+    const gapMatches=highlightGap.checked && match.gap;
+    const peMatches=highlightPe.checked && match.pe;
+    const confidenceMatches=highlightConfidence.checked && match.confidence;
+    const all=gapMatches && peMatches && confidenceMatches;
+    const name=markMatch(stockChartLink(s),all)+(all?'<small class="all-match">三項符合</small>':'');
     const dist = d===null ? "—" : (d>0 ? `+${d}%` : `${d}%`);
     const y = s.yield_mid>=currentThreshold ? `<span class="badge">${s.yield_mid}%</span>` : s.yield_mid>=currentThreshold-1 ? `<span class="badge warn">${s.yield_mid}%</span>` : `${s.yield_mid}%`;
     const comparisonNotApplicable = (s.confidence_note || '').startsWith('⚠️公式失真警示') || s.avg_yield_5y === 0;
     const impliedPrice = comparisonNotApplicable ? '不適用' : displayMetric(s.implied_price, ' 元');
     const yieldGap = comparisonNotApplicable ? '不適用' : displayMetric(s.yield_gap_pct, '%');
+    if(cards) {
+      const gapText=d===null?'無法估算目標價':d===0?'現價等於目標價':`現價比目標價${d<0?'低':'高'} ${Math.abs(d)}%`;
+      return `<article class="stock-tile">
+        <div class="tile-head"><span>#${i+1}　${name}</span>${markMatch('信心度'+s.confidence,confidenceMatches)}</div>
+        ${s.confidence_note.startsWith('⚠️')?'<small class="all-match">公式失真，請查看算法</small>':''}
+        ${bars([['現價',s.price],[currentThreshold+'% 目標',targetFor(s)||null,'mint']],'元')}
+        <b class="gap-text">${markMatch(gapText,gapMatches)}</b>
+        <div class="tile-numbers"><span>預估殖利率<b>${s.yield_mid}%</b></span><span>5 年平均殖利率<b>${displayMetric(s.avg_yield_5y,'%')}</b></span><span>還原價<b>${impliedPrice}</b></span></div>
+        <div class="tile-row">預估股利 ${s.div_low}～${s.div_high} 元 <span>偏離度 ${yieldGap}</span></div>
+        <div class="tile-row">${icon('scale')}${markMatch('本益比 '+displayMetric(s.pe,' 倍'),peMatches)}<span>同業 ${displayMetric(s.peer_pe,' 倍')}</span></div>
+        <button class="detail-btn" onclick="showDetail('${s.code}')">${icon('chart')} 看算法與圖表</button>
+      </article>`;
+    }
     return `<tr>
-      <td>${i+1}</td><td>${markMatch(stockChartLink(s), gapMatches && peMatches && confidenceMatches)}</td><td class="num mobile-hide">${s.price}</td>
+      <td>${i+1}</td><td>${name}</td><td class="num mobile-hide">${s.price}</td>
       <td class="num">${s.div_low} - ${s.div_high}元</td><td class="num">${y}</td>
       <td class="num history-value">${displayMetric(s.avg_yield_5y, '%')}</td><td class="num history-value">${impliedPrice}</td>
       <td class="num valuation-value">${markMatch(displayMetric(s.pe, ' 倍'), peMatches)}</td><td class="num valuation-value">${displayMetric(s.peer_pe, ' 倍')}</td>
-      <td class="num">${targetFor(s)}元</td><td class="num">${markMatch(dist, gapMatches)}</td><td>${markMatch(s.confidence, confidenceMatches)}</td>
+      <td class="num">${targetFor(s)?targetFor(s)+"元":"—"}</td><td class="num">${markMatch(dist, gapMatches)}</td><td>${markMatch(s.confidence, confidenceMatches)}</td>
       <td class="num">${yieldGap}</td><td><button class="detail-btn" onclick="showDetail('${s.code}')">看算法</button></td>
     </tr>`;
   }).join("");
 }
-let openCode = null;
+
 function showDetail(code){
   const s=STOCKS.find(x=>x.code===code); if(!s) return;
-  openCode = code;
+
   const el=document.getElementById("detail");
-  el.classList.remove("hidden");
-  const t5=s.target_5pct, t6=s.target_6pct, t7=s.target_7pct, t=targetFor(s), d=distFor(s);
-  el.innerHTML=`<h2>${s.name} ${s.code} — 有沒有機會到 ${currentThreshold}%？</h2>
-  <p>${s.note}</p>
+
+  const t=targetFor(s), d=distFor(s);
+  el.innerHTML=`<h2 id="reportTitle">${s.name} ${s.code} — 有沒有機會到 ${currentThreshold}%？</h2>
+  <p>${s.confidence_note.startsWith("⚠️") ? s.confidence_note : s.note}</p>
+  ${analysis(s)}
   <div class="grid">
     <div class="cell"><span>現價 (${priceAsOf})</span><b>${s.price} 元</b></div>
     <div class="cell"><span>預估股利區間</span><b>${s.div_low} - ${s.div_high} 元</b></div>
     <div class="cell"><span>預估殖利率</span><b>${s.yield_mid}%</b></div>
-    <div class="cell"><span>5% 目標價</span><b>${t5} 元</b></div>
-    <div class="cell"><span>6% 目標價</span><b>${t6} 元</b></div>
-    <div class="cell"><span>7% 目標價</span><b>${t7} 元</b></div>
     <div class="cell"><span>前三季 EPS</span><b>${s.q3_eps} 元</b></div>
     <div class="cell"><span>預估全年 EPS</span><b>${s.full_eps_low} - ${s.full_eps_high} 元</b></div>
     <div class="cell"><span>近 5 年平均殖利率</span><b>${displayMetric(s.avg_yield_5y,'%')}</b></div>
@@ -151,12 +255,13 @@ function showDetail(code){
     <div class="cell"><span>殖利率偏離度</span><b>${(s.confidence_note||'').startsWith('⚠️公式失真警示') ? '不適用' : displayMetric(s.yield_gap_pct,'%')}</b></div>
   </div>
   ${dividendHistory(s)}
-  <p>殖利率高於歷史平均，可能透過股價上漲或未來股利下降而縮小差距。歷史平均不是市場共識，還原價不代表股價會漲到。</p>
-  <p><b>算法：</b>${s.confidence_note}</p>
+  <p>若預估殖利率高於歷史平均，可能透過股價上漲或未來股利下降而縮小差距。歷史平均不是市場共識，還原價不代表股價會漲到。</p>
+  <p><b>算法：</b>${s.confidence_note.startsWith("⚠️") ? s.note : s.confidence_note}</p>
   <p><b>過去配發：</b>${s.payout_history}</p>
   <p><b>填息：</b>${s.fill_days} ｜ <b>信心度：</b>${s.confidence} ｜ <b>${currentThreshold}% 綜合分：</b>${scoreFor(s)} / 100</p>
   <p style="color:#666;font-size:13px">結論：${d===null ? "預估股利為 0，無法用公式估算目標價，今年大機率不配息。" : (s.yield_mid>=currentThreshold ? "以預估中間值看，已達到 "+currentThreshold+"%，但要看信心度與最終公告。" : "以預估中間值看，現價殖利率 "+s.yield_mid+"%，要到 "+currentThreshold+"% 股價需跌到 "+t+" 元附近（離目標 "+(d>0?"+":"")+d+"%）。")}</p>`;
-  el.scrollIntoView({behavior:"smooth"});
+  byId("report").showModal();
+  byId("report").scrollTop=0;
 }
 document.querySelectorAll('.column-sort').forEach(button => {
   button.addEventListener('click', () => {
@@ -195,13 +300,11 @@ document.querySelectorAll(".thresh button").forEach(b=>{
     document.querySelectorAll(".thresh button").forEach(x=>x.classList.remove("active"));
     b.classList.add("active"); currentThreshold=parseInt(b.dataset.threshold,10);
     render();
-    if(openCode) showDetail(openCode);
   });
 });
 document.getElementById("searchInput").addEventListener("input",(e)=>{
   const q=e.target.value.trim().toLowerCase();
   currentList = !q ? [...STOCKS] : STOCKS.filter(s=>s.code.includes(q) || s.name.toLowerCase().includes(q));
-  if(openCode && !currentList.some(s=>s.code===openCode)){openCode=null;document.getElementById("detail").classList.add("hidden");}
   render();
 });
 async function loadStocks(){

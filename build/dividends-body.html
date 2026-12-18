@@ -5,19 +5,51 @@
       <div class="dividend-purpose">
         <p class="dividend-kicker">年底撿漏專區</p>
         <h1>跟著股息找價差</h1>
-        <p class="sub">用預估股利和近 5 年平均殖利率算出還原價。把它跟現價比一比，找值得研究的補漲候選。</p>
+        <p class="sub">如果今年的殖利率跟過去 5 年平均一樣，股價會是多少？把算出的「還原價」跟現價比一比，找出值得研究的股票。</p>
         <p class="dividend-meta">共 <span id="stockCount">—</span> 檔 <span class="meta-dot" aria-hidden="true">·</span> 資料日期 <span id="updatedAt">—</span></p>
       </div>
       <figure class="dividend-example">
-        <figcaption>一張圖看懂價差 <span>假設示例</span></figcaption>
-        <p class="example-equation">預估配 <b>2 元</b> ÷ 近 5 年平均殖利率 <b>5%</b> ＝ 還原價 <b>40 元</b></p>
-        <div class="example-bar-row">
-          <span>現價</span><div class="example-track" aria-hidden="true"><div class="example-bar example-bar-current"></div></div><b>32 元</b>
+        <figcaption>從股息算出還原價 <span>假設範例</span></figcaption>
+        <div class="example-equation">
+          <div>
+            <svg viewBox="0 0 80 60" aria-hidden="true">
+              <ellipse cx="40" cy="54" rx="33" ry="4" fill="#e2ebff" stroke="none"/>
+              <path fill="#ffba39" d="M10 24v22a19 7 0 0 0 38 0V24"/>
+              <path d="M10 31a19 7 0 0 0 38 0M10 38a19 7 0 0 0 38 0"/>
+              <ellipse cx="29" cy="24" rx="19" ry="7" fill="#ffe599"/>
+              <circle cx="51" cy="34" r="19" fill="#ffcf58"/>
+              <circle cx="51" cy="34" r="14" fill="#ffe99f" stroke="#efa025"/>
+              <path d="M56 28h-7a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-7m5-15v18M24 4v10m-5-5h10M68 6v6m-3-3h6"/>
+            </svg>
+            預估每股股利<b>2 元</b>
+          </div>
+          <span>÷</span>
+          <div>
+            <svg viewBox="0 0 80 60" aria-hidden="true">
+              <ellipse cx="40" cy="54" rx="33" ry="4" fill="#e2ebff" stroke="none"/>
+              <rect x="15" y="10" width="50" height="43" rx="6" fill="#e8f4ff"/>
+              <path fill="#76b9ff" d="M15 23v-7q0-6 6-6h38q6 0 6 6v7Z"/>
+              <path d="M26 5v10M54 5v10M33 46l14-16" stroke-width="3"/>
+              <circle cx="33" cy="33" r="3" fill="#76b9ff"/><circle cx="47" cy="43" r="3" fill="#76b9ff"/>
+            </svg>
+            近 5 年<wbr>平均殖利率<b>5%</b>
+          </div>
+          <span>＝</span>
+          <div>
+            <svg viewBox="0 0 80 60" aria-hidden="true">
+              <ellipse cx="40" cy="54" rx="33" ry="4" fill="#e2ebff" stroke="none"/>
+              <path fill="#7de4cf" d="M12 31 36 7h21l4 4v20L37 55q-3 3-6 0L12 37q-3-3 0-6Z"/>
+              <circle cx="51" cy="17" r="4" fill="white"/>
+              <path d="M51 17C67-7 83 12 61 20M37 24l-9 9m3 3 8 8m-4-12 8 8M14 7v10m-5-5h10"/>
+            </svg>
+            還原價<b>40 元</b>
+          </div>
         </div>
-        <div class="example-bar-row">
-          <span>還原價</span><div class="example-track" aria-hidden="true"><div class="example-bar"></div></div><b>40 元</b>
+        <div class="example-prices">
+          <div>還原價<i aria-hidden="true"></i><b>40 元</b></div>
+          <div>現價<i aria-hidden="true"></i><b>32 元</b></div>
         </div>
-        <p class="example-takeaway">現價比還原價低 <strong>8 元</strong>。補漲與否，還要看股利能否維持。</p>
+        <p class="example-takeaway">現價比還原價低 <strong>8 元</strong>，相差 <strong>20%</strong></p>
       </figure>
     </div>
     <details class="hero-formulas">
@@ -33,7 +65,24 @@
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="div-target" viewBox="0 0 48 48"><circle cx="22" cy="26" r="18" fill="#ffd46b"/><circle cx="22" cy="26" r="12" fill="white"/><circle cx="22" cy="26" r="6" fill="#ffaf4a"/><path d="M22 26 38 10m-6 6V9l8-7v6h6l-7 8Z" fill="#7ddfd1"/></symbol>
+<symbol id="div-scale" viewBox="0 0 48 48"><path d="M24 8v32M6 15l36-5M11 15 3 31h16L11 15Zm26-4-8 16h16Z"/><path fill="#7de4cf" d="M3 31a8 7 0 0 0 16 0ZM29 27a8 7 0 0 0 16 0Z"/><path fill="#8fcaff" d="M13 44q11-13 22 0Z"/><circle cx="24" cy="12" r="4" fill="#ffd272"/></symbol>
+<symbol id="div-shield" viewBox="0 0 48 48"><path fill="#94caff" d="M24 3Q16 10 6 10v12q1 14 18 23 17-9 18-23V10Q32 10 24 3Z"/><path d="m15 23 7 7 12-14" stroke-width="4" stroke="white"/></symbol>
+<symbol id="div-star" viewBox="0 0 48 48"><path fill="#ffda76" d="m24 3 6 13 15 2-11 11 3 15-13-7-13 7 3-15L3 18l15-2Z"/><path d="m17 25 5 5 10-11" stroke-width="3"/></symbol>
+<symbol id="div-book" viewBox="0 0 48 48"><path fill="#afccff" d="M3 10h42v31H3Z"/><path fill="#fff1c4" d="M24 10Q14 4 6 6v30q9-2 18 4 9-6 18-4V6q-8-2-18 4v30"/><path d="M11 15l8 2m-8 5 8 2m10-7 8-2m-8 9 8-2"/></symbol>
+<symbol id="div-chart" viewBox="0 0 48 48"><path fill="#8ac6ff" d="M5 42V29h8v13Zm15 0V19h8v23Z"/><path fill="#7de4cf" d="M35 42V9h8v33Z"/><path d="M4 19 17 7l5 4 8-8M2 42h44"/></symbol>
+<symbol id="div-leaf" viewBox="0 0 48 48"><path fill="#80dfba" d="M24 32Q4 32 4 15q20-1 20 17Zm0-9q1-18 20-18-1 19-20 18Z"/><path d="M24 23v19M10 43q14-10 28 0Z" fill="#ffd46a"/></symbol>
+<symbol id="div-tree" viewBox="0 0 48 48"><path fill="#75d7ac" d="M13 33Q-2 28 9 16 11 2 24 3q14 0 15 13 11 13-4 17Z"/><path d="M24 43V16m0 14 9-10m-9 5-7-6M13 43h22"/></symbol>
+<symbol id="div-pine" viewBox="0 0 48 48"><path fill="#4bc9b1" d="M24 2 10 19h6L6 30h7L4 40h40l-9-10h7L32 19h6Z"/><path d="M24 45V20m0 15 9-7m-9 0-5-4"/></symbol>
+</svg>
 <div class="div-content">
+  <div class="scan-title"><h2>條件速覽</h2><span id="scanInfo"></span></div>
+  <div class="scan-grid">
+    <button data-filter="gap"><svg class="div-icon" aria-hidden="true"><use href="#div-target"/></svg><span>低於目標價<br>10% 以上</span><strong>—</strong></button>
+    <button data-filter="pe"><svg class="div-icon" aria-hidden="true"><use href="#div-scale"/></svg><span>本益比<br>低於同業</span><strong>—</strong></button>
+    <button data-filter="all"><svg class="div-icon" aria-hidden="true"><use href="#div-star"/></svg><span>三項皆符合<br>含高信心</span><strong>—</strong></button>
+  </div>
+  <p class="hint">點卡片篩選，再點一次取消。統計以搜尋及排行範圍為準，採用資料快照。</p>
   <div class="dividend-controls">
   <section class="search-box">
     <label for="searchInput">搜尋股票</label><input id="searchInput" type="text" placeholder="輸入代號或名稱，例如 2881、富邦金、中華電…" autocomplete="off">
@@ -41,10 +90,11 @@
   </section>
 
   <section class="thresh">
-    <span class="thresh-label">殖利率門檻：</span>
-    <button data-threshold="5">5%</button>
-    <button data-threshold="6" class="active">6%</button>
-    <button data-threshold="7">7%</button>
+    <span class="thresh-label">殖利率門檻</span>
+    <button data-threshold="5" class=""><svg class="div-icon" aria-hidden="true"><use href="#div-leaf"/></svg><b>5%</b><small>目標價較高</small></button>
+    <button data-threshold="6" class="active"><svg class="div-icon" aria-hidden="true"><use href="#div-tree"/></svg><b>6%</b><small>預設門檻</small></button>
+    <button data-threshold="7" class=""><svg class="div-icon" aria-hidden="true"><use href="#div-pine"/></svg><b>7%</b><small>目標價較低</small></button>
+    <p id="thresholdExample"></p>
   </section>
 
   <section class="tabs">
@@ -56,10 +106,10 @@
   </section>
   <fieldset class="highlight-options" aria-describedby="highlightHelp">
     <legend>紅框標示</legend>
-    <label><input type="checkbox" id="highlightGap" autocomplete="off"> 現價低於目標價 10% 以上</label>
-    <label><input type="checkbox" id="highlightPe" autocomplete="off"> 本益比低於同業</label>
-    <label><input type="checkbox" id="highlightConfidence" autocomplete="off"> 信心度高</label>
-    <p class="hint" id="highlightHelp">勾選條件就標出符合的欄位。三項全開且全符合時，也會框住股票名稱。</p>
+    <label><svg class="div-icon" aria-hidden="true"><use href="#div-target"/></svg><input type="checkbox" id="highlightGap" autocomplete="off"> 現價低於目標價 10% 以上</label>
+    <label><svg class="div-icon" aria-hidden="true"><use href="#div-scale"/></svg><input type="checkbox" id="highlightPe" autocomplete="off"> 本益比低於同業</label>
+    <label><svg class="div-icon" aria-hidden="true"><use href="#div-shield"/></svg><input type="checkbox" id="highlightConfidence" autocomplete="off"> 信心度高</label>
+    <p class="hint" id="highlightHelp">只標示，不篩選。三項全開且全符合時，也會框住股票名稱。</p>
   </fieldset>
   </div>
 
@@ -68,7 +118,14 @@
     <p id="loadStatus" role="status">正在載入資料…</p>
     <p class="hint">價格基準：<span id="priceAsOf">—</span>。此為資料快照，非即時報價。</p>
   </div>
-  <section id="detail" class="detail hidden"></section>
+  <dialog id="report" aria-labelledby="reportTitle"><form method="dialog"><button>關閉分析 ×</button></form><section id="detail" class="detail"></section></dialog>
+  <div class="rank-tools">
+    <div><button data-view="cards">卡片</button><button data-view="table">表格</button></div>
+    <select id="cardSort" aria-label="卡片排序"><option value="">使用上方排行</option></select>
+    <button id="resetScan" hidden>取消篩選 ×</button>
+  </div>
+  <div id="stockCards"></div>
+  <button id="moreCards" hidden>再看 10 檔</button>
 
   <p class="hint" id="targetGapHelp"><b>現價與目標價差：</b>以目前選擇的殖利率門檻所對應的目標價為基準。−5% 代表現價比目標價低 5%，+5% 代表現價比目標價高 5%，0% 代表兩者相同。</p>
   <section class="table-scroll" tabindex="0" aria-label="股票預估表，可左右捲動">
@@ -94,6 +151,13 @@
   <p class="hint"><b>還原價：</b>假設預估股利成立，且殖利率回到過去 5 年平均時的理論價格。例如預估股利 2 元 ÷ 歷史平均殖利率 5% ＝ 40 元。</p>
   <p class="hint" id="valuationHelp"><b>本益比：</b>股價相當於每股盈餘的幾倍。<b>同業本益比：</b>同市場、同產業的其他公司中，取有效正本益比的中位數，至少需要 3 家。資料日期 <span id="valuationDates">載入中…</span>。來源：<a href="https://openapi.twse.com.tw/">臺灣證交所</a>、<a href="https://www.tpex.org.tw/openapi/">櫃買中心</a>。</p>
 
+  <section class="div-school"><h2><svg class="div-icon" aria-hidden="true"><use href="#div-book"/></svg>新手小教室</h2>
+    <details><summary><svg class="div-icon" aria-hidden="true"><use href="#div-chart"/></svg>殖利率越高越好嗎？</summary><p>同樣配 2 元，股價 50 元時殖利率是 4%，跌到 40 元就變成 5%。比率變高，每股領到的錢卻一樣。</p></details>
+    <details><summary><svg class="div-icon" aria-hidden="true"><use href="#div-book"/></svg>什麼是高殖利率陷阱？</summary><p>假設股價是 40 元，原本估配 4 元，看起來有 10%。如果最後只配 1 元，殖利率就只有 2.5%。可以先看近五年配息，再核對公司公告。</p></details>
+    <details><summary><svg class="div-icon" aria-hidden="true"><use href="#div-target"/></svg>低於還原價就會補漲嗎？</summary><p>不一定。還原價假設殖利率回到歷史平均。以 5% 為例，預估股利從 2 元降到 1 元，還原價也會從 40 元降到 20 元。</p></details>
+    <details><summary><svg class="div-icon" aria-hidden="true"><use href="#div-shield"/></svg>信心度高代表什麼？</summary><p>信心度衡量股利預估的可靠程度，參考獲利與配發紀錄。即使信心度高，股價仍可能下跌。點開個股分析可以查看評估原因。</p></details>
+    <details><summary><svg class="div-icon" aria-hidden="true"><use href="#div-scale"/></svg>怎麼跟同業比較本益比？</summary><p>例如個股 10 倍，同業中位數 15 倍，表示市場給這檔股票每元盈餘的價格較低。再看獲利能否持續，避免只靠倍數判斷。</p></details>
+  </section>
   <section class="note">
     <h2>怎麼看這張表</h2>
     <p><b>歷史資料：</b>採 2022～2026 除息曆年，2026 年截至 12/17。每筆現金股利除以官方表列的除息前價格，同年各次殖利率加總後再取五年平均。全年掛牌且官方報表沒有現金除息紀錄的年度計 0%；年度資料不全顯示「未查到」。點「看算法」可查逐筆來源。</p>
@@ -103,7 +167,7 @@
       <li><b>預估殖利率達門檻</b> 不代表一定配得到，要看信心度。金融股用調整後獲利算，信心標「中」。</li>
       <li><b>現價與目標價差</b>＝（現價 − 目標價）÷ 目標價 × 100%。顯示「—」表示沒有可用的目標價，無法計算價差。</li>
       <li><b>⚠️公式失真警示：</b>南亞 1303、創見 2451、興富發 2542、南亞科 2408、華邦電 2344、威剛 3260、群聯 8299、力積電 6770、華新 1605、南港 2101、藍天 2362、京城銀 2809、華固 2548、潤泰新 9945、潤泰全 2915 的預估殖利率是配發率失真 / 一次性獲利 / 超額配發 / 權益法收益造成的，數字保留在表裡但不可直接採信，綜合分已壓到 60 分以下。</li>
-      <li><b>填息</b> 才是真的賺，領到股息當下總資產不變，之後漲回除息前價格才算賺。</li>
+      <li><b>填息</b> 指股價回到除息前的價格。<a href="https://academy.twse.com.tw/article/4028e4f68c677ebf018c678cb63b0006">證交所的除權息說明</a></li>
       <li>預估不是保證，不構成投資建議。股價每天變，排名以更新日期為準。</li>
     </ul>
     <p class="src">資料來源：公開資訊觀測站、證交所、公司法說會、Finnhub 預估。資料與研究說明沿用交接版本，預估仍須以公司正式公告核對。</p>
