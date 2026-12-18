@@ -436,7 +436,27 @@
         setPressed(b, Number(b.getAttribute('data-rate')) === pct);
       });
     }
+    var chart = document.getElementById('savings-chart');
+    function drawSavings(months, monthly, ratePct) {
+      if (!chart) return;
+      var annual = ratePct / 100;
+      var scale = Math.max(monthly * months, api.futureValue(monthly, annual, months), 1);
+      var y = function (v) { return (134 - 126 * v / scale).toFixed(2); };
+      var curve = 'M0 134';
+      var steps = Math.min(120, months);
+      for (var i = 1; i <= steps; i++) {
+        var m = Math.round(i * months / steps);
+        curve += ' L' + (480 * m / months).toFixed(2) + ' ' + y(api.futureValue(monthly, annual, m));
+      }
+      document.getElementById('savings-fill').setAttribute('d', curve + ' L480 134Z');
+      document.getElementById('savings-value').setAttribute('d', curve);
+      document.getElementById('savings-base').setAttribute('d', 'M0 134L480 ' + y(monthly * months));
+      document.getElementById('savings-mid').textContent = months >= 4 ? api.formatDuration(Math.floor(months / 2)) : '';
+      document.getElementById('savings-end').textContent = api.formatDuration(months);
+      chart.hidden = false;
+    }
     function clearAnswer(message) {
+      if (chart) chart.hidden = true;
       timeEl.textContent = '—';
       monthlyEl.textContent = '—';
       fvEl.textContent = '—';
@@ -494,6 +514,7 @@
         roundEl.hidden = true;
         roundEl.textContent = '';
       }
+      drawSavings(solved.months, mode === 'pay' ? solved.monthly : monthlyInput, ratePct);
       out.dataset.mode = mode;
       out.dataset.months = String(solved.months);
       out.dataset.monthly = String(mode === 'pay' ? solved.monthly : monthlyInput);

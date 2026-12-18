@@ -109,6 +109,7 @@ const termCard=t=>`<a class="card tcard" href="{R}terms/${slug[t.id]}/"><b>${esc
 function yuanText(n){
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' 元';
 }
+const {art,illustrated}=require('./home-art.js');
 function homeGoalSection(){
   const a50=artBySlug['0050-intro'];
   const aEtf=artBySlug['what-is-etf'];
@@ -117,7 +118,9 @@ function homeGoalSection(){
   const demo=goalApi.reachTarget({monthly:10000,target:1000000,annualRate:0.05});
   if(!demo.ok||demo.months!==84||demo.value!==1003287||demo.contributed!==840000||demo.gap!==163287)throw new Error('首頁預設試算結果不符');
   const relItem=(href,cat,title)=>`<li><a href="{R}${href}"><span class="relcat">${esc(cat)}</span>${esc(title)}</a></li>`;
-  return `<div class="hero goal-hero"><div class="w"><div class="tag">100 萬目標試算</div><h1>你的第一個 <em>100 萬</em>，<br>比你想的還近</h1><p class="goal-lead">每月該投入多少、該投多久？</p><p>從 0 開始，沒有本金。每月月底投入、按月複利。年報酬可選 0%、3%、5%、7%，或自己填。</p></div></div>
+  return `<div class="hero goal-hero"><div class="w path-layout"><div><div class="tag">100 萬目標試算</div><h1>你的第一個 <em>100 萬</em>，<br>比你想的還近</h1><p class="goal-lead">每月該投入多少、該投多久？</p><p>從 0 元開始，試著調整每月投入和年報酬，看看多久能到達目標。</p>
+<nav class="path-links" aria-label="首頁捷徑"><a href="#goal-panel">動手試算 ↓</a><a href="#home-start">新手入門</a><a href="{R}dividends/">股息找價差 ↗</a></nav></div>
+<div class="path-scene" aria-hidden="true"><img src="{R}assets/goal-path.svg" width="510" height="280" alt=""><img src="{R}assets/img/manman.webp" width="210" height="720" alt=""></div></div></div>
 <section class="calc-sec" id="goal-calc"><div class="w">
 <div class="calc-layout">
 <div class="calc-panel" id="goal-panel">
@@ -170,6 +173,7 @@ function homeGoalSection(){
 <span aria-hidden="true">%</span>
 </div>
 <p class="calc-hint" id="goal-hint-rate">建議範圍 −10%～15%。0% 表示只累積本金、沒有報酬。</p>
+<a class="back-to-goal" href="#goal-out">查看試算結果 ↑</a>
 </div>
 </div>
 <div class="calc-results" id="goal-out" aria-live="polite">
@@ -181,6 +185,13 @@ function homeGoalSection(){
 <p class="calc-k">每月需投</p>
 <p class="calc-num" id="goal-monthly">—</p>
 </div>
+<figure id="savings-chart" hidden>
+<svg viewBox="0 0 480 144" aria-hidden="true" preserveAspectRatio="none">
+<path d="M0 8H480M0 50H480M0 92H480M0 134H480" stroke="#d5e0f1" stroke-dasharray="5 5"/>
+<path id="savings-fill" fill="#a7e9dc" opacity=".65"/>
+<path id="savings-value" stroke="#087e72" stroke-width="4" fill="none"/>
+<path id="savings-base" stroke="#3454a1" stroke-dasharray="8 5" stroke-width="3" fill="none"/>
+</svg><figcaption><span>起點</span><span id="savings-mid"></span><span id="savings-end"></span></figcaption></figure>
 <div class="calc-stats">
 <div>
 <p class="calc-k" id="goal-value-label">達標時估值</p>
@@ -193,7 +204,7 @@ function homeGoalSection(){
 </div>
 <p class="calc-gap fv-up" id="goal-gap">高出投入 ${esc(yuanText(demo.gap))}</p>
 <p class="calc-cond" id="goal-cond">從 0 開始，每月月底投入 10,000 元，年報酬 5%、按月複利。約 ${esc(goalApi.formatDuration(demo.months))}（${demo.months} 個月）達標。</p>
-<p class="calc-hint" id="goal-round" hidden></p>
+<small class="goal-caution">按月複利試算，實際報酬可能波動。</small><p class="calc-hint" id="goal-round" hidden></p>
 <p class="calc-hint" id="goal-result-hint" hidden></p>
 <noscript><p class="calc-hint">瀏覽器沒開 JavaScript，不能改數字，下面的對照表也不會列出。畫面上這組是預設例子：目標 100 萬、每月 10,000 元、年報酬 5%。</p></noscript>
 </div>
@@ -210,21 +221,22 @@ ${relItem('learn/what-is-etf/',aEtf.cat,aEtf.title)}
 ${relItem('family/etf-types/','親子理財',familyApi.ETF_TITLE)}
 </ul></nav>
 </div></section>
-<script src="{R}assets/save-to-18.js"></script>`;
+<script src="{R}assets/save-to-18.js?v=homechart1"></script>`;
 }
 // HOME
-out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'你的第一個 100 萬，比你想的還近。每月該投入多少、該投多久？從 0 開始的教育試算，報酬是假設、不是保證。也有給投資新手的白話筆記。',jsonLd:websiteLd(),cssVer:'12',body:`
+out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'你的第一個 100 萬，比你想的還近。每月該投入多少、該投多久？從 0 開始的教育試算，報酬是假設、不是保證。也有給投資新手的白話筆記。',jsonLd:websiteLd(),cssVer:'12',extraHead:'<link rel="stylesheet" href="./assets/home.css?v=1">',body:`
 ${homeGoalSection()}
-<section><div class="w"><a class="card" href="{R}dividends/"><small>股利預估工具</small><h2>跟著股息找價差</h2><p>比較台股 5% / 6% / 7% 殖利率目標價，查看預估股利、信心度與公式失真警示。</p><span class="more">查看情報站</span></a></div></section>
-<section><div class="w"><h2>第一次投資？從這三步開始</h2><p class="sub">照順序讀，先把基本觀念建立起來。</p><div class="grid g3">
-<a class="card" href="{R}learn/before-you-invest-3-things/"><div class="i">①</div><b>先顧好地基</b><p>緊急預備金、高利率負債、寫下目標，投資前先做好。</p><span class="more">閱讀 →</span></a>
-<a class="card" href="{R}terms/"><div class="i">②</div><b>看懂基本名詞</b><p>ETF、殖利率、本益比……用一句白話講清楚。</p><span class="more">打開股票新手翻譯器 →</span></a>
-<a class="card" href="{R}learn/dca-vs-lump-sum/"><div class="i">③</div><b>選一個能持續的方法</b><p>定期定額或單筆投入，先想清楚再出發。</p><span class="more">閱讀 →</span></a></div></div></section>
-<section style="padding-top:0"><div class="w"><h2>股票新手翻譯器</h2><p class="sub">看不懂財經新聞？${G.terms.length} 個術語翻成人話。</p><div class="grid g4">${['t40','t15','t8','t16'].map(id=>termCard(T[id])).join('')}</div>
+<section class="home-div"><div class="w"><a class="card" href="{R}dividends/"><div><small>股利預估工具</small><h2>跟著股息找價差</h2><p>比較台股 5% / 6% / 7% 殖利率目標價，查看預估股利、信心度與公式失真警示。</p><span class="more">查看股息找價差 →</span></div>
+<div class="home-example"><strong>假設每股配 3 元</strong><div>5% 目標價<i></i><b>60 元</b></div><div>6% 目標價<i></i><b>50 元</b></div><div>7% 目標價<i></i><b>42.86 元</b></div></div></a></div></section>
+<section id="home-start"><div class="w"><h2>第一次投資？從這三步開始</h2><p class="sub">照順序讀，先把基本觀念建立起來。</p><div class="grid g3">
+<a class="card" href="{R}learn/before-you-invest-3-things/"><div class="step-drawing">${art('safe')}<small>第 1 步</small></div><b>先顧好地基</b><p>緊急預備金、高利率負債、寫下目標，投資前先做好。</p><span class="more">閱讀 →</span></a>
+<a class="card" href="{R}terms/"><div class="step-drawing">${art('book')}<small>第 2 步</small></div><b>看懂基本名詞</b><p>ETF、殖利率、本益比……用一句白話講清楚。</p><span class="more">打開股票新手翻譯器 →</span></a>
+<a class="card" href="{R}learn/dca-vs-lump-sum/"><div class="step-drawing">${art('calendar')}<small>第 3 步</small></div><b>選一個能持續的方法</b><p>定期定額或單筆投入，先想清楚再出發。</p><span class="more">閱讀 →</span></a></div></div></section>
+<section style="padding-top:0"><div class="w"><h2>股票新手翻譯器</h2><p class="sub">看不懂財經新聞？${G.terms.length} 個術語翻成人話。</p><div class="grid g4">${['t40','t15','t8','t16'].map(id=>illustrated(termCard,T[id])).join('')}</div>
 <p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}terms/">查更多名詞 →</a></p></div></section>
-<section style="padding-top:0"><div class="w"><h2>最新筆記</h2><p class="sub">同步 IG @slow.rich.notes 圖文。</p><div class="grid g3">${ARTS.slice().reverse().slice(0,3).map(artCard).join('')}</div><p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}learn/">看全部 ${ARTS.length} 篇 →</a></p></div></section>
-<section style="padding-top:0"><div class="w"><h2>筆記</h2><p class="sub">同一則 IG，寫成可以慢慢讀的短文。</p><div class="grid g3">${NOTES.slice(0,3).map(noteCard).join('')}</div><p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}notes/">看全部 ${NOTES.length} 篇筆記 →</a></p></div></section>
-<section style="padding-top:0;padding-bottom:0"><div class="w"><div class="card" style="text-align:center"><h2>我們的承諾</h2><p>不報明牌・不帶單・不給買賣建議。只用白話，陪你慢慢建立自己的投資習慣。</p><a class="more" href="{R}about/">關於慢慢變有錢 →</a></div></div></section>`}));
+<section style="padding-top:0"><div class="w"><h2>最新筆記</h2><p class="sub">同步 IG @slow.rich.notes 圖文。</p><div class="grid g3">${ARTS.slice().reverse().slice(0,3).map(item=>illustrated(artCard,item)).join('')}</div><p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}learn/">看全部 ${ARTS.length} 篇 →</a></p></div></section>
+<section style="padding-top:0"><div class="w"><h2>筆記</h2><p class="sub">同一則 IG，寫成可以慢慢讀的短文。</p><div class="grid g3">${NOTES.slice(0,3).map(item=>illustrated(noteCard,item)).join('')}</div><p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}notes/">看全部 ${NOTES.length} 篇筆記 →</a></p></div></section>
+<section style="padding-top:0;padding-bottom:0"><div class="w"><div class="card" style="text-align:center"><div class="promise-art" aria-hidden="true">慢慢來<br>一起學</div><h2>我們的承諾</h2><p>不報明牌・不帶單・不給買賣建議。只用白話，陪你慢慢建立自己的投資習慣。</p><a class="more" href="{R}about/">關於慢慢變有錢 →</a></div></div></section>`}));
 // LEARN
 // 親子理財「市值型 vs 高股息」的正規頁在 /family/etf-types/。這裡只在列表加一張卡，不進 articles.js，也不做 /learn/etf-types/ 轉址頁（列表不要求每張卡都有同名頁）。
 // 列表最後一張連到既有 /notes/ 筆記：不進 articles.js、不建 /learn/ 頁、不轉址。
@@ -413,7 +425,7 @@ fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap:
     familyApi.ETF_TITLE,
     '第一次投資？從這三步開始',
     '我們的承諾',
-    'src="./assets/save-to-18.js"',
+    'src="./assets/save-to-18.js?v=homechart1"',
     'id="goal-compare-body"></tbody>'
   ]){
     if(!home.includes(needle))throw new Error('首頁試算缺：'+needle);

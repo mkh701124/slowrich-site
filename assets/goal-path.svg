@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 280" fill="none" stroke="#102953" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#a1efcd"/><stop offset="1" stop-color="#43bbac"/></linearGradient>
+ <g id="money"><circle r="22" fill="#f6a52c"/><circle cx="-3" cy="-2" r="21" fill="#ffdc70"/><circle cx="-3" cy="-2" r="16" stroke="#eba129" stroke-width="2"/><path d="M2-10H-6a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8h-9m6-19V9"/></g>
+ <path id="shine" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13" fill="#ffe18b" stroke="none"/>
+ <path id="pine" d="M0 0v-45m-16 36h32l-9-14h6L0-49l-13 26h6L-16-9Z" fill="#3ba79c"/>
+</defs>
+<circle cx="310" cy="139" r="122" fill="#669bee" fill-opacity=".18" stroke="none"/>
+<g fill="#c9e2ff" stroke="none"><path d="M104 96q3-18 21-16a28 28 0 0 1 55 1q21-4 23 15Z"/><path d="M396 113q3-12 16-11a18 18 0 0 1 36-2q19-2 20 13Z"/></g>
+<use href="#shine" x="85" y="55"/><use href="#shine" x="221" y="28"/><use href="#shine" x="453" y="68"/>
+<path d="M37 240 176 116q14-14 29 0l57 57 46-77q24-37 53 0l112 144Z" fill="#7da5e7"/>
+<path d="m145 144 31-28q14-14 29 0l36 36-39-13-13 13-15-17Z" fill="white"/>
+<path d="M335 106V14m1 5q17-8 35 0t34-1l-10 17 10 14q-18 8-34 1t-35 0Z" fill="#ffbd43"/>
+<circle cx="335" cy="14" r="5" fill="#ffda78"/>
+<path d="M17 244q47-133 170-87 41 16 88-30 49-52 99-8l106 117q-19 29-223 30-181 0-240-22Z" fill="url(#hill)"/>
+<path d="M123 260c-13-56 151-47 198-72 48-25-98-28 13-84-56 49 100 53 40 104-35 30-119 30-130 58" fill="#fff0c1" stroke="none"/>
+<path d="M181 256c16-39 132-26 170-62 36-35-89-39-18-88" stroke="#d99434" stroke-dasharray="7 9"/>
+<use href="#pine" x="398" y="163"/><use href="#pine" x="425" y="190"/><use href="#pine" x="174" y="198"/>
+<use href="#money" x="262" y="126"/><use href="#money" x="332" y="190"/>
+<g fill="#fbb643"><path d="M365 219v23a36 10 0 0 0 72 0v-23"/><path d="M365 230a36 10 0 0 0 72 0"/><ellipse cx="401" cy="219" rx="36" ry="10" fill="#ffe08a"/></g>
+<use href="#money" x="445" y="229"/><use href="#shine" x="468" y="193"/>
+<path d="M45 248q-28-3-32-39 32 4 39 30-3-39 19-47 9 30-4 47 22-18 38-8l-12 21" fill="#58d2ba"/>
+</svg>
