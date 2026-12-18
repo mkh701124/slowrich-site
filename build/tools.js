@@ -65,13 +65,13 @@ function verifyTools(SITE_URL) {
   if (!html.includes(CALC_DESC)) throw new Error('試算卡沒有沿用存到 18 歲的說明：' + rel);
   if (!html.includes('<b>' + CALC_TITLE + '</b>')) throw new Error('試算卡標題不符：' + rel);
   const notes = fs.readFileSync(path.join(ROOT, 'notes/index.html'), 'utf8');
-  const nav = (notes.match(/<nav>([\s\S]*?)<\/nav>/) || [])[1] || '';
+  const nav = (notes.match(/<nav aria-label="主選單">([\s\S]*?)<\/nav>/) || [])[1] || '';
   const labels = [...nav.matchAll(/>([^<]+)<\/a>/g)].map(m => m[1]);
-  const expect = ['新手入門', '筆記', '親子理財', '試算工具', '股票新手翻譯器', '股息找價差', '學習加速工具區', '慢慢推薦', '關於', '免費清單'];
+  const expect = ['新手入門','投資筆記','股票新手翻譯器','試算工具','百萬目標試算','教育金試算','股息找價差','親子理財','推薦課程','學習加速工具區','關於慢慢','免費清單'];
   if (labels.join('|') !== expect.join('|')) throw new Error('筆記頁導覽順序不符：' + labels.join('、'));
   if (nav.includes('aria-current="page">試算工具</a>')) throw new Error('筆記頁不該把試算工具標成目前頁');
   if (!nav.includes('href="../calculators/">試算工具</a>')) throw new Error('筆記頁試算工具沒有連到 /calculators/');
-  if (!nav.includes('href="../tools/">慢慢推薦</a>')) throw new Error('筆記頁慢慢推薦沒有連回 /tools/');
+  if (!nav.includes('href="../tools/">推薦課程</a>')) throw new Error('筆記頁慢慢推薦沒有連回 /tools/');
   if (!notes.includes('>親子理財</a>・<a href="../calculators/">試算工具</a>・<a href="../tools/">慢慢推薦</a>')) throw new Error('頁尾順序不符');
   const course = fs.readFileSync(path.join(ROOT, 'tools/index.html'), 'utf8');
   if (!course.includes('<title>慢慢推薦｜慢慢變有錢</title>')) throw new Error('慢慢推薦 title 被改掉');

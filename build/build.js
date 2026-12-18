@@ -77,6 +77,7 @@ function websiteLd(){
     {'@type':'WebSite','@id':SITE_URL+'/#website',name:ORG_NAME,url:SITE_URL+'/',publisher:{'@id':SITE_URL+'/#organization'}}
   ]};
 }
+const ui=require('./interface');
 function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='',canonical,ogUrl,robots,jsonLd,afterCta='',igCta='',cssVer='6'}){
   const depth=p===''?0:p.split('/').filter(Boolean).length;const R='../'.repeat(depth)||'./';
   const rel=s=>s.replace(/\{R\}/g,R).replace(/\{(t\d+)\}/g,(m,id)=>slug[id]);
@@ -94,10 +95,10 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">${robotsTag}${canonTag}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}">${ogUrlTag}<meta property="og:image" content="${ogImage}"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}">
 <meta name="theme-color" content="#1E3A8A"><link rel="icon" href="${R}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}">${extraHead}${ld}</head><body>
-<header class="top"><div class="w nav"><a class="logo" href="${R}">慢慢變有錢<span>.</span></a><input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label><nav><a href="${R}learn/">新手入門</a><a href="${R}notes/">筆記</a><a href="${R}family/"${p==='family/'||p.startsWith('family/')?' aria-current="page"':''}>親子理財</a><a href="${R}calculators/"${p==='calculators/'||p.startsWith('calculators/')?' aria-current="page"':''}>試算工具</a><a href="${R}terms/">股票新手翻譯器</a><a href="${R}dividends/"${p==='dividends/'?' aria-current="page"':''}>股息找價差</a><a href="${R}ai-tools/"${p==='ai-tools/'?' aria-current="page"':''}>學習加速工具區</a><a href="${R}tools/">慢慢推薦</a><a href="${R}about/">關於</a><a class="cta" href="${R}lead/">免費清單</a></nav></div></header>
-<main>${rel(body)}${igCta}${rel(afterCta)}${noCta?'':cta(R)}</main>
-<footer><div class="w"><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a><br><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子理財</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a><br><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></footer></body></html>`;
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}">${extraHead}<link rel="stylesheet" href="${R}assets/interface.css?v=1"><script defer src="${R}assets/interface.js?v=1" data-path="${p}"></script>${ld}</head><body data-area="${p.split('/')[0]}">
+${ui.header(R,p)}
+<main id="ui-main">${extraHead.includes('http-equiv="refresh"')?rel(body):ui.decorate({R,p,title,desc,robots,body:rel(body)})}${igCta}${rel(afterCta)}${noCta?'':cta(R)}</main>
+<footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子理財</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>`;
   const dir=path.join(ROOT,p);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,p==='404/'?'../404.html':'index.html'),html);
   return p;
 }
@@ -304,7 +305,7 @@ function termFurtherReading(t){
 }
 // TERMS index
 const cats=G.categories.map(c=>`<button data-c="${c.id}">${esc(c.name)}</button>`).join('');
-const list=G.terms.map(t=>`<a class="card tcard" data-c="${t.category}" data-k="${esc([t.name,...t.aliases,t.plain].join(' ').toLowerCase())}" href="{R}terms/${slug[t.id]}/"><b>${esc(t.name)}</b> <span class="alias">${esc(t.aliases.join('・'))}</span><p>${esc(t.plain)}</p></a>`).join('');
+const list=G.terms.map(t=>`<a class="card tcard" data-c="${t.category}" data-k="${esc([t.name,...t.aliases,t.plain].join(' ').toLowerCase())}" href="{R}terms/${slug[t.id]}/">${art(ui.categoryIcon[t.category])}<b>${esc(t.name)}</b> <span class="alias">${esc(t.aliases.join('・'))}</span><p>${esc(t.plain)}</p></a>`).join('');
 out.push(page({p:'terms/',title:'股票新手翻譯器｜投資名詞白話查詢',desc:`${G.terms.length} 個股票、ETF、財經新聞常見名詞，用一句白話解釋，附例子與常見誤解。`,body:head('股票新手翻譯器',`把 ${G.terms.length} 個投資術語翻成人話。輸入名詞、英文或白話都能找。`)+`<section><div class="w"><input class="search" id="q" type="search" placeholder="搜尋：例如 本益比、ETF、除息…" aria-label="搜尋名詞"><div class="cats" id="cats"><button class="on" data-c="">全部</button>${cats}</div><div class="grid g3 tlist" id="list">${list}</div><p class="empty" id="empty" hidden>找不到這個名詞，換個說法試試看。</p></div></section>
 <script>(function(){var q=document.getElementById('q'),cs=document.getElementById('cats'),cards=[].slice.call(document.querySelectorAll('#list .card')),cur='';function run(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(!cur||c.dataset.c===cur)&&(!v||c.dataset.k.indexOf(v)>-1);c.hidden=!ok;if(ok)n++});document.getElementById('empty').hidden=n>0}q.addEventListener('input',run);cs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.c;[].forEach.call(cs.children,function(x){x.classList.toggle('on',x===b)});run()});var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run()}})();</script>`}));
 for(const t of G.terms){const c=C[t.category];const rel=(t.related||[]).filter(id=>T[id]);
@@ -357,7 +358,7 @@ const cat=(i,h,s,cs)=>`<section class="tsec"><div class="w"><h2>${i} ${h}</h2><p
 const css=`<style>.disc{background:#FEF3C7;border-bottom:2px solid #F59E0B;color:#1E3A8A;font-size:12px;line-height:1.5;padding:5px 12px;text-align:center}.tl{position:relative;display:flex;flex-direction:column;gap:6px}.tl p{flex:1}.ex-badge{position:absolute;top:12px;right:12px;background:#FEF3C7;color:#B45309;border:1px solid #F59E0B;border-radius:99px;font-size:12px;padding:1px 10px;font-weight:700}.meta{color:#64748b;font-size:12.5px}.price b{color:#1E3A8A;font-size:18px}.price small{color:#64748b;font-size:12px}.tlive{align-self:flex-start;margin-top:6px}.ex-badge.free{background:#DCFCE7;color:#166534;border-color:#22C55E}.g4c{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.tbtn{align-self:flex-start;opacity:.75;cursor:not-allowed}.tsec{padding-top:8px;padding-bottom:8px}.thead{display:flex;align-items:center;gap:18px}.thead img{width:90px;height:auto}.tcta{display:flex;align-items:center;gap:18px;background:#1E3A8A;color:#fff;border-radius:18px;padding:22px}.tcta h2{color:#fff;margin:0 0 6px}.tcta p{color:#dbe4f5;margin:0 0 12px}.tcta img{width:80px;height:auto;flex:none}@media(max-width:600px){.tcta{flex-direction:column;text-align:center}.tcta img{width:56px}.thead img{width:60px}}</style>`;
 out.push(page({p:'tools/',title:'慢慢推薦',desc:'慢慢整理給投資新手的理財入門線上課程，含免費的證交所投資通識課。',extraHead:css,body:`
 <div class="disc">📢 本頁含推薦連結，購買我們可能獲佣金，不影響你的價格</div>
-<div class="pagehead"><div class="w narrow thead"><picture><source srcset="{R}assets/img/manman-sign.webp" type="image/webp"><img src="{R}assets/img/manman-sign.png" width="265" height="720" alt="品牌大使慢慢舉著牌子打招呼"></picture><div><h1>慢慢推薦</h1><p>想有系統地學理財，可以從這幾堂入門課開始。慢慢會持續整理更新。</p></div></div></div>
+<div class="pagehead"><div class="w narrow thead"><picture><source srcset="{R}assets/img/manman.webp" type="image/webp"><img src="{R}assets/img/manman.png" width="210" height="720" alt="品牌大使慢慢"></picture><div><h1>慢慢推薦</h1><p>想有系統地學理財，可以從這幾堂入門課開始。慢慢會持續整理更新。</p></div></div></div>
 ${cat('🎓','線上課程','想要有系統地學，可以從課程開始。價格、評分與人數以平台為準。',[
 rc('Adam 個人理財術：從培養財務認知開始！','莫彩曦 Hailey｜Hahow','從建立財務認知開始，適合想先整理自己金錢觀的人。','NT$2,250','4.9★・5,009 人','https://shopsquare.co/3URV4'),
 rc('小資族理財的第一堂入門課','李柏鋒｜Hahow','以小資族為對象的理財入門課，適合剛開始規劃的人。','NT$1,688','4.9★・3,479 人','https://joymall.co/3URV8'),
@@ -403,6 +404,13 @@ function lastmodFor(p){
   if((m=/^notes\/([^/]+)\/$/.exec(p)))return contentDay(NOTES.find(n=>n.slug===m[1]));
   return BUILD_DAY;
 }
+ui.pages.find(x=>x.path==='').aliases=['百萬目標試算','100萬','複利試算'];
+ui.pages.find(x=>x.path==='family/save-to-18/').aliases=['教育金試算','存到18歲'];
+for(const term of G.terms){
+  const entry=ui.pages.find(x=>x.path==='terms/'+slug[term.id]+'/');
+  Object.assign(entry,{name:term.name,plain:term.plain,aliases:term.aliases});
+}
+fs.writeFileSync(path.join(ROOT,'assets/library.json'),JSON.stringify([...ui.pages,{path:'lead/oneperson/',title:'一人公司：下載員工清單',desc:'免費下載',group:'免費下載'},{path:'lead/',title:'免費領取投資新手入門清單',desc:'新手名詞小抄',group:'免費下載'}]));
 const all=[...out.filter(p=>p!=='404/'),'lead/','lead/oneperson/'];
 for(const must of ['family/','family/open-child-account/','family/etf-types/','family/save-to-18/','tools/','calculators/']){if(!all.includes(must))throw new Error('sitemap 缺少 '+must);}
 if(all.includes('learn/etf-types/'))throw new Error('sitemap 不該有 learn/etf-types/');

@@ -59,3 +59,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .manman img{height:150px;width:auto;display:block}
 .manman p{margin:0;background:#fff;border:2px solid #F59E0B;border-radius:18px;padding:10px 14px;font-weight:700;color:#1E3A8A;line-height:1.5}
 @media (min-width:760px){.manman img{height:190px}.manman p{font-size:18px}}
+/* Free download pages */
+:root{--ink:#193567;--muted:#516681;--gold:#ffca59}
+body{background:radial-gradient(ellipse at 85% 0%,#dcf6ec,transparent 45%),#f0f5fc}
+.brand{padding:8px 0 16px;border-bottom:1px solid #cdddec}
+.hero .cover{transform:rotate(2deg);box-shadow:0 14px 30px #18366420;border-radius:16px}
+.card{border-top:5px solid var(--gold);box-shadow:0 8px 28px #19356710}
+.switch{border-left:4px solid #28978a}
+.handle{color:#203e85;font-weight:700}
+.field input:focus-visible{outline:3px solid #4169b6;outline-offset:2px}
