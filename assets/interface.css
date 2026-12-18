@@ -179,3 +179,29 @@ footer .d{color:#ffda79}
  .foot-grid{grid-template-columns:1fr 1fr;align-items:center}
  .foot-grid>div:last-child{grid-column:1/-1}
 }
+.reading-figure{background:#fff;border:1px solid #d6e3f3;border-radius:18px;padding:18px;margin:14px 0;color:#193567;box-shadow:var(--shade)}
+.reading-figure figcaption{font-weight:800;font-size:18px;line-height:1.5;margin-bottom:12px}
+.reading-figure figcaption:before{content:"圖解";background:#193567;color:#ffda78;font-size:13px;padding:4px 9px;border-radius:7px;display:inline-block;margin-right:9px;vertical-align:2px}
+.fig-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:center;line-height:1.5}
+.fig-steps>div{position:relative;border-radius:14px;background:#eef4ff;padding:10px 2px}
+.fig-steps>div:nth-child(2){background:#fff4d9}
+.fig-steps>div:last-child{background:#dff6ef}
+.fig-steps svg{display:block;width:min(76%,78px);margin:0 auto 6px}
+.fig-steps span{font-size:14px;color:#435677}
+.fig-steps strong{display:block;font-size:16px;text-wrap:balance}
+.fig-op{position:absolute;top:40%;left:100%;width:24px;color:#34528a}
+.reading-figure small{display:block;color:var(--mut);margin-top:10px}
+@media(max-width:480px){
+ .reading-figure{padding:12px}
+ .reading-figure figcaption{font-size:16px}
+ .fig-steps{gap:16px}
+ .fig-op{width:16px;font-size:13px}
+ .fig-steps span{font-size:12px}
+ .fig-steps strong{font-size:14px}
+}
+@media(max-width:359px){
+ .reading-figure{padding:10px}
+ .fig-steps{gap:14px}
+ .fig-steps strong{font-size:13px}
+ .fig-op{width:14px}
+}

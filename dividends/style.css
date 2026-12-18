@@ -248,3 +248,13 @@
   .plot { padding:8px }
   .dividend-app .highlight-options label { gap:4px;font-size:13px }
 }
+.watch-strip,.watch-name{display:flex;align-items:center;gap:8px}
+.watch-strip{flex-wrap:wrap;margin-bottom:18px;color:#435774;font-size:14px}
+.dividend-app [data-watch-only]{font:inherit;font-weight:700;border:1px solid #d7aa52;border-radius:12px;background:#fff9e9;color:#754700;padding:8px 14px;cursor:pointer}
+.dividend-app [data-watch-only][aria-pressed=true]{color:#122957;background:#ffcf68;border-color:#b67109}
+.watch-name{gap:2px;min-width:115px}
+.dividend-app .watch-star{width:44px;flex:none;vertical-align:middle;cursor:pointer;background:transparent;border:0;border-radius:12px}
+.watch-star svg{width:23px;fill:none;stroke:#627694;stroke-width:1.7;stroke-linejoin:round;vertical-align:middle}
+.watch-star[aria-pressed=true] svg{fill:#ffce51;stroke:#925500}
+.watch-star:hover{background:#fff3cb}
+.dividend-app .tile-head .watch-star{margin-left:-6px}

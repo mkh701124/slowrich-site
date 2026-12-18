@@ -76,6 +76,7 @@
 <symbol id="div-pine" viewBox="0 0 48 48"><path fill="#4bc9b1" d="M24 2 10 19h6L6 30h7L4 40h40l-9-10h7L32 19h6Z"/><path d="M24 45V20m0 15 9-7m-9 0-5-4"/></symbol>
 </svg>
 <div class="div-content">
+  <div class="watch-strip"><button data-watch-only aria-pressed="false">☆ 我的觀察清單</button><span id="watchHint">點股票旁的星號加入或移除。</span></div>
   <div class="scan-title"><h2>條件速覽</h2><span id="scanInfo"></span></div>
   <div class="scan-grid">
     <button data-filter="gap"><svg class="div-icon" aria-hidden="true"><use href="#div-target"/></svg><span>低於目標價<br>10% 以上</span><strong>—</strong></button>
@@ -122,8 +123,10 @@
   <div class="rank-tools">
     <div><button data-view="cards">卡片</button><button data-view="table">表格</button></div>
     <select id="cardSort" aria-label="卡片排序"><option value="">使用上方排行</option></select>
+    <button id="watchRank" data-watch-only aria-pressed="false">☆ 我的觀察清單</button>
     <button id="resetScan" hidden>取消篩選 ×</button>
   </div>
+  <div id="watchFeedback" class="match-label" role="status"></div>
   <div id="stockCards"></div>
   <button id="moreCards" hidden>再看 10 檔</button>
 

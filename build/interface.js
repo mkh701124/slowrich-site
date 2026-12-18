@@ -1,4 +1,5 @@
 const {art}=require('./home-art');
+const readingFigure=require('./reading-figures');
 const pages=[];
 const icons={
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
@@ -70,6 +71,6 @@ function decorate({R,p,title,desc,body,robots}){
  const minutes=Math.max(1,Math.ceil(body.replace(/<[^>]+>|\s/g,'').length/420));
  const tools=`<div class="read-tools"><span>約 ${minutes} 分鐘</span><button id="ui-size" aria-pressed="false">大字</button><button id="ui-save" aria-pressed="false">${icon('save')}收藏</button><button id="ui-share">${icon('share')}分享</button><a href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent('https://slowrichnotes.com/'+p)}" target="_blank" rel="noopener">LINE</a></div>`;
  const recap=lesson?`<div class="recap"><details><summary>想一想　${lesson.q}</summary><p>${lesson.a}</p></details><label><input type="checkbox" data-done="${p}"> 第 ${step+1} 站讀完了</label><a href="${R}${steps[step+1]?.path||'learn/'}">${step===4?'回到學習地圖':'下一站 · '+steps[step+1].label} →</a></div>`:'';
- return body.replace('<article class="prose">',tools+'<article class="prose">').replace('</article>',recap+'</article>');
+ return body.replace('<article class="prose">',tools+readingFigure(p)+'<article class="prose">').replace('</article>',recap+'</article>');
 }
 module.exports={header,decorate,pages,categoryIcon};

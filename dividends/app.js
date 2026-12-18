@@ -88,6 +88,53 @@ const byId = id => document.getElementById(id);
 const narrow = matchMedia('(max-width: 760px)');
 let chosenView = null, filter = '', limit = 10;
 const icon = name => `<svg class="div-icon" aria-hidden="true"><use href="#div-${name}"/></svg>`;
+const watchKey='slowrich.watchedStocks';
+let onlyWatched=false, canStore=true;
+function readWatch(){
+  try{
+    const data=JSON.parse(localStorage.getItem(watchKey)||'[]');
+    return new Set(Array.isArray(data)?data.filter(code=>typeof code==='string'):[]);
+  }catch{canStore=false;return new Set()}
+}
+let watched=readWatch();
+function watchButton(s) {
+  return `<button type="button" class="watch-star" data-watch="${s.code}" aria-label="觀察 ${s.name} ${s.code}" aria-pressed="${watched.has(s.code)}" title="加入或移出觀察清單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg></button>`;
+}
+function watchStatus(){
+  const count=STOCKS.filter(s=>watched.has(s.code)).length;
+  document.querySelectorAll('[data-watch-only]').forEach(b=>{
+    b.setAttribute('aria-pressed',String(onlyWatched));
+    b.textContent=(onlyWatched?'★ 只看觀察中':'☆ 我的觀察清單')+' · '+count+' 檔';
+  });
+  byId('watchHint').textContent=onlyWatched && !count?'還沒加入股票。再按一次切回全部股票，點星號加入。':canStore?'點股票旁的星號加入或移除，清單只存在這個瀏覽器。':'瀏覽器無法儲存，這次變更只保留到離開頁面。';
+}
+document.querySelectorAll('[data-watch-only]').forEach(b=>b.onclick=()=>{
+  onlyWatched=!onlyWatched;
+  render();
+});
+document.querySelector('.dividend-app').addEventListener('click',e=>{
+  const button=e.target.closest('[data-watch]');
+  if(!button)return;
+  const code=button.dataset.watch;
+  const removing=watched.has(code);
+  if(removing)watched.delete(code);else watched.add(code);
+  try{localStorage.setItem(watchKey,JSON.stringify([...watched]))}
+  catch{canStore=false}
+  if(onlyWatched){
+    const next=button.closest('tr,article')?.nextElementSibling?.querySelector('[data-watch]')?.dataset.watch;
+    render(true);
+    (document.querySelector('[data-watch="'+next+'"]')||byId('watchRank')).focus({preventScroll:true});
+  }else{
+    button.setAttribute('aria-pressed',String(!removing));watchStatus();
+  }
+  byId('watchFeedback').textContent=code+(removing?' 已移出觀察清單':' 已加入觀察清單')+(canStore?'':'，無法永久儲存');
+});
+function syncWatch(){
+  if(canStore && STOCKS.length){watched=readWatch();render(true)}
+}
+window.addEventListener('storage',e=>{if(!e.key||e.key===watchKey)syncWatch()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncWatch()});
+
 function conditions(s) {
   const gap = targetFor(s) > 0 && distFor(s) <= -10;
   const pe = Number.isFinite(s.pe) && Number.isFinite(s.peer_pe) && s.pe < s.peer_pe;
@@ -162,7 +209,8 @@ function render(append=false){
 
   document.querySelectorAll(".thresh button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.threshold)===currentThreshold)));
   const body=document.getElementById("rankBody");
-  const base=sortList(currentRank, currentList);
+  watchStatus();
+  const base=sortList(currentRank, onlyWatched?currentList.filter(s=>watched.has(s.code)):currentList);
   const sorted=filter?base.filter(s=>conditions(s)[filter]):base;
   byId('scanInfo').textContent=currentThreshold+'% 門檻 · 共 '+base.length+' 檔';
   document.querySelectorAll('[data-filter]').forEach(b=>{
@@ -194,6 +242,11 @@ function render(append=false){
   document.getElementById("loadStatus").textContent = sorted.length ? `找到 ${sorted.length} 檔股票` : "找不到符合的股票，請試試其他代號或名稱。";
   if(currentRank==='gap') byId('loadStatus').textContent='可比較 '+sorted.length+' 檔（排除公式失真及歷史資料不足者）';
   if(filter) byId('loadStatus').textContent='篩選中 · '+({gap:'低於目標價 10% 以上',pe:'本益比低於同業',all:'三項皆符合'})[filter]+' · '+sorted.length+' 檔';
+  if(onlyWatched){
+    const status=byId('loadStatus');
+    status.textContent=sorted.length?'觀察清單 · '+status.textContent:
+      STOCKS.some(s=>watched.has(s.code))?'目前沒有符合搜尋或篩選條件的觀察股。':'清單還是空的。再按一次「只看觀察中」回到全部股票，點星號加入。';
+  }
   (cards?body:byId('stockCards')).replaceChildren();
   const container=cards?byId('stockCards'):body;
   const visible=cards?sorted.slice(0,limit):sorted;
@@ -213,7 +266,7 @@ function render(append=false){
     if(cards) {
       const gapText=d===null?'無法估算目標價':d===0?'現價等於目標價':`現價比目標價${d<0?'低':'高'} ${Math.abs(d)}%`;
       return `<article class="stock-tile">
-        <div class="tile-head"><span>#${i+1}　${name}</span>${markMatch('信心度'+s.confidence,confidenceMatches)}</div>
+        <div class="tile-head"><span>${watchButton(s)} #${i+1}　${name}</span>${markMatch('信心度'+s.confidence,confidenceMatches)}</div>
         ${s.confidence_note.startsWith('⚠️')?'<small class="all-match">公式失真，請查看算法</small>':''}
         ${bars([['現價',s.price],[currentThreshold+'% 目標',targetFor(s)||null,'mint']],'元')}
         <b class="gap-text">${markMatch(gapText,gapMatches)}</b>
@@ -224,7 +277,7 @@ function render(append=false){
       </article>`;
     }
     return `<tr>
-      <td>${i+1}</td><td>${name}</td><td class="num mobile-hide">${s.price}</td>
+      <td>${i+1}</td><td><div class="watch-name">${watchButton(s)}<div>${name}</div></div></td><td class="num mobile-hide">${s.price}</td>
       <td class="num">${s.div_low} - ${s.div_high}元</td><td class="num">${y}</td>
       <td class="num history-value">${displayMetric(s.avg_yield_5y, '%')}</td><td class="num history-value">${impliedPrice}</td>
       <td class="num valuation-value">${markMatch(displayMetric(s.pe, ' 倍'), peMatches)}</td><td class="num valuation-value">${displayMetric(s.peer_pe, ' 倍')}</td>

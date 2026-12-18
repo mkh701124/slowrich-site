@@ -2,7 +2,7 @@
 <title>跟著股息找價差｜慢慢變有錢</title><meta name="description" content="台股預估股利與 5%、6%、7% 殖利率目標價，附信心度與公式失真警示。"><link rel="canonical" href="https://slowrichnotes.com/dividends/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="跟著股息找價差｜慢慢變有錢"><meta property="og:description" content="台股預估股利與 5%、6%、7% 殖利率目標價，附信心度與公式失真警示。"><meta property="og:url" content="https://slowrichnotes.com/dividends/"><meta property="og:image" content="https://slowrichnotes.com/assets/og.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://slowrichnotes.com/assets/og.png">
 <meta name="theme-color" content="#1E3A8A"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css?v=6"><link rel="stylesheet" href="style.css?v=e111357be617"><link rel="stylesheet" href="../assets/interface.css?v=1"><script defer src="../assets/interface.js?v=1" data-path="dividends/"></script></head><body data-area="dividends">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/site.css?v=6"><link rel="stylesheet" href="style.css?v=c4389b3ea1b9"><link rel="stylesheet" href="../assets/interface.css?v=2"><script defer src="../assets/interface.js?v=1" data-path="dividends/"></script></head><body data-area="dividends">
 <a class="skip-main" href="#ui-main">跳到內容</a><header class="top"><div class="w nav">
  <a class="logo" href="../">慢慢變有錢<span>.</span></a>
  <div class="ui-actions"><button data-open="search" aria-label="全站搜尋"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></button><button data-open="saved" aria-label="我的收藏"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button></div>
@@ -96,6 +96,7 @@
 <symbol id="div-pine" viewBox="0 0 48 48"><path fill="#4bc9b1" d="M24 2 10 19h6L6 30h7L4 40h40l-9-10h7L32 19h6Z"/><path d="M24 45V20m0 15 9-7m-9 0-5-4"/></symbol>
 </svg>
 <div class="div-content">
+  <div class="watch-strip"><button data-watch-only aria-pressed="false">☆ 我的觀察清單</button><span id="watchHint">點股票旁的星號加入或移除。</span></div>
   <div class="scan-title"><h2>條件速覽</h2><span id="scanInfo"></span></div>
   <div class="scan-grid">
     <button data-filter="gap"><svg class="div-icon" aria-hidden="true"><use href="#div-target"/></svg><span>低於目標價<br>10% 以上</span><strong>—</strong></button>
@@ -142,8 +143,10 @@
   <div class="rank-tools">
     <div><button data-view="cards">卡片</button><button data-view="table">表格</button></div>
     <select id="cardSort" aria-label="卡片排序"><option value="">使用上方排行</option></select>
+    <button id="watchRank" data-watch-only aria-pressed="false">☆ 我的觀察清單</button>
     <button id="resetScan" hidden>取消篩選 ×</button>
   </div>
+  <div id="watchFeedback" class="match-label" role="status"></div>
   <div id="stockCards"></div>
   <button id="moreCards" hidden>再看 10 檔</button>
 
@@ -193,6 +196,6 @@
     <p class="src">資料來源：公開資訊觀測站、證交所、公司法說會、Finnhub 預估。資料與研究說明沿用交接版本，預估仍須以公司正式公告核對。</p>
   </section>
 </div>
-<noscript>請啟用 JavaScript 以使用搜尋與排名。</noscript></div><script src="app.js?v=bebde4c23723" defer></script>
+<noscript>請啟用 JavaScript 以使用搜尋與排名。</noscript></div><script src="app.js?v=f82ec1e6bb77" defer></script>
 </main>
 <footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="../privacy/">隱私權政策</a>・<a href="../disclaimer/">免責聲明</a>・<a href="../family/">親子理財</a>・<a href="../calculators/">試算工具</a>・<a href="../tools/">慢慢推薦</a>・<a href="../about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>
