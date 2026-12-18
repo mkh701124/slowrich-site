@@ -26,7 +26,7 @@ function header(R,p,lang=''){
  const group=(name,items)=>`<details><summary>${name}</summary><div>${items.map(([path,label])=>link(path,label)).join('')}</div></details>`;
  const quick=[['','home','首頁'],['learn/','book','學習'],['calculators/','calc','試算'],['dividends/','chart','找價差']];
  return `<a class="skip-main" href="#ui-main">跳到內容</a><header class="top"><div class="w nav">
- <a class="logo" href="${R}">慢慢變有錢<span>.</span></a>
+ <a class="logo" href="${R}">慢慢變有錢<span>。</span><small lang="en">Slow Rich Notes</small></a>
  <div class="ui-actions">${lang}<button data-open="search" aria-label="全站搜尋">${icon('search')}</button><button data-open="saved" aria-label="我的收藏">${icon('save')}</button></div>
  <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label>
  <nav aria-label="主選單">${group('學投資',[['learn/','新手入門'],['notes/','投資筆記'],['terms/','股票新手翻譯器']])}
@@ -53,7 +53,7 @@ function decorate({R,p,title,desc,body,robots}){
  pages.push({path:p,title,desc,group:sections[section]||'慢慢變有錢'});
  if(p==='learn/')body=body.replace('<section>',trail(R)+'<section><div class="w"><h2>全部入門文章</h2></div>');
  if(p==='calculators/')body=body.replace('<div class="grid g2">',`<div class="grid g2"><a class="card" href="${R}#goal-calc"><small>試算</small><br><b>第一個 100 萬</b><p>輸入每月金額，看看本金和複利如何累積。</p><span class="more">開始試算 →</span></a>`);
- if(!p)body=body.replace('<section id="home-start">',`<div class="w explore"><a href="${R}learn/">${art('book')}<span>從哪裡開始？<b>走進五站學習地圖 →</b></span></a><a id="daily-term" href="${R}terms/">${art('yield')}<span>每日一詞<b>股票新手翻譯器 →</b></span></a><button data-open="recent">${art('clock')}<span>接著上次讀<b>最近看過 →</b></span></button></div><section id="home-start">`);
+ if(!p)body=body.replace('<div id="explore-slot"></div>',`<div class="w explore"><a href="${R}learn/">${art('book')}<span>從哪裡開始？<b>走進五站學習地圖 →</b></span></a><a id="daily-term" href="${R}terms/">${art('yield')}<span>每日一詞<b>股票新手翻譯器 →</b></span></a><button data-open="recent">${art('clock')}<span>接著上次讀<b>最近看過 →</b></span></button></div>`);
  if(p==='family/')body=body.replace('<section>',`<div class="w"><div class="family-path">${[['open-child-account','準備開戶','safe'],['etf-types','認識投資工具','pie'],['save-to-18','試算教育金','calendar']].map(([path,label,k])=>`<a href="${R}family/${path}/">${art(k)}${label}</a>`).join('')}</div></div><section>`);
  const coverKey={learn:'book',notes:'calendar',family:'safe',terms:'search',calculators:'chart',about:'book'}[section];
  if(coverKey && p===section+'/') body=body.replace('<div class="w narrow">','<div class="w narrow intro-drawing">'+art(coverKey));

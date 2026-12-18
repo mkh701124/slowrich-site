@@ -37,7 +37,7 @@
   height: 48px;
   place-items: center;
   border-radius: 12px;
-  background: linear-gradient(150deg, #2248a2, #5641ae);
+  background: linear-gradient(150deg, #245e4d, #386955);
   color: #fff;
   font-weight: 900;
   letter-spacing: .04em;
@@ -45,7 +45,7 @@
 
 .skill-kind {
   margin: 0 0 2px;
-  color: #475569;
+  color: #245e4d;
   font-size: 13px;
 }
 
@@ -61,7 +61,7 @@
 
 .skill-use-cases {
   margin: 0 0 14px;
-  color: #475569;
+  color: #245e4d;
   font-size: 14px;
 }
 
@@ -98,7 +98,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
-  background: #edf1fa;
+  background: #edf2e7;
 }
 
 .skill-example img {
@@ -114,14 +114,14 @@
   bottom: 6px;
   padding: 2px 7px;
   border-radius: 5px;
-  background: #172648;
+  background: #172f29;
   color: #fff;
   font-size: 12px;
 }
 
 .skill-example figcaption {
   margin-top: 4px;
-  color: #475569;
+  color: #245e4d;
   font-size: 13px;
 }
 
@@ -140,7 +140,7 @@
   margin: 10px 0;
   padding: 6px 12px;
   border-radius: 10px;
-  background: #f5f8fe;
+  background: #f6f8f1;
 }
 
 .skill-platforms dl div {
@@ -184,7 +184,7 @@
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #f6f8ff;
+  background: #f6f8f1;
   color: var(--ink);
   font: inherit;
   resize: vertical;
@@ -255,7 +255,7 @@
 }
 
 .guide-note {
-  color: #475569;
+  color: #245e4d;
   font-size: 14px;
 }
 
@@ -265,8 +265,8 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f5f8fe;
-  color: #253658;
+  background: #f6f8f1;
+  color: #203d33;
   font-size: 14px;
   font-weight: 700;
 }
@@ -282,7 +282,7 @@
 }
 
 .guide-window {
-  background: #e1eafb;
+  background: #e1ebdb;
 }
 
 .guide-switch {
@@ -320,7 +320,7 @@
   place-items: center;
   position: relative;
   min-height: 101px;
-  background: #182646;
+  background: #172f29;
   color: #fff;
 }
 
@@ -342,7 +342,7 @@
   display: grid;
   place-content: center;
   padding: 8px 10px;
-  background: #403070;
+  background: #174f40;
   color: #fff;
   text-align: center;
 }

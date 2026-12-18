@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="166 2 220 220"><clipPath id="round"><circle cx="276" cy="112" r="110"/></clipPath><g clip-path="url(#round)"><circle cx="276" cy="112" r="110" fill="#e6ecd9"/><g stroke="#203e35" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#43846b" d="M255 177Q179 176 152 225Q114 283 135 312L398 315Q445 288 401 223Q378 177 309 176Z"/>
+<path fill="#fff8df" d="M233 180Q260 160 324 178L301 311H259Z"/>
+<path fill="#f6c7a0" d="M256 145L255 175L234 182Q269 220 321 181L299 174V144Z"/>
+<path fill="#7ea47b" d="M232 176L242 178L270 297L256 300L222 180ZM312 177L329 179L302 298H287Z"/>
+<path fill="none" stroke-width="2" d="M231 193l13-4m-10 14 13-4m-9 15 12-4m-10 15 13-4m-10 15 13-4m55-43 13 4m-16 6 13 4m-15 6 13 4m-16 6 13 4m-15 6 13 4"/>
+<path fill="#2b6956" stroke="none" d="M191 224Q178 245 179 268L215 273ZM363 221Q366 247 324 259L389 264Z"/>
+<!-- short bob -->
+<g transform="rotate(8 274 113)">
+<path fill="#403e31" d="M275 17C226 8 188 52 187 98C185 128 160 155 186 174Q207 193 253 179L303 176C344 188 385 169 367 131C352 94 362 71 333 42Q312 17 289 22Q284 18 275 17Z"/>
+<path d="M206 133Q192 159 211 173M222 149Q220 164 233 169M337 143Q343 159 330 172M351 133Q363 157 349 165M212 82Q213 52 243 39M228 61L235 54M312 45Q332 60 334 77" fill="none" stroke="#796346" stroke-width="3"/>
+<path fill="#f6c7a0" d="M254 151L255 179Q270 188 298 174L296 151Z" stroke="none"/>
+<path fill="#ffdbb3" d="M225 111Q209 98 208 115Q208 134 228 135M325 110Q345 97 344 115Q344 134 322 135"/>
+<path fill="#ffdfb9" d="M222 101Q253 86 262 59Q260 76 247 88Q282 70 286 46Q290 79 329 97L326 124C323 153 292 176 274 176S229 156 225 130Z"/>
+<path fill="none" d="M307 69Q313 83 332 91M248 64Q238 86 217 96"/>
+<path stroke="#473e2d" d="M240 95Q249 89 257 93M291 93Q299 88 309 92" fill="none"/>
+<g fill="#eb986d" stroke="none"><ellipse cx="240" cy="135" rx="10" ry="5"/><ellipse cx="311" cy="135" rx="10" ry="5"/></g>
+<g fill="none" stroke="#173e37" stroke-width="3.4"><circle cx="249" cy="117" r="20.5"/><circle cx="301" cy="117" r="20.5"/><path d="M270 115Q275 111 280 115M228 113L218 108M322 112L332 106"/></g>
+<g fill="#21372d" stroke="none"><ellipse cx="250" cy="120" rx="5.2" ry="7.3"/><ellipse cx="300" cy="120" rx="5.2" ry="7.3"/></g>
+<path fill="none" stroke-width="2.7" d="M243 115q6-6 13-1m37 0q7-6 13 0M273 133l2 1M262 145Q273 155 286 144"/>
+</g>
+</g></g></svg>

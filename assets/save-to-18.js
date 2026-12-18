@@ -176,12 +176,12 @@
         if (row.value > maxV) maxV = row.value;
         if (row.contributed > maxV) maxV = row.contributed;
       });
-      var valueColor = gap > 0 ? '#DC2626' : gap < 0 ? '#16A34A' : '#1E3A8A';
-      var contribColor = '#1E3A8A';
+      var valueColor = gap > 0 ? '#DC2626' : gap < 0 ? '#16A34A' : '#174f40';
+      var contribColor = '#174f40';
       [0, 0.5, 1].forEach(function (t) {
         var y = padT + plotH * (1 - t);
-        svg.appendChild(svgEl('line', { x1: padL, x2: W - padR, y1: y, y2: y, stroke: '#dbe4f3', 'stroke-width': '1' }));
-        svg.appendChild(svgEl('text', { x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': '12', 'font-family': 'Noto Sans TC, sans-serif', text: axisMoney(maxV * t) }));
+        svg.appendChild(svgEl('line', { x1: padL, x2: W - padR, y1: y, y2: y, stroke: '#d1d9c9', 'stroke-width': '1' }));
+        svg.appendChild(svgEl('text', { x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#52645b', 'font-size': '12', 'font-family': 'Noto Sans TC, sans-serif', text: axisMoney(maxV * t) }));
       });
       var groupW = plotW / rows.length;
       var barW = Math.max(4, Math.min(16, groupW * 0.3));
@@ -192,7 +192,7 @@
         svg.appendChild(svgEl('rect', { x: cx - barW - 1, y: padT + plotH - hC, width: barW, height: Math.max(hC, row.contributed ? 1 : 0), fill: contribColor }));
         svg.appendChild(svgEl('rect', { x: cx + 1, y: padT + plotH - hV, width: barW, height: Math.max(hV, row.value ? 1 : 0), fill: valueColor }));
         var showLabel = rows.length <= 12 || row.age % 2 === 0 || i === 0 || i === rows.length - 1;
-        if (showLabel) svg.appendChild(svgEl('text', { x: cx, y: H - 10, 'text-anchor': 'middle', fill: '#64748b', 'font-size': '12', 'font-family': 'Noto Sans TC, sans-serif', text: String(row.age) }));
+        if (showLabel) svg.appendChild(svgEl('text', { x: cx, y: H - 10, 'text-anchor': 'middle', fill: '#52645b', 'font-size': '12', 'font-family': 'Noto Sans TC, sans-serif', text: String(row.age) }));
       });
     }
     function drawLegend(gap) {
@@ -318,7 +318,7 @@
       var n = parseMoney(input.value);
       if (n == null) n = fallback;
       n = Math.min(HARD_MAX, Math.max(1, n + delta));
-      input.value = String(n);
+      input.value = n.toLocaleString('en-US');
       render();
     }
     modeFv.addEventListener('click', function () { setMode('fv'); render(); });
@@ -352,6 +352,15 @@
       });
     });
     applyUrl();
+    [amountInput,targetInput].forEach(function(input) {
+      function format() {
+        var value = parseMoney(input.value);
+        if (value != null) input.value = value.toLocaleString('en-US');
+      }
+      format();
+      input.addEventListener('focus', function(){input.value=input.value.replace(/,/g,'')});
+      input.addEventListener('blur', format);
+    });
     render();
   }
 
@@ -437,12 +446,41 @@
         setPressed(b, Number(b.getAttribute('data-rate')) === pct);
       });
     }
+    var inflation = document.getElementById('goal-inflation');
+    var purchasing = document.getElementById('goal-real');
+    var example = document.getElementById('step-up');
+    function updateContext(solved, target, ratePct) {
+      var f = inflation.valueAsNumber;
+      purchasing.textContent = !inflation.validity.valid || !Number.isFinite(f)
+        ? '請填入 0 到 20 的通膨率，最多一位小數。'
+        : '按年通膨率 ' + pctText(f) + ' 折算，約相當於今天的 ' +
+          money(solved.value / Math.pow(1 + f / 100, solved.months / 12)) + '。';
+      var rate = ratePct / 100;
+      var original = api.reachTarget({target:target, monthly:3000, annualRate:rate});
+      var n = 0, balance = 0;
+      while (n < 1200 && balance < target) {
+        balance = balance * (1 + rate / 12) + (n < 6 ? 3000 : 5000);
+        n++;
+      }
+      function duration(months) {
+        return months && months <= 1200 ? '約需 ' + api.formatDuration(months) : '100 年內無法達標';
+      }
+      example.textContent = '以年報酬 ' + pctText(ratePct) + ' 試算，每月存 3,000 元，' +
+        duration(original.months) + '。若從第 7 個月起改存 5,000 元，從第一筆算起' +
+        duration(balance >= target ? n : null) + '。';
+    }
     var chart = document.getElementById('savings-chart');
     function drawSavings(months, monthly, ratePct) {
       if (!chart) return;
       var annual = ratePct / 100;
       var scale = Math.max(monthly * months, api.futureValue(monthly, annual, months), 1);
       var y = function (v) { return (134 - 126 * v / scale).toFixed(2); };
+      function axis(value) {
+        if (value >= 10000) return +(value / 10000).toFixed(1) + '萬';
+        return value.toLocaleString('en-US',{maximumFractionDigits:1});
+      }
+      document.getElementById('scale-top').textContent = axis(scale);
+      document.getElementById('scale-mid').textContent = axis(scale / 2);
       var curve = 'M0 134';
       var steps = Math.min(120, months);
       for (var i = 1; i <= steps; i++) {
@@ -457,6 +495,8 @@
       chart.hidden = false;
     }
     function clearAnswer(message) {
+      purchasing.textContent = '';
+      example.textContent = '';
       if (chart) chart.hidden = true;
       timeEl.textContent = '—';
       monthlyEl.textContent = '—';
@@ -515,6 +555,7 @@
         roundEl.hidden = true;
         roundEl.textContent = '';
       }
+      updateContext(solved, target, ratePct);
       drawSavings(solved.months, mode === 'pay' ? solved.monthly : monthlyInput, ratePct);
       out.dataset.mode = mode;
       out.dataset.months = String(solved.months);
@@ -598,7 +639,7 @@
       var parsed = api.parseGoalMoney(input.value);
       var n = parsed.value == null ? fallback : parsed.value;
       n = Math.min(MAX_MONEY, Math.max(1, n + delta));
-      input.value = String(n);
+      input.value = n.toLocaleString('en-US');
       render();
     }
     modeTime.addEventListener('click', function () { setMode('time'); render(); });
@@ -622,7 +663,16 @@
       yearsInput.value = String(Math.min(api.GOAL_MAX_YEARS, n + 1));
       render();
     });
-    [amountInput, targetInput, yearsInput, rateInput].forEach(function (input) {
+    [amountInput, targetInput].forEach(function (input) {
+      function formatMoney() {
+        var parsed = api.parseGoalMoney(input.value);
+        if (parsed.value != null) input.value = parsed.value.toLocaleString('en-US');
+      }
+      formatMoney();
+      input.addEventListener('focus', function () { input.value = input.value.replace(/,/g, ''); });
+      input.addEventListener('blur', formatMoney);
+    });
+    [amountInput, targetInput, yearsInput, rateInput, inflation].forEach(function (input) {
       input.addEventListener('input', render);
     });
     document.querySelectorAll('#goal-panel .rates button').forEach(function (btn) {

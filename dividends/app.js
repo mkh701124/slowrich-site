@@ -156,7 +156,7 @@ function historyChart(s, key) {
   const plot = years.map((y,i)=>{
     const v=y[key], prev=years[i-1]?.[key];
     if(!Number.isFinite(v)) return '';
-    if(cash) return `<rect x="${xPos(i)-23}" y="${yPos(v)}" width="46" height="${94-yPos(v)}" rx="5" fill="#557ed8"/>`;
+    if(cash) return `<rect x="${xPos(i)-23}" y="${yPos(v)}" width="46" height="${94-yPos(v)}" rx="5" fill="#527959"/>`;
     const line=Number.isFinite(prev)?`<line x1="${xPos(i-1)}" y1="${yPos(prev)}" x2="${xPos(i)}" y2="${yPos(v)}" stroke="#198678" stroke-width="3"/>`:'';
     return line+`<circle cx="${xPos(i)}" cy="${yPos(v)}" r="6" fill="#198678"/>`;
   }).join('');

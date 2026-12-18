@@ -56,14 +56,14 @@ const fruit='<circle cx="24" cy="37" r="15" fill="#ff9783"/><circle cx="53" cy="
 const tree='<path d="M40 65V37m0 9 10-9M40 51 28 38" stroke-width="5" stroke="#965127"/>';
 const pics={
  fruit, basket:fruit+'<path fill="#ffc65b" d="M6 40h68L63 68H17Z"/><path d="M12 50h56M25 41l5 27m25-27-5 27M40 41v27"/>',
- shop:'<path fill="#fff" d="M12 27h56v42H12Z"/><path fill="#a6dcff" d="M19 42h16v27H19Zm24 0h18v16H43Z"/><path fill="#ffcd61" d="M6 26 14 9h52l8 17q-7 15-17 4-7 10-17 0-9 10-17 0-9 11-17-4Z"/><path d="M6 26h68M27 9l-4 17m17-17v17M53 9l4 17"/>',
+ shop:'<path fill="#fff" d="M12 27h56v42H12Z"/><path fill="#bcd0bb" d="M19 42h16v27H19Zm24 0h18v16H43Z"/><path fill="#ffcd61" d="M6 26 14 9h52l8 17q-7 15-17 4-7 10-17 0-9 10-17 0-9 11-17-4Z"/><path d="M6 26h68M27 9l-4 17m17-17v17M53 9l4 17"/>',
  seed:'<path d="M40 64V39m0 11Q19 51 16 32q20-2 24 18Zm0-9q2-21 24-22-1 21-24 22Z" fill="#75dcae"/>',
  sapling:'<path d="M40 65V23M40 49Q17 51 12 29q26 0 28 20Zm0-13q2-24 26-23-2 23-26 23Zm0 20q8-19 27-12-6 19-27 12Z" fill="#69d7ad"/>',
  tree:'<path fill="#51ca9a" d="M21 51Q-1 43 14 24 18 8 32 11 51-3 61 19 84 31 66 49 54 60 21 51Z"/>'+tree+'<g fill="#ffcb55"><circle cx="27" cy="27" r="5"/><circle cx="48" cy="19" r="5"/><circle cx="58" cy="36" r="5"/></g>'
 };
 function draw(k){
  if(!pics[k])return art(k);
- return `<svg viewBox="0 0 80 80" aria-hidden="true" stroke="#183461" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" fill="none">${pics[k]}${['tree','seed','sapling'].includes(k)?'<path d="M13 68q27-12 54 0Z" fill="#ffcc67"/>':''}</svg>`;
+ return `<svg viewBox="0 0 80 80" aria-hidden="true" stroke="#203d33" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" fill="none">${pics[k]}${['tree','seed','sapling'].includes(k)?'<path d="M13 68q27-12 54 0Z" fill="#ffcc67"/>':''}</svg>`;
 }
 module.exports=function readingFigure(path){
  const guide=guides[path.split('/')[1]];

@@ -71,7 +71,7 @@ function addFamily(ctx) {
     },
     body: head('親子理財', LANDING_DESC) + `
 <section><div class="w">
-<div class="hello"><picture><source srcset="{R}assets/img/manman-sign.webp" type="image/webp"><img src="{R}assets/img/manman-sign.png" width="265" height="720" alt="品牌大使慢慢舉著牌子向你打招呼"></picture><p class="bubble">幫小孩存、幫小孩開戶，先把觀念和工具放在一起。</p></div>
+<div class="hello"><img class="portrait" src="{R}assets/portrait.svg" width="96" height="96" alt="慢慢"><p class="bubble">幫小孩存、幫小孩開戶，先把觀念和工具放在一起。</p></div>
 <h2>入門必看</h2>
 <p class="sub">開戶清單和存股比較已經寫好。還沒寫完的只標即將推出，不放連結。</p>
 <div class="grid g3">
@@ -229,7 +229,7 @@ ${ETF_SOURCES.map(([href, label, note]) => sourceItem(href, label, note)).join('
 <div class="calc-field" id="field-amount">
 <label for="amount">每月金額（新台幣）</label>
 <div class="stepper">
-<input id="amount" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="hint-amount" value="3000">
+<input id="amount" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="hint-amount" value="3000">
 <button type="button" data-step="amount" data-d="-1000" aria-label="每月金額減少 1000">−1,000</button>
 <button type="button" data-step="amount" data-d="-100" aria-label="每月金額減少 100">−100</button>
 <button type="button" data-step="amount" data-d="100" aria-label="每月金額增加 100">+100</button>
@@ -240,7 +240,7 @@ ${ETF_SOURCES.map(([href, label, note]) => sourceItem(href, label, note)).join('
 <div class="calc-field" id="field-target" hidden>
 <label for="target">目標金額（新台幣）</label>
 <div class="stepper">
-<input id="target" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="hint-target" value="1000000">
+<input id="target" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="hint-target" value="1000000">
 <button type="button" data-step="target" data-d="-1000" aria-label="目標金額減少 1000">−1,000</button>
 <button type="button" data-step="target" data-d="-100" aria-label="目標金額減少 100">−100</button>
 <button type="button" data-step="target" data-d="100" aria-label="目標金額增加 100">+100</button>

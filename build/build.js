@@ -30,7 +30,7 @@ const T=Object.fromEntries(G.terms.map(t=>[t.id,t]));const C=Object.fromEntries(
 const cta=R=>`<section><div class="w"><div class="leadbox"><div><div class="tag l">免費下載</div><h2>《投資新手入門清單》</h2><p class="sub">開始投資前，你該知道的 10 件事，加上 12 個新手名詞小抄。留下 Email，清單寄到你的信箱。</p><a class="btn g" href="${R}lead/">免費領取 →</a></div><div class="prom"><div>✔ 開始投資前該知道的 10 件事</div><div>✔ 12 個新手名詞小抄</div><div>✔ 白話說明，零基礎也看得懂</div></div></div></div></section>`;
 const ORG_NAME='慢慢變有錢';
 const ORG_EMAIL='slowrichnotes@gmail.com';
-const ORG_LOGO=SITE_URL+'/assets/og.png';
+const ORG_LOGO=SITE_URL+'/assets/journal-zh.png';
 const IG_URL='https://www.instagram.com/slow.rich.notes/';
 // 文末「導回 IG」整塊是一個連結。筆記／入門可選 igUrl 或 instagramUrl（https）；沒填就用帳號首頁。
 // 有單篇網址：文案「看這篇的 IG 圖文版」；沒有：連帳號首頁，文案「到 IG 看更多」。
@@ -87,7 +87,7 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
   if(p==='404/'){canonical=false;ogUrl=SITE_URL+'/';robots='noindex';jsonLd=null;}
   const canonHref=canonical===false?'':(canonical||url);
   const ogHref=ogUrl===false?'':(ogUrl||url);
-  const ogImage=image?(String(image).startsWith('http')?image:SITE_URL+image):SITE_URL+'/assets/og.png';
+  const ogImage=image?(String(image).startsWith('http')?image:SITE_URL+image):SITE_URL+'/assets/journal-zh.png';
   const robotsTag=robots?`<meta name="robots" content="${esc(robots)}">`:'';
   const canonTag=canonHref?`<link rel="canonical" href="${esc(canonHref)}">`:'';
   const ogUrlTag=ogHref?`<meta property="og:url" content="${esc(ogHref)}">`:'';
@@ -95,8 +95,8 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
   const html=`<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">${robotsTag}${canonTag}${english.alternates(SITE_URL,p)}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}">${ogUrlTag}<meta property="og:image" content="${ogImage}"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}">
-<meta name="theme-color" content="#1E3A8A"><link rel="icon" href="${R}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}">${extraHead}${english.routes.includes(p)?'<link rel="stylesheet" href="'+R+'assets/language.css?v=1">':''}<link rel="stylesheet" href="${R}assets/interface.css?v=2"><script defer src="${R}assets/interface.js?v=1" data-path="${p}"></script>${ld}</head><body data-area="${p.split('/')[0]}">
+<meta name="theme-color" content="#245e4d"><link rel="icon" href="${R}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}-c3">${extraHead}${english.routes.includes(p)?'<link rel="stylesheet" href="'+R+'assets/language.css?v=1">':''}<link rel="stylesheet" href="${R}assets/interface.css?v=3"><link rel="stylesheet" href="${R}assets/journal.css?v=1"><script defer src="${R}assets/interface.js?v=1" data-path="${p}"></script>${ld}</head><body data-area="${p.split('/')[0]}">
 ${ui.header(R,p,english.language(R,p))}
 <main id="ui-main">${extraHead.includes('http-equiv="refresh"')?rel(body):ui.decorate({R,p,title,desc,robots,body:rel(body)})}${igCta}${rel(afterCta)}${noCta?'':cta(R)}</main>
 <footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子理財</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>`;
@@ -120,10 +120,22 @@ function homeGoalSection(){
   const demo=goalApi.reachTarget({monthly:10000,target:1000000,annualRate:0.05});
   if(!demo.ok||demo.months!==84||demo.value!==1003287||demo.contributed!==840000||demo.gap!==163287)throw new Error('首頁預設試算結果不符');
   const relItem=(href,cat,title)=>`<li><a href="{R}${href}"><span class="relcat">${esc(cat)}</span>${esc(title)}</a></li>`;
-  return `<div class="hero goal-hero"><div class="w path-layout"><div><div class="tag">100 萬目標試算</div><h1>你的第一個 <em>100 萬</em>，<br>比你想的還近</h1><p class="goal-lead">每月該投入多少、該投多久？</p><p>從 0 元開始，試著調整每月投入和年報酬，看看多久能到達目標。</p>
-<nav class="path-links" aria-label="首頁捷徑"><a href="#goal-panel">動手試算 ↓</a><a href="#home-start">新手入門</a><a href="{R}dividends/">股息找價差 ↗</a></nav></div>
-<div class="path-scene" aria-hidden="true"><img src="{R}assets/goal-path.svg" width="510" height="280" alt=""><img src="{R}assets/img/manman.webp" width="210" height="720" alt=""></div></div></div>
+  return `<div class="journal-cover w">
+<div><small>生活理財誌　 /　 Money &amp; Life</small>
+<h1>慢慢來，<br>也能變有錢。</h1>
+<p>從第一份薪水，到第一次投資。<br>一起把錢的事情，慢慢弄懂。</p>
+<nav aria-label="首頁捷徑"><a class="btn b" href="{R}learn/before-you-invest-3-things/">從這裡開始</a><a href="#goal-calc">試算我的目標</a></nav></div>
+<img src="{R}assets/manman.svg" width="600" height="411" fetchpriority="high" alt="戴圓眼鏡的慢慢在桌前記帳，旁邊的計算機顯示三千元">
+</div>
+<section id="home-start" class="w reading-route">
+<h2>新手閱讀路線 <i>Reading list</i></h2>
+<div class="route-list">
+<a href="{R}learn/before-you-invest-3-things/"><small><em>01</em>生活預算</small><h3>投資之前，先做好這三件事</h3><p>緊急預備金要留多少？從每月必要開銷開始算。</p></a>
+<a href="{R}learn/what-is-etf/"><small><em>02</em>投資入門</small><h3>買進一張 ETF，買到了什麼？</h3><p>從持股比重看懂分散效果，也看看費用怎麼影響結果。</p></a>
+<a href="{R}learn/compound-interest/"><small><em>03</em>複利練習</small><h3>利息留下來，時間有什麼影響？</h3><p>同一筆本金，分別放 10 年、20 年和 40 年，結果差多少？</p></a>
+</div><a class="route-more" href="{R}learn/">查看完整學習地圖</a></section>
 <section class="calc-sec" id="goal-calc"><div class="w">
+<h2 class="journal-rule">存到目標，要多久？ <i>Calculator</i></h2>
 <div class="calc-layout">
 <div class="calc-panel" id="goal-panel">
 <div class="seg" role="group" aria-label="試算模式">
@@ -133,7 +145,7 @@ function homeGoalSection(){
 <div class="calc-field" id="goal-field-target">
 <label for="goal-target">目標金額（新台幣）</label>
 <div class="stepper">
-<input id="goal-target" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="goal-hint-target" value="1000000">
+<input id="goal-target" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="goal-hint-target" value="1000000">
 <button type="button" data-step="goal-target" data-d="-100000" aria-label="目標金額減少 10 萬">−10萬</button>
 <button type="button" data-step="goal-target" data-d="-10000" aria-label="目標金額減少 1 萬">−1萬</button>
 <button type="button" data-step="goal-target" data-d="10000" aria-label="目標金額增加 1 萬">+1萬</button>
@@ -144,7 +156,7 @@ function homeGoalSection(){
 <div class="calc-field" id="goal-field-amount">
 <label for="goal-amount">每月金額（新台幣）</label>
 <div class="stepper">
-<input id="goal-amount" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="goal-hint-amount" value="10000">
+<input id="goal-amount" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="goal-hint-amount" value="10000">
 <button type="button" data-step="goal-amount" data-d="-1000" aria-label="每月金額減少 1000">−1,000</button>
 <button type="button" data-step="goal-amount" data-d="-100" aria-label="每月金額減少 100">−100</button>
 <button type="button" data-step="goal-amount" data-d="100" aria-label="每月金額增加 100">+100</button>
@@ -188,11 +200,13 @@ function homeGoalSection(){
 <p class="calc-num" id="goal-monthly">—</p>
 </div>
 <figure id="savings-chart" hidden>
+<div class="journal-legend"><span>估值</span><span>投入本金</span></div>
+<div class="journal-axis"><span id="scale-top"></span><span id="scale-mid"></span><span>0</span></div>
 <svg viewBox="0 0 480 144" aria-hidden="true" preserveAspectRatio="none">
-<path d="M0 8H480M0 50H480M0 92H480M0 134H480" stroke="#d5e0f1" stroke-dasharray="5 5"/>
+<path d="M0 8H480M0 71H480M0 134H480" stroke="#d2ddcd" stroke-dasharray="5 5"/>
 <path id="savings-fill" fill="#a7e9dc" opacity=".65"/>
 <path id="savings-value" stroke="#087e72" stroke-width="4" fill="none"/>
-<path id="savings-base" stroke="#3454a1" stroke-dasharray="8 5" stroke-width="3" fill="none"/>
+<path id="savings-base" stroke="#386955" stroke-dasharray="8 5" stroke-width="3" fill="none"/>
 </svg><figcaption><span>起點</span><span id="savings-mid"></span><span id="savings-end"></span></figcaption></figure>
 <div class="calc-stats">
 <div>
@@ -206,7 +220,8 @@ function homeGoalSection(){
 </div>
 <p class="calc-gap fv-up" id="goal-gap">高出投入 ${esc(yuanText(demo.gap))}</p>
 <p class="calc-cond" id="goal-cond">從 0 開始，每月月底投入 10,000 元，年報酬 5%、按月複利。約 ${esc(goalApi.formatDuration(demo.months))}（${demo.months} 個月）達標。</p>
-<small class="goal-caution">按月複利試算，實際報酬可能波動。</small><p class="calc-hint" id="goal-round" hidden></p>
+<label class="real-label">假設年通膨率 <input id="goal-inflation" type="number" min="0" max="20" step="0.1" value="2"> %</label>
+<p id="goal-real"></p><small class="goal-caution">報酬與通膨皆為試算假設，未計稅費及內扣費用。實際可能虧損。</small><p class="calc-hint" id="goal-round" hidden></p>
 <p class="calc-hint" id="goal-result-hint" hidden></p>
 <noscript><p class="calc-hint">瀏覽器沒開 JavaScript，不能改數字，下面的對照表也不會列出。畫面上這組是預設例子：目標 100 萬、每月 10,000 元、年報酬 5%。</p></noscript>
 </div>
@@ -216,29 +231,27 @@ function homeGoalSection(){
 <p class="sub">目標金額一改，下面就跟著重算。年報酬 3%、5%、7%，一樣是從 0 開始、按月複利、每月月底投入。</p>
 <div class="goal-tablewrap"><table class="goal-compare" id="goal-compare"><caption>依目標金額，看不同每月投入與年報酬大約要多久</caption><thead><tr><th scope="col">每月投入</th><th scope="col">3%</th><th scope="col">5%</th><th scope="col">7%</th></tr></thead><tbody id="goal-compare-body"></tbody></table></div>
 </div>
-<p class="goal-disclaimer">報酬是假設，不是保證；僅供教育參考，非投資建議。</p>
+<p class="manman-note" id="step-up"></p><p class="goal-disclaimer">報酬是假設，不是保證；僅供教育參考，非投資建議。</p>
 <nav class="related-notes goal-reads" aria-labelledby="goal-related"><h2 id="goal-related">接著可以看</h2><ul>
+${relItem('learn/dca-vs-lump-sum/','投入方式',artBySlug['dca-vs-lump-sum'].title)}
 ${relItem('learn/0050-intro/',a50.cat,a50.title)}
 ${relItem('learn/what-is-etf/',aEtf.cat,aEtf.title)}
 ${relItem('family/etf-types/','親子理財',familyApi.ETF_TITLE)}
 </ul></nav>
 </div></section>
-<script src="{R}assets/save-to-18.js?v=homechart1"></script>`;
+<script src="{R}assets/save-to-18.js?v=journal1"></script>`;
 }
 // HOME
-out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'你的第一個 100 萬，比你想的還近。每月該投入多少、該投多久？從 0 開始的教育試算，報酬是假設、不是保證。也有給投資新手的白話筆記。',jsonLd:websiteLd(),cssVer:'12',extraHead:'<link rel="stylesheet" href="./assets/home.css?v=1">',body:`
+out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'從第一份薪水到第一次投資，和慢慢一起認識 ETF、複利與台股股息，用目標試算器安排每月存款。',jsonLd:websiteLd(),cssVer:'12',extraHead:'<link rel="stylesheet" href="./assets/home.css?v=2">',body:`
 ${homeGoalSection()}
 <section class="home-div"><div class="w"><a class="card" href="{R}dividends/"><div><small>股利預估工具</small><h2>跟著股息找價差</h2><p>比較台股 5% / 6% / 7% 殖利率目標價，查看預估股利、信心度與公式失真警示。</p><span class="more">查看股息找價差 →</span></div>
 <div class="home-example"><strong>假設每股配 3 元</strong><div>5% 目標價<i></i><b>60 元</b></div><div>6% 目標價<i></i><b>50 元</b></div><div>7% 目標價<i></i><b>42.86 元</b></div></div></a></div></section>
-<section id="home-start"><div class="w"><h2>第一次投資？從這三步開始</h2><p class="sub">照順序讀，先把基本觀念建立起來。</p><div class="grid g3">
-<a class="card" href="{R}learn/before-you-invest-3-things/"><div class="step-drawing">${art('safe')}<small>第 1 步</small></div><b>先顧好地基</b><p>緊急預備金、高利率負債、寫下目標，投資前先做好。</p><span class="more">閱讀 →</span></a>
-<a class="card" href="{R}terms/"><div class="step-drawing">${art('book')}<small>第 2 步</small></div><b>看懂基本名詞</b><p>ETF、殖利率、本益比……用一句白話講清楚。</p><span class="more">打開股票新手翻譯器 →</span></a>
-<a class="card" href="{R}learn/dca-vs-lump-sum/"><div class="step-drawing">${art('calendar')}<small>第 3 步</small></div><b>選一個能持續的方法</b><p>定期定額或單筆投入，先想清楚再出發。</p><span class="more">閱讀 →</span></a></div></div></section>
+<div id="explore-slot"></div>
 <section style="padding-top:0"><div class="w"><h2>股票新手翻譯器</h2><p class="sub">看不懂財經新聞？${G.terms.length} 個術語翻成人話。</p><div class="grid g4">${['t40','t15','t8','t16'].map(id=>illustrated(termCard,T[id])).join('')}</div>
 <p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}terms/">查更多名詞 →</a></p></div></section>
 <section style="padding-top:0"><div class="w"><h2>最新筆記</h2><p class="sub">同步 IG @slow.rich.notes 圖文。</p><div class="grid g3">${ARTS.slice().reverse().slice(0,3).map(item=>illustrated(artCard,item)).join('')}</div><p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}learn/">看全部 ${ARTS.length} 篇 →</a></p></div></section>
 <section style="padding-top:0"><div class="w"><h2>筆記</h2><p class="sub">同一則 IG，寫成可以慢慢讀的短文。</p><div class="grid g3">${NOTES.slice(0,3).map(item=>illustrated(noteCard,item)).join('')}</div><p style="text-align:center;margin-top:18px"><a class="btn b" href="{R}notes/">看全部 ${NOTES.length} 篇筆記 →</a></p></div></section>
-<section style="padding-top:0;padding-bottom:0"><div class="w"><div class="card" style="text-align:center"><div class="promise-art" aria-hidden="true">慢慢來<br>一起學</div><h2>我們的承諾</h2><p>不報明牌・不帶單・不給買賣建議。只用白話，陪你慢慢建立自己的投資習慣。</p><a class="more" href="{R}about/">關於慢慢變有錢 →</a></div></div></section>`}));
+<section style="padding-top:0;padding-bottom:0"><div class="w"><div class="card" style="text-align:center"><img class="portrait" src="{R}assets/portrait.svg" width="92" height="92" alt="慢慢" loading="lazy"><h2>我們的承諾</h2><p>不報明牌・不帶單・不給買賣建議。只用白話，陪你慢慢建立自己的投資習慣。</p><a class="more" href="{R}about/">關於慢慢變有錢 →</a></div></div></section>`}));
 // LEARN
 // 親子理財「市值型 vs 高股息」的正規頁在 /family/etf-types/。這裡只在列表加一張卡，不進 articles.js，也不做 /learn/etf-types/ 轉址頁（列表不要求每張卡都有同名頁）。
 // 列表最後一張連到既有 /notes/ 筆記：不進 articles.js、不建 /learn/ 頁、不轉址。
@@ -328,7 +341,7 @@ assertBuiltDividendPages(ROOT);
 // ABOUT / PRIVACY / DISCLAIMER
 const prose=(h,s,b)=>head(h,s)+`<div class="w narrow"><article class="prose">${b}</article></div>`;
 out.push(page({p:'about/',title:'關於慢慢變有錢',desc:'慢慢變有錢是給投資新手的白話筆記，不報明牌、不帶單、不給買賣建議。',body:prose('關於慢慢變有錢','投資不用急，慢慢變有錢就好。',`
-<div class="hello"><picture><source srcset="{R}assets/img/manman-sign.webp" type="image/webp"><img src="{R}assets/img/manman-sign.png" width="265" height="720" alt="品牌大使慢慢舉著牌子向你打招呼" loading="lazy" decoding="async"></picture><p class="bubble">嗨，我是慢慢，陪你一起慢慢學投資。</p></div>
+<div class="hello"><img class="portrait" src="{R}assets/portrait.svg" width="96" height="96" alt="慢慢"><p class="bubble">嗨，我是慢慢，這裡的陪讀角色。一起從第一筆開銷開始，學會看懂自己的錢。</p></div>
 <h2>我們在做什麼</h2><p>「慢慢變有錢」是給投資新手的白話筆記，同步經營 IG <a href="https://www.instagram.com/slow.rich.notes/">@slow.rich.notes</a>。我們把常見的投資名詞和觀念翻成人話，幫你在花第一塊錢之前，先把基礎打好。</p>
 <h2>我們的原則</h2><ul><li>不報明牌、不帶單、不推薦特定個股、ETF 或券商。</li><li>只講觀念，用白話說明；文章裡的數字都會標明是「假設例子」。</li><li>提醒風險與成本：投資會漲也會跌，過去績效不代表未來。</li></ul>
 <h2>你可以從這裡開始</h2><ul><li><a href="{R}learn/">新手入門筆記</a>：從起步準備讀起。</li><li><a href="{R}notes/">筆記</a>：IG 圖文寫成短文。</li><li><a href="{R}terms/">股票新手翻譯器</a>：看不懂的名詞，查一下。</li><li><a href="{R}lead/">《投資新手入門清單》</a>：免費領取，跟著勾選。</li></ul>
@@ -356,16 +369,16 @@ out.push(page({p:'disclaimer/',title:'免責聲明',desc:'慢慢變有錢的所�
 {const card=(n,r,b)=>`<div class="card tl"><span class="ex-badge">範例</span><b>${n}</b><p>${r}</p><a class="btn g tbtn" href="#" aria-disabled="true" rel="sponsored nofollow" onclick="return false">${b}</a></div>`;
 const rc=(n,by,r,pr,st,u)=>`<div class="card tl"><b>${n}</b><small class="meta">${by}</small><p>${r}</p><div class="price"><b>${pr}</b> <small>價格以平台為準</small></div><small class="meta">${st}（資料以平台為準）</small><a class="btn g tlive" href="${u}" target="_blank" rel="sponsored nofollow noopener">看課程介紹 ↗</a></div>`;
 const cat=(i,h,s,cs)=>`<section class="tsec"><div class="w"><h2>${i} ${h}</h2><p class="sub">${s}</p><div class="grid g3">${cs.join('')}</div></div></section>`;
-const css=`<style>.disc{background:#FEF3C7;border-bottom:2px solid #F59E0B;color:#1E3A8A;font-size:12px;line-height:1.5;padding:5px 12px;text-align:center}.tl{position:relative;display:flex;flex-direction:column;gap:6px}.tl p{flex:1}.ex-badge{position:absolute;top:12px;right:12px;background:#FEF3C7;color:#B45309;border:1px solid #F59E0B;border-radius:99px;font-size:12px;padding:1px 10px;font-weight:700}.meta{color:#64748b;font-size:12.5px}.price b{color:#1E3A8A;font-size:18px}.price small{color:#64748b;font-size:12px}.tlive{align-self:flex-start;margin-top:6px}.ex-badge.free{background:#DCFCE7;color:#166534;border-color:#22C55E}.g4c{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.tbtn{align-self:flex-start;opacity:.75;cursor:not-allowed}.tsec{padding-top:8px;padding-bottom:8px}.thead{display:flex;align-items:center;gap:18px}.thead img{width:90px;height:auto}.tcta{display:flex;align-items:center;gap:18px;background:#1E3A8A;color:#fff;border-radius:18px;padding:22px}.tcta h2{color:#fff;margin:0 0 6px}.tcta p{color:#dbe4f5;margin:0 0 12px}.tcta img{width:80px;height:auto;flex:none}@media(max-width:600px){.tcta{flex-direction:column;text-align:center}.tcta img{width:56px}.thead img{width:60px}}</style>`;
+const css=`<style>.disc{background:#FEF3C7;border-bottom:2px solid #F59E0B;color:#245e4d;font-size:12px;line-height:1.5;padding:5px 12px;text-align:center}.tl{position:relative;display:flex;flex-direction:column;gap:6px}.tl p{flex:1}.ex-badge{position:absolute;top:12px;right:12px;background:#FEF3C7;color:#B45309;border:1px solid #F59E0B;border-radius:99px;font-size:12px;padding:1px 10px;font-weight:700}.meta{color:#386955;font-size:12.5px}.price b{color:#245e4d;font-size:18px}.price small{color:#386955;font-size:12px}.tlive{align-self:flex-start;margin-top:6px}.ex-badge.free{background:#DCFCE7;color:#166534;border-color:#22C55E}.g4c{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.tbtn{align-self:flex-start;opacity:.75;cursor:not-allowed}.tsec{padding-top:8px;padding-bottom:8px}.thead{display:flex;align-items:center;gap:18px}.thead img{width:90px;height:auto}.tcta{display:flex;align-items:center;gap:18px;background:#245e4d;color:#fff;border-radius:18px;padding:22px}.tcta h2{color:#fff;margin:0 0 6px}.tcta p{color:#e1ebdb;margin:0 0 12px}.tcta img{width:80px;height:auto;flex:none}@media(max-width:600px){.tcta{flex-direction:column;text-align:center}.tcta img{width:56px}.thead img{width:60px}}</style>`;
 out.push(page({p:'tools/',title:'慢慢推薦',desc:'慢慢整理給投資新手的理財入門線上課程，含免費的證交所投資通識課。',extraHead:css,body:`
 <div class="disc">📢 本頁含推薦連結，購買我們可能獲佣金，不影響你的價格</div>
-<div class="pagehead"><div class="w narrow thead"><picture><source srcset="{R}assets/img/manman.webp" type="image/webp"><img src="{R}assets/img/manman.png" width="210" height="720" alt="品牌大使慢慢"></picture><div><h1>慢慢推薦</h1><p>想有系統地學理財，可以從這幾堂入門課開始。慢慢會持續整理更新。</p></div></div></div>
+<div class="pagehead"><div class="w narrow thead"><img class="portrait" src="{R}assets/portrait.svg" width="96" height="96" alt="慢慢"><div><h1>慢慢推薦</h1><p>想有系統地學理財，可以從這幾堂入門課開始。慢慢會持續整理更新。</p></div></div></div>
 ${cat('🎓','線上課程','想要有系統地學，可以從課程開始。價格、評分與人數以平台為準。',[
 rc('Adam 個人理財術：從培養財務認知開始！','莫彩曦 Hailey｜Hahow','從建立財務認知開始，適合想先整理自己金錢觀的人。','NT$2,250','4.9★・5,009 人','https://shopsquare.co/3URV4'),
 rc('小資族理財的第一堂入門課','李柏鋒｜Hahow','以小資族為對象的理財入門課，適合剛開始規劃的人。','NT$1,688','4.9★・3,479 人','https://joymall.co/3URV8'),
 rc('動盪時代的資產配置：王伯達人生財務規劃學','王伯達｜Hahow','談資產配置與人生財務規劃，適合想看整體規劃的人。','NT$3,500','5.0★・3,025 人','https://joymall.co/3URVE'),
 `<div class="card tl"><span class="ex-badge free">免費</span><b>全民投資通識課</b><small class="meta">臺灣證券交易所｜PressPlay</small><p>由證交所推出的投資通識課，免費、適合打基礎。</p><small class="meta">此為免費資源，非推薦連結</small><a class="btn b tlive" href="https://www.pressplay.cc/project/04410BD69246CB371A74D26B9778E20D/about" target="_blank" rel="noopener">免費觀看 ↗</a></div>`])}
-<section class="tsec"><div class="w"><div class="tcta"><picture><source srcset="{R}assets/img/manman.webp" type="image/webp"><img src="{R}assets/img/manman.png" width="210" height="720" alt="品牌大使慢慢"></picture><div><h2>還不知道從哪開始？</h2><p>先領取免費的《投資新手入門清單》，跟著勾選，一次做一件事。</p><a class="btn g" href="{R}lead/">領取《投資新手入門清單》→</a><p style="margin:10px 0 0;font-size:14px"><a href="{R}lead/oneperson/" style="color:#F59E0B;font-weight:700">你要的是一人公司做事系統？</a></p></div></div></div></section>
+<section class="tsec"><div class="w"><div class="tcta"><img class="portrait" src="{R}assets/portrait.svg" width="96" height="96" alt="慢慢"><div><h2>還不知道從哪開始？</h2><p>先領取免費的《投資新手入門清單》，跟著勾選，一次做一件事。</p><a class="btn g" href="{R}lead/">領取《投資新手入門清單》→</a><p style="margin:10px 0 0;font-size:14px"><a href="{R}lead/oneperson/" style="color:#F59E0B;font-weight:700">你要的是一人公司做事系統？</a></p></div></div></div></section>
 <section class="tsec"><div class="w narrow"><div class="warn">⚠️ 本頁為教育性質整理，不推薦任何個股、ETF 或特定投資標的；推薦連結內容請自行評估。僅供教育參考，非投資建議。</div></div></section>`,noCta:true}));}
 // 試算工具。內容在 build/tools.js，頁殼仍由 page() 產生。要先寫出 /calculators/，存到 18 歲的「更多試算工具」才有得連。
 require('./dividends.js')({page,out});
@@ -424,8 +437,8 @@ fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap:
   const a50=artBySlug['0050-intro'];
   const aEtf=artBySlug['what-is-etf'];
   for(const needle of [
-    '你的第一個 <em>100 萬</em>，<br>比你想的還近',
-    '每月該投入多少、該投多久？',
+    '慢慢來，<br>也能變有錢。',
+    '存到目標，要多久？',
     '報酬是假設，不是保證；僅供教育參考，非投資建議。',
     'href="./learn/0050-intro/"',
     'href="./learn/what-is-etf/"',
@@ -433,9 +446,9 @@ fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap:
     a50.title,
     aEtf.title,
     familyApi.ETF_TITLE,
-    '第一次投資？從這三步開始',
+    '新手閱讀路線',
     '我們的承諾',
-    'src="./assets/save-to-18.js?v=homechart1"',
+    'src="./assets/save-to-18.js?v=journal1"',
     'id="goal-compare-body"></tbody>'
   ]){
     if(!home.includes(needle))throw new Error('首頁試算缺：'+needle);

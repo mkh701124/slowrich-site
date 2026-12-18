@@ -54,6 +54,16 @@
    el('amount-field').hidden=!time;el('years-field').hidden=time;render();
  });
  document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{el('rate').value=b.dataset.rate;render()});
+ for (const id of ['amount','target']) {
+   const field=el(id);
+   function format() {
+     const n=api.parseGoalMoney(field.value).value;
+     if(n)field.value=n.toLocaleString('en-US');
+   }
+   format();
+   field.addEventListener('focus',()=>{field.value=field.value.replaceAll(',','')});
+   field.addEventListener('blur',format);
+ }
  el('en-fields').oninput=render;
  render();
 })();
