@@ -35,9 +35,26 @@
 .dividend-app .dividend-hero h1 { font-size: clamp(1.85rem, 4vw, 3.25rem); line-height: 1.2; margin-bottom: 10px; }
 .dividend-app .dividend-meta { margin: 14px 0 0; color: #e4edff; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .dividend-app .meta-dot { margin-inline: .45em; color: #ffda82; }
-.dividend-app .dividend-hero .method { margin-top: 16px; color: #d1dfff; font-size: .82rem; }
 .dividend-app .dividend-purpose { max-width: 47rem; }
-.dividend-app .purpose-lead { margin: 0 0 4px; font-weight: 700; }
+.dividend-app .dividend-hero-grid { display: grid; grid-template-columns: 1fr minmax(0, 420px); align-items: center; gap: 24px 40px; }
+.dividend-app .dividend-example { margin: 0; padding: clamp(14px, 3vw, 20px); border: 1px solid #b7c9f34d; border-radius: 14px; background: #10234680; }
+.dividend-app .dividend-example figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-weight: 700; }
+.dividend-app .dividend-example figcaption span { color: #d1dfff; font-weight: 400; font-size: .75rem; }
+.dividend-app .example-equation { margin: 6px 0 12px; color: #e4edff; font-size: .85rem; }
+.dividend-app .example-equation b, .dividend-app .example-takeaway strong { color: #ffda82; }
+.dividend-app .example-bar-row { display: grid; grid-template-columns: 3.4rem 1fr 3.3rem; align-items: center; gap: 8px; font-size: .85rem; }
+.dividend-app .example-bar-row + .example-bar-row { margin-top: 6px; }
+.dividend-app .example-bar-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.dividend-app .example-track { height: 8px; border-radius: 8px; background: #e4edff30; }
+.dividend-app .example-bar { height: 100%; border-radius: inherit; background: #ffda82; }
+.dividend-app .example-bar-current { width: 80%; background: #a5c4ff; }
+.dividend-app .example-takeaway { margin: 10px 0 0; color: #e4edff; font-size: .82rem; }
+.dividend-app .hero-formulas { margin-top: 14px; color: #e4edff; font-size: .85rem; }
+.dividend-app .hero-formulas summary { width: fit-content; padding-block: 4px; cursor: pointer; color: #fff; font-weight: 700; }
+.dividend-app .hero-formulas ul { margin: 4px 0 8px; padding-inline-start: 1.25rem; }
+@media (max-width: 760px) {
+  .dividend-app .dividend-hero-grid { grid-template-columns: 1fr; gap: 16px; }
+}
 .dividend-app .hero-disclaimer { max-width: 54rem; margin: 8px 0 0; color: #d1dfff; font-size: .78rem; line-height: 1.65; }
 .dividend-app .div-content { max-width: 1200px; padding-top: 24px; }
 .dividend-controls, .dividend-app .note, .dividend-app .detail {

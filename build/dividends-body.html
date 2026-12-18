@@ -1,15 +1,35 @@
 <div class="dividend-app">
 <header class="dividend-hero">
   <div class="dividend-hero-inner">
-  <p class="dividend-kicker">年底撿漏專區</p>
-  <h1>跟著股息找價差</h1>
-  <div class="dividend-purpose">
-    <p class="purpose-lead">跟著股息，找值得追蹤的價差。</p>
-    <p class="sub">用預估股利和近 5 年平均殖利率算出還原價，再跟現價比一比，找出值得進一步研究的補漲候選。</p>
-  </div>
-  <p class="dividend-meta">共 <span id="stockCount">—</span> 檔 <span class="meta-dot" aria-hidden="true">·</span> 資料日期 <span id="updatedAt">—</span></p>
-  <p class="method">預估股利 = 預估全年 EPS × 配發率 ｜ 預估殖利率 = 預估股利 ÷ 現價 ｜ 目標價 = 預估股利 ÷ 門檻（5% / 6% / 7%）</p>
-  <p class="hero-disclaimer">本工具僅供研究與篩選參考，不構成投資建議。實際股利以公司公告為準，歷史殖利率僅供比較。還原價為假設情境下的試算結果，不代表合理價，也不保證股價會補漲。</p>
+    <div class="dividend-hero-grid">
+      <div class="dividend-purpose">
+        <p class="dividend-kicker">年底撿漏專區</p>
+        <h1>跟著股息找價差</h1>
+        <p class="sub">用預估股利和近 5 年平均殖利率算出還原價。把它跟現價比一比，找值得研究的補漲候選。</p>
+        <p class="dividend-meta">共 <span id="stockCount">—</span> 檔 <span class="meta-dot" aria-hidden="true">·</span> 資料日期 <span id="updatedAt">—</span></p>
+      </div>
+      <figure class="dividend-example">
+        <figcaption>一張圖看懂價差 <span>假設示例</span></figcaption>
+        <p class="example-equation">預估配 <b>2 元</b> ÷ 近 5 年平均殖利率 <b>5%</b> ＝ 還原價 <b>40 元</b></p>
+        <div class="example-bar-row">
+          <span>現價</span><div class="example-track" aria-hidden="true"><div class="example-bar example-bar-current"></div></div><b>32 元</b>
+        </div>
+        <div class="example-bar-row">
+          <span>還原價</span><div class="example-track" aria-hidden="true"><div class="example-bar"></div></div><b>40 元</b>
+        </div>
+        <p class="example-takeaway">現價比還原價低 <strong>8 元</strong>。補漲與否，還要看股利能否維持。</p>
+      </figure>
+    </div>
+    <details class="hero-formulas">
+      <summary>這些數字怎麼算？</summary>
+      <ul>
+        <li><b>預估股利</b>＝ 預估全年每股盈餘（EPS）× 預估配發率</li>
+        <li><b>預估殖利率</b>＝ 預估股利 ÷ 現價 × 100%</li>
+        <li><b>還原價</b>＝ 預估股利 ÷ 近 5 年平均殖利率</li>
+        <li><b>目標價</b>＝ 預估股利 ÷ 自選殖利率門檻（5%、6% 或 7%）</li>
+      </ul>
+    </details>
+    <p class="hero-disclaimer">本工具僅供研究與篩選參考，不構成投資建議。實際股利以公司公告為準，歷史殖利率僅供比較。還原價為假設情境下的試算結果，不代表合理價，也不保證股價會補漲。</p>
   </div>
 </header>
 
