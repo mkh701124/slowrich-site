@@ -79,3 +79,5 @@ module.exports=function readingFigure(path){
  const caption=type==='grow'?'假設報酬每年再投入，未扣除稅費。實際報酬會波動。':type==='basket'?'水果代表不同股票。各檔比重不同，仍有虧損風險。':'';
  return `<figure class="reading-figure"><figcaption>${title}</figcaption><div class="fig-steps">${parts}</div>${caption?`<small>${caption}</small>`:''}</figure>`;
 };
+
+module.exports.draw=draw;

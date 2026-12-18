@@ -9,6 +9,7 @@
   var api = factory();
   if (typeof module === 'object' && module && module.exports) module.exports = api;
   if (typeof document !== 'undefined') {
+    if (document.documentElement.lang === 'en') window.slowRichGoal = api;
     var go = function () {
       if (document.getElementById('calc-out')) mount(api);
       if (document.getElementById('goal-out')) mountGoal(api);

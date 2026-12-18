@@ -21,13 +21,13 @@ const steps=[
  ['5-beginner-mistakes','避開常見錯誤','search','看到熱門消息就該跟進嗎？','先核對消息來源，再看看是否符合自己的目標和風險承受度。']
 ].map(([slug,label,key,q,a])=>({path:'learn/'+slug+'/',label,key,q,a}));
 const sections={learn:'新手入門',notes:'筆記',terms:'股票名詞',family:'親子理財',calculators:'試算工具',tools:'慢慢推薦',dividends:'股息找價差','ai-tools':'學習加速工具區',about:'關於慢慢'};
-function header(R,p){
+function header(R,p,lang=''){
  const link=(path,name,cls='')=>`<a href="${R}${path}"${p===path?' aria-current="page"':''}${cls?' class="'+cls+'"':''}>${name}</a>`;
  const group=(name,items)=>`<details><summary>${name}</summary><div>${items.map(([path,label])=>link(path,label)).join('')}</div></details>`;
  const quick=[['','home','首頁'],['learn/','book','學習'],['calculators/','calc','試算'],['dividends/','chart','找價差']];
  return `<a class="skip-main" href="#ui-main">跳到內容</a><header class="top"><div class="w nav">
  <a class="logo" href="${R}">慢慢變有錢<span>.</span></a>
- <div class="ui-actions"><button data-open="search" aria-label="全站搜尋">${icon('search')}</button><button data-open="saved" aria-label="我的收藏">${icon('save')}</button></div>
+ <div class="ui-actions">${lang}<button data-open="search" aria-label="全站搜尋">${icon('search')}</button><button data-open="saved" aria-label="我的收藏">${icon('save')}</button></div>
  <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label>
  <nav aria-label="主選單">${group('學投資',[['learn/','新手入門'],['notes/','投資筆記'],['terms/','股票新手翻譯器']])}
  ${group('理財工具',[['calculators/','試算工具'],['#goal-calc','百萬目標試算'],['family/save-to-18/','教育金試算']])}

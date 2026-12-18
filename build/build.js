@@ -78,6 +78,7 @@ function websiteLd(){
   ]};
 }
 const ui=require('./interface');
+const english=require('./english');
 function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='',canonical,ogUrl,robots,jsonLd,afterCta='',igCta='',cssVer='6'}){
   const depth=p===''?0:p.split('/').filter(Boolean).length;const R='../'.repeat(depth)||'./';
   const rel=s=>s.replace(/\{R\}/g,R).replace(/\{(t\d+)\}/g,(m,id)=>slug[id]);
@@ -92,11 +93,11 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
   const ogUrlTag=ogHref?`<meta property="og:url" content="${esc(ogHref)}">`:'';
   const ld=jsonLd?`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g,'\\u003c')}</script>`:'';
   const html=`<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(full)}</title><meta name="description" content="${esc(desc)}">${robotsTag}${canonTag}
+<title>${esc(full)}</title><meta name="description" content="${esc(desc)}">${robotsTag}${canonTag}${english.alternates(SITE_URL,p)}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}">${ogUrlTag}<meta property="og:image" content="${ogImage}"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}">
 <meta name="theme-color" content="#1E3A8A"><link rel="icon" href="${R}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}">${extraHead}<link rel="stylesheet" href="${R}assets/interface.css?v=2"><script defer src="${R}assets/interface.js?v=1" data-path="${p}"></script>${ld}</head><body data-area="${p.split('/')[0]}">
-${ui.header(R,p)}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}">${extraHead}${english.routes.includes(p)?'<link rel="stylesheet" href="'+R+'assets/language.css?v=1">':''}<link rel="stylesheet" href="${R}assets/interface.css?v=2"><script defer src="${R}assets/interface.js?v=1" data-path="${p}"></script>${ld}</head><body data-area="${p.split('/')[0]}">
+${ui.header(R,p,english.language(R,p))}
 <main id="ui-main">${extraHead.includes('http-equiv="refresh"')?rel(body):ui.decorate({R,p,title,desc,robots,body:rel(body)})}${igCta}${rel(afterCta)}${noCta?'':cta(R)}</main>
 <footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子理財</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>`;
   const dir=path.join(ROOT,p);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,p==='404/'?'../404.html':'index.html'),html);
@@ -416,7 +417,8 @@ for(const must of ['family/','family/open-child-account/','family/etf-types/','f
 if(all.includes('learn/etf-types/'))throw new Error('sitemap 不該有 learn/etf-types/');
 if(all.includes('recommend/'))throw new Error('sitemap 不該有 recommend/');
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(p=>`<url><loc>${SITE_URL}/${p}</loc><lastmod>${lastmodFor(p)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+english.build({ROOT,SITE_URL,esc});
+fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/sitemap-en.xml\n`);
 {
   const home=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
   const a50=artBySlug['0050-intro'];
