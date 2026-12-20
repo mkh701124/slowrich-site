@@ -1,0 +1,23 @@
+html[lang=id] .story .manman-note:before{content:"Catatan Manman"}
+html[lang=id] .en-hero h1{font-size:clamp(32px,4.2vw,54px);line-height:1.15}
+html[lang=id] .en-hero .path-scene{width:100%}
+html[lang=id] .story .next{white-space:normal}
+html[lang=id] .story h1{font-size:clamp(29px,4vw,46px);overflow-wrap:anywhere}
+html[lang=id] .en-hero h1 em{color:var(--rust)}
+html[lang=id] .story table{line-height:1.55}
+@media(max-width:420px){
+ .top .nav:has([lang=id]) .logo small{display:none}
+ .top .nav:has([lang=id]) .lang-link{min-width:26px;font-size:13px}
+ .top .nav:has([lang=id]){padding-inline:6px}
+ .top .nav:has([lang=id]) .logo{font-size:17px;letter-spacing:0}
+ .top .nav:has([lang=id]) .ui-actions button,.top .nav:has([lang=id]) .navbtn{min-width:32px;width:32px}
+ .top .en-nav:has([lang=id]) nav{flex-wrap:wrap}
+ html[lang=id] .top .en-nav .logo{font-size:18px}
+ html[lang=id] .langs,html[lang=vi] .langs{gap:7px}
+ html[lang=id] .top .en-nav{column-gap:4px}
+ html[lang=id] .story td,html[lang=id] .story th{font-size:13px;padding:6px}
+}
+@media(max-width:360px){
+ html[lang=id] .top .en-nav .logo{font-size:16px}
+ .top .nav:has([lang=id]) .logo{font-size:15px}
+}

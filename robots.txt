@@ -4,3 +4,4 @@ Sitemap: https://slowrichnotes.com/sitemap-index.xml
 Sitemap: https://slowrichnotes.com/sitemap.xml
 Sitemap: https://slowrichnotes.com/sitemap-en.xml
 Sitemap: https://slowrichnotes.com/sitemap-vi.xml
+Sitemap: https://slowrichnotes.com/sitemap-id.xml

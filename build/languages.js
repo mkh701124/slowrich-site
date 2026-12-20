@@ -66,6 +66,7 @@ ${r.sources.map(s=>'<p><a href="'+esc(s)+'">'+esc(new URL(s).hostname)+' ↗</a>
 }
 const block=(key,s)=>s?'<!-- '+key+' -->'+s+'<!-- /'+key+' -->':'';
 function apply(){
+ require('./indonesian').build();
  const all=rows(),live=all.filter(r=>r.status==='approved');
  const groups=new Map(),out=new Map();
  for(const r of all){
@@ -78,7 +79,7 @@ function apply(){
   groups.get(r.route).push(r);
  }
  // Link approved articles from each existing language hub.
- for(const k of ['zh','en','vi']){
+ for(const k of ['zh','en','vi','id']){
   const articles=live.filter(x=>x.lang===k&&x.route);
   if(!articles.length)continue;
   const hub=languages[k].prefix+'learn/';
@@ -88,7 +89,7 @@ function apply(){
   out.set(hub,html.replace('</main>',()=>block('locale-posts','<section class="w">'+list+'</section>')+'</main>'));
  }
  for(const [route,items] of groups){
-  if(!route)items.push(...['zh','en','vi'].map(l=>entry(l,'')));
+  if(!route)items.push(...['zh','en','vi','id'].map(l=>entry(l,'')));
   if(items.length<2)continue;
   for(const item of items){
    let html=out.get(item.url)??read(item.url);
