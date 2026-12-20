@@ -79,3 +79,29 @@ footer{margin-top:32px}
  .en-cards a{display:block}.en-cards svg{float:right;margin:0 0 8px 10px}
 }
 @media(max-width:359px){.en-nav .logo{font-size:15px}.en-nav nav{gap:6px}.en-nav nav a{font-size:12px}.en-figure b{font-size:12px}}
+#taiwan{padding-block:32px 40px}
+#taiwan h2{font-size:clamp(26px,3vw,36px);margin:8px 0 22px}
+.tw-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.tw-books a{display:flex;align-items:start;gap:18px;text-decoration:none;border-top:1px solid #a2b9a6;padding-top:20px}
+.tw-books svg{flex:none;width:70px}
+.tw-books h3{margin:4px 0;font-size:23px;line-height:1.28}
+.tw-books small{color:#974328;font-weight:650}
+.tw-books p{margin:8px 0;color:#52645b}
+.tw-books a:hover h3{text-decoration:underline}
+.tw-labels{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#edf3e9;padding:20px;border-radius:12px}
+.tw-labels dt{color:#174f40;font-weight:700}
+.tw-labels dd{margin:0}
+article.en-pane table{table-layout:fixed;overflow-wrap:anywhere}
+article.en-pane th,article.en-pane td{text-align:left;vertical-align:top;padding:10px 6px}
+article.en-pane tr>:first-child{width:26%}
+@media(max-width:759px){
+ .tw-books{grid-template-columns:1fr;gap:20px}
+ .tw-books svg{width:46px}
+ .tw-books a{gap:12px}
+ .tw-labels{display:block;padding:14px}
+ .tw-labels dd+dt{margin-top:14px}
+ article.en-pane table{table-layout:auto}
+ article.en-pane tr>:first-child{width:auto}
+ article.en-pane th,article.en-pane td{padding:8px 3px}
+}
+article.en-pane th{white-space:nowrap}article.en-pane table{overflow-wrap:normal} article.en-pane tr>:first-child{width:25%} @media(max-width:420px){article.en-pane table{table-layout:auto}article.en-pane tr>:first-child{width:1%}article.en-pane:has(table){padding-inline:12px}}
