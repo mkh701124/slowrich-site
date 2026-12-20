@@ -5,7 +5,7 @@ const route=g=>'learn/'+g.slug+'/';
 const taiwan=require('./en-taiwan');
 const field=require('./en-field');
 const articles=[...guides,...taiwan,...field];
-const originals=field.map(route);
+const originals=[...field,...taiwan].map(route);
 const routes=['','learn/',...articles.map(route)];
 function alternates(site,p){
  if(!routes.includes(p)||originals.includes(p))return '';
@@ -37,6 +37,14 @@ const calculator=`<section id="calculator" class="w">
  <noscript>Enable JavaScript to change the default example.</noscript>
  <details id="comparison" hidden><summary>Compare monthly deposits at 3%, 5% and 7%</summary><table><thead><tr><th>Monthly</th><th>3%</th><th>5%</th><th>7%</th></tr></thead><tbody></tbody></table></details>
  </section>`;
+function faqBlock(g){
+ if(!g?.faq)return '';
+ return `<h2>Frequently asked questions</h2><dl class="tw-labels">${g.faq.map(({q,a})=>`<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl><p><small>For educational purposes only; not investment advice.</small></p>`;
+}
+function faqLd(g){
+ if(!g?.faq)return '';
+ return `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:g.faq.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))})}</script>`;
+}
 function build({ROOT,SITE_URL:site,esc}){
  const brand='Slow Rich Notes';
  for(const p of routes){
@@ -44,7 +52,7 @@ function build({ROOT,SITE_URL:site,esc}){
   const g=articles.find(x=>route(x)===p);
   const local=taiwan.includes(g), series=local?taiwan:field.includes(g)?field:guides, i=series.indexOf(g), next=series[i+1];
   const title=g?.title||(p?'Investing for beginners in Taiwan':'Investing in Taiwan | Stocks, ETFs & savings calculator');
-  const desc=g?.desc||(p?'Explore Taiwan stock market hours, brokerage accounts, dividends, 0050 and 0056, plus five illustrated lessons for beginners.':'Estimate how long it could take to save NT$1 million, or calculate a monthly contribution for your goal. Explore illustrated investing guides for Taiwan.');
+  const desc=g?.desc||(p?'Explore Taiwan stock market hours, brokerage accounts, dividends, 0050 and 0056, plus five illustrated lessons for beginners.':'Learn how Taiwan stocks and ETFs such as 0050 and 0056 work, read the Chinese labels in your brokerage app, and use the savings calculator to plan your first NT$1 million.');
   const url=site+'/en/'+p, image=site+'/assets/journal-en.png';
   const schema={'@context':'https://schema.org','@type':g?'Article':p?'CollectionPage':'WebSite',url,inLanguage:'en',name:p?title:brand,description:desc,image,...(g?{headline:title,author:{'@type':'Organization',name:brand,url:site+'/en/'},mainEntityOfPage:url}:{})};
   const cards=`<section class="w lessons" id="guides"><div class="en-caption">Five illustrated lessons</div><h2>${p?'Choose a starting point':'New to investing? Start here.'}</h2><div class="en-cards">${guides.map((a,j)=>`<a href="${E}${route(a)}">${draw(a.diagram[1][0])}<small>LESSON 0${j+1}</small><h3>${a.short}</h3><p>${a.desc}</p><b>Read guide →</b></a>`).join('')}</div></section>`;
@@ -59,12 +67,12 @@ function build({ROOT,SITE_URL:site,esc}){
   <div class="path-scene"><img src="${R}assets/manman.svg" width="600" height="411" alt="Manman working on a monthly budget"></div></div></div>`;
   const article=g?`<div class="en-hero"><div class="w narrow"><a href="${E}learn/">← All guides</a><div class="en-caption">${local?'Taiwan ETFs':field.includes(g)?'Taiwan field guide':'Lesson'} 0${i+1} of 0${series.length}</div><h1>${g.title}</h1><p>${g.desc}</p></div></div>
   <div class="w narrow"><figure class="en-figure">${g.diagram.map(([key,label,v])=>`<div>${draw(key)}<span>${label}</span><b>${v}</b></div>`).join('')}</figure>
-  <article class="en-pane">${g.body}<p class="reading-source">Further reading · <a href="${g.source[1]}">${g.source[0]}</a></p>
+  <article class="en-pane">${g.body}${faqBlock(g)}<p class="reading-source">Further reading · <a href="${g.source[1]}">${g.source[0]}</a></p>
   <a class="next" href="${next?E+route(next):E+'#calculator'}">${next?'Next · '+next.short:'Try the savings calculator'} →</a></article></div>`:'';
   const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)} | ${brand}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alternates(site,p)}
   <meta property="og:type" content="${g?'article':'website'}"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${image}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
-  <script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="${R}assets/favicon.svg"><link rel="stylesheet" href="${R}assets/site.css?v=12-c3"><link rel="stylesheet" href="${R}assets/home.css?v=2"><link rel="stylesheet" href="${R}assets/en.css?v=4"><link rel="stylesheet" href="${R}assets/journal.css?v=1">
+  <script type="application/ld+json">${JSON.stringify(schema)}</script>${faqLd(g)}<link rel="icon" href="${R}assets/favicon.svg"><link rel="stylesheet" href="${R}assets/site.css?v=12-c3"><link rel="stylesheet" href="${R}assets/home.css?v=2"><link rel="stylesheet" href="${R}assets/en.css?v=4"><link rel="stylesheet" href="${R}assets/journal.css?v=1">
   ${p?'':`<script defer src="${R}assets/save-to-18.js?v=en1"></script><script defer src="${R}assets/en-calculator.js?v=2"></script>`}</head>
   <body><header class="top"><div class="w en-nav"><a class="logo" href="${E}">${brand}<span>.</span></a><nav aria-label="Main"><a href="${E}learn/">Guides</a><a href="${E}#calculator">Calculator</a><a class="lang-link" href="${R}${originals.includes(p)?'':p}" hreflang="zh-Hant" lang="zh-Hant">${originals.includes(p)?'中文首頁':'中文'}</a></nav></div></header>
   <main>${article||hero+collection+hub+(p?'':calculator)+cards}</main>
