@@ -123,3 +123,7 @@ node build/add-note.js \
 
 ## 自訂網域（之後）
 網域確定後：1) 新增 `CNAME` 檔，內容只放網域（例如 `slowrichnotes.com`）；2) 以新網域重跑 build；3) 更新 lead/index.html 的 canonical/OG；4) DNS 設定依 GitHub Pages 文件。**目前刻意不放 CNAME 檔。**
+
+## 多語與 Sitemap
+
+Mac 可雙擊「多語管理.command」。詳見[操作說明](build/translations-guide.md)。

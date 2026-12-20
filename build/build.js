@@ -92,7 +92,7 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
   const canonTag=canonHref?`<link rel="canonical" href="${esc(canonHref)}">`:'';
   const ogUrlTag=ogHref?`<meta property="og:url" content="${esc(ogHref)}">`:'';
   const ld=jsonLd?`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g,'\\u003c')}</script>`:'';
-  const html=`<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const html=`<!doctype html><html lang="zh-Hant-TW"><head>${require("./analytics")}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">${robotsTag}${canonTag}${english.alternates(SITE_URL,p)}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}">${ogUrlTag}<meta property="og:image" content="${ogImage}"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}">
 <meta name="theme-color" content="#245e4d"><link rel="icon" href="${R}assets/favicon.svg" type="image/svg+xml">
@@ -274,7 +274,7 @@ ARTS.forEach((a,i)=>{const rel=a.terms.length?`<h2>相關名詞</h2><div class="
  const nav=`<p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px">${i>0?`<a href="{R}learn/${ARTS[i-1].slug}/">← ${esc(ARTS[i-1].title)}</a>`:'<span></span>'}${i<ARTS.length-1?`<a href="{R}learn/${ARTS[i+1].slug}/">${esc(ARTS[i+1].title)} →</a>`:''}</p>`;
  const learnUrl=SITE_URL+'/learn/'+a.slug+'/';
  const cover=learnCover(a);
- out.push(page({p:`learn/${a.slug}/`,type:'article',title:a.title,desc:a.desc,image:cover.image,cssVer:'11',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
+ out.push(page({p:`learn/${a.slug}/`,type:'article',title:a.title,desc:a.desc,image:cover.image,cssVer:'11',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${require('./etf-data').box(a.slug)}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
 // NOTES（IG 短文；/learn/ 課程文保持不變）
 // 筆記列表只交叉連結既有 /learn/ 文章（NOTE_REDIRECTS），不寫回 build/notes.js、也不當權威筆記頁。
 // etf-rebalance-1201、us-23h-trading 是新寫的入門文，只留 /notes/ 轉址，不進「新手入門也有這些」。
@@ -398,26 +398,6 @@ page({p:'404/',title:'找不到這一頁',desc:'找不到這一頁。',canonical
 fs.rmSync(path.join(ROOT,'404'),{recursive:true,force:true});
 // sitemap / robots
 // sitemap 不含 /404/，也不含與 /learn/ 重複的 /notes/ 轉址殘頁。
-// lastmod：Asia/Taipei 建置日（YYYY-MM-DD）。文章／筆記若有 updated 或 date 才採用（updated 優先），且不得晚於建置日。
-// 目前資料沒有日期欄位，不回推發布日。列表與靜態頁（含詞條、lead）一律用建置日，不用「最新子頁」。
-function taipeiDay(d){
-  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(d||new Date());
-}
-const BUILD_DAY=taipeiDay();
-function contentDay(entry){
-  if(!entry)return BUILD_DAY;
-  for(const key of ['updated','date']){
-    const m=String(entry[key]??'').trim().match(/^(\d{4}-\d{2}-\d{2})/);
-    if(m&&m[1]<=BUILD_DAY)return m[1];
-  }
-  return BUILD_DAY;
-}
-function lastmodFor(p){
-  let m;
-  if((m=/^learn\/([^/]+)\/$/.exec(p)))return contentDay(artBySlug[m[1]]);
-  if((m=/^notes\/([^/]+)\/$/.exec(p)))return contentDay(NOTES.find(n=>n.slug===m[1]));
-  return BUILD_DAY;
-}
 ui.pages.find(x=>x.path==='').aliases=['百萬目標試算','100萬','複利試算'];
 ui.pages.find(x=>x.path==='family/save-to-18/').aliases=['教育金試算','存到18歲'];
 for(const term of G.terms){
@@ -429,10 +409,10 @@ const all=[...out.filter(p=>p!=='404/'),'lead/','lead/oneperson/'];
 for(const must of ['family/','family/open-child-account/','family/etf-types/','family/save-to-18/','tools/','calculators/']){if(!all.includes(must))throw new Error('sitemap 缺少 '+must);}
 if(all.includes('learn/etf-types/'))throw new Error('sitemap 不該有 learn/etf-types/');
 if(all.includes('recommend/'))throw new Error('sitemap 不該有 recommend/');
-fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(p=>`<url><loc>${SITE_URL}/${p}</loc><lastmod>${lastmodFor(p)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 english.build({ROOT,SITE_URL,esc});
-fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/sitemap-en.xml\n`);
 require('./vietnamese').build();
+require('./languages').apply();
+require('./sitemaps').build();
 {
   const home=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
   const a50=artBySlug['0050-intro'];

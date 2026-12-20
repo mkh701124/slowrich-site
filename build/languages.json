@@ -1,0 +1,5 @@
+{
+  "zh": {"name":"繁體中文","tag":"zh-Hant","prefix":"","map":"sitemap.xml"},
+  "en": {"name":"English","tag":"en","prefix":"en/","map":"sitemap-en.xml"},
+  "vi": {"name":"Tiếng Việt","tag":"vi","prefix":"vi/","map":"sitemap-vi.xml"}
+}

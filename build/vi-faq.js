@@ -1,3 +1,4 @@
+const etf=require('./etf-data').values('vi');
 // One source for the on-page answers and FAQPage.
 module.exports={
 'chung-khoan-dai-loan':[
@@ -18,9 +19,9 @@ module.exports={
 '0050-intro':[
  ['0050 có tên tiếng Trung là gì?', 'Tên viết tắt trên bảng giá là 元大台灣50. Hãy đối chiếu cả tên và mã 0050.'],
  ['0050 có phải là chỉ số Taiwan 50 không?', '0050 là quỹ ETF mô phỏng chỉ số Taiwan 50. Chi phí và cách vận hành có thể làm lợi nhuận của quỹ khác với chỉ số.'],
- ['Vì sao TSMC chiếm hơn một nửa quỹ?', 'Chỉ số tính tỷ trọng theo vốn hóa có điều chỉnh. TSMC có vốn hóa rất lớn và chiếm 59,65% danh mục 0050 ngày 18/12/2026.'],
+ ['Vì sao TSMC chiếm hơn một nửa quỹ?', `Chỉ số tính tỷ trọng theo vốn hóa có điều chỉnh. TSMC có vốn hóa rất lớn và chiếm ${etf.a.weights[0]}% danh mục 0050 ngày ${etf.date}.`],
  ['Phí quản lý có phải là toàn bộ chi phí không?', 'Không. Quỹ còn có phí lưu ký và các chi phí khác. Công ty chứng khoán có thể thu thêm phí giao dịch.'],
- ['0050 có trả tiền cho người nắm giữ không?', 'Trong năm 2026, quỹ đã phân phối hai lần, tổng cộng 1,60 NT$ mỗi đơn vị trước thuế và phí. Mức chi trả trong tương lai có thể thay đổi.']
+ ['0050 có trả tiền cho người nắm giữ không?', `Trong năm 2026, quỹ đã phân phối hai lần, tổng cộng ${etf.a.total} NT$ mỗi đơn vị trước thuế và phí. Mức chi trả trong tương lai có thể thay đổi.`]
 ],
 'etf-0056-la-gi':[
  ['0056 có tên tiếng Trung là gì?', 'Trên bảng giá, mã 0056 đi cùng tên 元大高股息. Quỹ theo dõi chỉ số FTSE TWSE Taiwan Dividend+ Index.'],
@@ -31,7 +32,7 @@ module.exports={
 ],
 '0056-intro':[
  ['0050 và 0056 khác nhau ở đâu?', '0050 ưu tiên quy mô doanh nghiệp. 0056 ưu tiên tỷ suất cổ tức tiền mặt dự báo. Cả hai đều có thể giảm giá.'],
- ['Quỹ nào tập trung hơn vào một cổ phiếu?', 'Ngày 18/12/2026, cổ phiếu lớn nhất chiếm 59,65% ở 0050 và 7,18% ở 0056. Các tỷ trọng này thay đổi theo thời gian.'],
+ ['Quỹ nào tập trung hơn vào một cổ phiếu?', `Ngày ${etf.date}, cổ phiếu lớn nhất chiếm ${etf.a.weights[0]}% ở 0050 và ${etf.b.weights[0]}% ở 0056. Các tỷ trọng này thay đổi theo thời gian.`],
  ['Quỹ nào chi trả thường xuyên hơn?', 'Trong năm 2026, 0056 chi trả bốn lần và 0050 hai lần. Tần suất chi trả không cho biết quỹ nào có tổng lợi nhuận cao hơn.'],
  ['Có thể so sánh trực tiếp số tiền phân phối mỗi đơn vị không?', 'Giá mỗi đơn vị của hai quỹ khác nhau. Để so sánh kết quả, hãy dùng cùng số vốn ban đầu và cùng khoảng thời gian, tính cả biến động giá và chi phí.'],
  ['Mua cả hai quỹ có được 100 cổ phiếu khác nhau không?', 'Không nhất thiết. Một số công ty có thể nằm trong cả hai danh mục. Hãy kiểm tra danh sách cùng ngày và cộng tỷ trọng theo số vốn bạn phân bổ.']

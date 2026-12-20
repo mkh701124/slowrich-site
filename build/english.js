@@ -69,7 +69,7 @@ function build({ROOT,SITE_URL:site,esc}){
   <div class="w narrow"><figure class="en-figure">${g.diagram.map(([key,label,v])=>`<div>${draw(key)}<span>${label}</span><b>${v}</b></div>`).join('')}</figure>
   <article class="en-pane">${g.body}${faqBlock(g)}<p class="reading-source">Further reading · <a href="${g.source[1]}">${g.source[0]}</a></p>
   <a class="next" href="${next?E+route(next):E+'#calculator'}">${next?'Next · '+next.short:'Try the savings calculator'} →</a></article></div>`:'';
-  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const html=`<!doctype html><html lang="en"><head>${require("./analytics")}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)} | ${brand}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alternates(site,p)}
   <meta property="og:type" content="${g?'article':'website'}"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${image}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>${faqLd(g)}<link rel="icon" href="${R}assets/favicon.svg"><link rel="stylesheet" href="${R}assets/site.css?v=12-c3"><link rel="stylesheet" href="${R}assets/home.css?v=2"><link rel="stylesheet" href="${R}assets/en.css?v=4"><link rel="stylesheet" href="${R}assets/journal.css?v=1">
@@ -80,6 +80,5 @@ function build({ROOT,SITE_URL:site,esc}){
   const dir=path.join(ROOT,'en',p);
   fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
  }
- fs.writeFileSync(path.join(ROOT,'sitemap-en.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(p=>`<url><loc>${site}/en/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
 module.exports={build,alternates,language,routes,originals};

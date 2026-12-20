@@ -86,9 +86,6 @@ function build(){
  fs.writeFileSync(file,s);
  }
  }
- fs.writeFileSync(path.join(root,'sitemap-vi.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(([url])=>'<url><loc>'+site+url+'</loc></url>').join('\n')}\n</urlset>\n`);
- const robots=path.join(root,'robots.txt');
- if(!fs.readFileSync(robots,'utf8').includes('sitemap-vi.xml'))fs.appendFileSync(robots,'Sitemap: '+site+'/sitemap-vi.xml\n');
 }
-if(require.main===module)build();
+if(require.main===module){build();require('./sitemaps').build();}
 module.exports={build,pages};

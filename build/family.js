@@ -77,7 +77,7 @@ function addFamily(ctx) {
 <div class="grid g3">
 <a class="card" href="{R}family/open-child-account/"><small>開戶</small><br><b>幫小孩開證券戶，爸媽先準備這 5 樣</b><p>法定代理人要準備哪些證件、印章和小孩名下的交割戶。不推薦任何券商。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}family/etf-types/"><small>存股</small><br><b>${ETF_TITLE}</b><p>先想清楚目標是成長還是現金流、配息要不要再投入，以及費用和成分。代號僅為舉例，非推薦。</p><span class="more">閱讀 →</span></a>
-<div class="card soon"><small>即將推出</small><br><b>紅包怎麼處理</b><p>紅包要花、存，還是另作打算。這篇還沒上線。</p></div>
+<a class="card" href="{R}family/money-coloring-hongbao/"><small>紅包</small><br><b>紅包怎麼處理</b><p>親子理財著色練習本第二本。5 頁可列印著色頁，打開紅包數一數，分成花、存、分享三份，每一份怎麼用，最後寫進我的紅包計畫表。</p><span class="more">打開練習本 →</span></a>
 <div class="card soon"><small>即將推出</small><br><b>幫小孩投資時的稅</b><p>贈與稅，還有小孩的所得怎麼跟爸媽一起申報。這篇還沒上線。</p></div>
 </div>
 </div></section>
@@ -94,7 +94,7 @@ function addFamily(ctx) {
 <p class="sub">零用錢、存錢筒、怎麼跟小孩解釋股票，這幾篇還在寫。下面三篇是已經上線的觀念文。</p>
 <div class="grid g3">
 <div class="card soon"><small>即將推出</small><br><b>零用錢怎麼給</b><p>這篇還沒上線。</p></div>
-<div class="card soon"><small>即將推出</small><br><b>用三個存錢筒教「花、存、分享」</b><p>這篇還沒上線。</p></div>
+<a class="card" href="{R}family/money-coloring/"><small>著色練習本</small><br><b>親子理財著色練習本：拿到紅包，先存起來</b><p>5 頁可列印著色頁，3–5 歲。從過年拿到紅包開始，學存錢、想要還是需要、花錢、分享、存錢目標。</p><span class="more">打開練習本 →</span></a>
 <div class="card soon"><small>即將推出</small><br><b>怎麼跟小孩解釋股票</b><p>這篇還沒上線。</p></div>
 <a class="card" href="{R}learn/what-is-a-stock/"><small>觀念</small><br><b>股票到底是什麼？用一間飲料店看懂</b><p>股票是公司的一小塊所有權。可能分到股利，股價也會跌。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}learn/what-is-etf/"><small>工具</small><br><b>ETF 是什麼？一次看懂</b><p>ETF 是一籃子股票或債券。分散單一公司風險，但不保證賺。</p><span class="more">閱讀 →</span></a>
