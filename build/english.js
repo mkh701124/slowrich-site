@@ -3,14 +3,16 @@ const guides=require('./en-guides');
 const {draw}=require('./reading-figures');
 const route=g=>'learn/'+g.slug+'/';
 const taiwan=require('./en-taiwan');
-const articles=[...guides,...taiwan];
+const field=require('./en-field');
+const articles=[...guides,...taiwan,...field];
+const originals=field.map(route);
 const routes=['','learn/',...articles.map(route)];
 function alternates(site,p){
- if(!routes.includes(p))return '';
+ if(!routes.includes(p)||originals.includes(p))return '';
  return `<link rel="alternate" hreflang="zh-Hant" href="${site}/${p}"><link rel="alternate" hreflang="en" href="${site}/en/${p}">`;
 }
 function language(R,p){
- return routes.includes(p)?`<a class="lang-link" lang="en" hreflang="en" href="${R}en/${p}" aria-label="English">EN</a>`:'';
+ return routes.includes(p)&&!originals.includes(p)?`<a class="lang-link" lang="en" hreflang="en" href="${R}en/${p}" aria-label="English">EN</a>`:'';
 }
 const calculator=`<section id="calculator" class="w">
  <div class="en-caption">Savings calculator · Taiwan dollars</div><h2>Plan your first NT$1 million</h2>
@@ -40,34 +42,36 @@ function build({ROOT,SITE_URL:site,esc}){
  for(const p of routes){
   const R='../'.repeat(p.split('/').filter(Boolean).length+1),E=R+'en/';
   const g=articles.find(x=>route(x)===p);
-  const local=taiwan.includes(g), series=local?taiwan:guides, i=series.indexOf(g), next=series[i+1];
+  const local=taiwan.includes(g), series=local?taiwan:field.includes(g)?field:guides, i=series.indexOf(g), next=series[i+1];
   const title=g?.title||(p?'Investing for beginners in Taiwan':'Investing in Taiwan | Stocks, ETFs & savings calculator');
-  const desc=g?.desc||(p?'Five illustrated investing guides for beginners in Taiwan, from emergency savings to stocks, ETFs and compounding.':'Estimate how long it could take to save NT$1 million, or calculate a monthly contribution for your goal. Explore illustrated investing guides for Taiwan.');
+  const desc=g?.desc||(p?'Explore Taiwan stock market hours, brokerage accounts, dividends, 0050 and 0056, plus five illustrated lessons for beginners.':'Estimate how long it could take to save NT$1 million, or calculate a monthly contribution for your goal. Explore illustrated investing guides for Taiwan.');
   const url=site+'/en/'+p, image=site+'/assets/journal-en.png';
   const schema={'@context':'https://schema.org','@type':g?'Article':p?'CollectionPage':'WebSite',url,inLanguage:'en',name:p?title:brand,description:desc,image,...(g?{headline:title,author:{'@type':'Organization',name:brand,url:site+'/en/'},mainEntityOfPage:url}:{})};
   const cards=`<section class="w lessons" id="guides"><div class="en-caption">Five illustrated lessons</div><h2>${p?'Choose a starting point':'New to investing? Start here.'}</h2><div class="en-cards">${guides.map((a,j)=>`<a href="${E}${route(a)}">${draw(a.diagram[1][0])}<small>LESSON 0${j+1}</small><h3>${a.short}</h3><p>${a.desc}</p><b>Read guide →</b></a>`).join('')}</div></section>`;
   const collection=`<section id="taiwan" class="w"><div class="en-caption">Taiwan investing · 台股入門</div><h2>What do those four digits mean?</h2>
   <div class="tw-books">${taiwan.map((item,j)=>`<a href="${E}${route(item)}">${draw(j?'yield':'pie')}<div><small lang="zh-Hant">${j?'元大高股息':'元大台灣50'}</small><h3>${item.short}</h3><p>${item.desc}</p></div></a>`).join('')}</div></section>`;
+  const hub=`<section class="w" id="field"><div class="en-caption">Taiwan field guides</div><h2>From your first quote to your first trade</h2>
+  <div class="tw-books">${field.map(item=>`<a href="${E}${route(item)}">${draw(item.diagram[0][0])}<div><small>${item.label}</small><h3>${item.short}</h3><p>${item.desc}</p></div></a>`).join('')}</div></section>`;
   const hero=`<div class="en-hero"><div class="w path-layout"><div><div class="en-caption">Slow Rich Notes · Taiwan</div>
   <h1>${p?'Investing for <em>beginners</em>':'Investing in Taiwan, <em>in plain English.</em>'}</h1>
-  <p>${p?'Explore Taiwanese funds and learn five investing basics with examples in Taiwan dollars.':'Decode the Chinese labels in your brokerage app, compare Taiwan ETFs and plan your first NT$1 million.'}</p>
+  <p>${p?'Learn how Taiwan’s stock market works, compare two ETFs and explore five investing basics.':'Decode the Chinese labels in your brokerage app, compare Taiwan ETFs and plan your first NT$1 million.'}</p>
   <a class="btn g" href="${p?E+route(guides[0]):'#taiwan'}">${p?'Start lesson 1 →':'Explore Taiwan ETFs'}</a></div>
   <div class="path-scene"><img src="${R}assets/manman.svg" width="600" height="411" alt="Manman working on a monthly budget"></div></div></div>`;
-  const article=g?`<div class="en-hero"><div class="w narrow"><a href="${E}learn/">← All guides</a><div class="en-caption">${local?'Taiwan ETFs':'Lesson'} 0${i+1} of 0${series.length}</div><h1>${g.title}</h1><p>${g.desc}</p></div></div>
+  const article=g?`<div class="en-hero"><div class="w narrow"><a href="${E}learn/">← All guides</a><div class="en-caption">${local?'Taiwan ETFs':field.includes(g)?'Taiwan field guide':'Lesson'} 0${i+1} of 0${series.length}</div><h1>${g.title}</h1><p>${g.desc}</p></div></div>
   <div class="w narrow"><figure class="en-figure">${g.diagram.map(([key,label,v])=>`<div>${draw(key)}<span>${label}</span><b>${v}</b></div>`).join('')}</figure>
   <article class="en-pane">${g.body}<p class="reading-source">Further reading · <a href="${g.source[1]}">${g.source[0]}</a></p>
   <a class="next" href="${next?E+route(next):E+'#calculator'}">${next?'Next · '+next.short:'Try the savings calculator'} →</a></article></div>`:'';
   const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)} | ${brand}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alternates(site,p)}
   <meta property="og:type" content="${g?'article':'website'}"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${image}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
-  <script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="${R}assets/favicon.svg"><link rel="stylesheet" href="${R}assets/site.css?v=12-c3"><link rel="stylesheet" href="${R}assets/home.css?v=2"><link rel="stylesheet" href="${R}assets/en.css?v=3"><link rel="stylesheet" href="${R}assets/journal.css?v=1">
+  <script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="${R}assets/favicon.svg"><link rel="stylesheet" href="${R}assets/site.css?v=12-c3"><link rel="stylesheet" href="${R}assets/home.css?v=2"><link rel="stylesheet" href="${R}assets/en.css?v=4"><link rel="stylesheet" href="${R}assets/journal.css?v=1">
   ${p?'':`<script defer src="${R}assets/save-to-18.js?v=en1"></script><script defer src="${R}assets/en-calculator.js?v=2"></script>`}</head>
-  <body><header class="top"><div class="w en-nav"><a class="logo" href="${E}">${brand}<span>.</span></a><nav aria-label="Main"><a href="${E}learn/">Guides</a><a href="${E}#calculator">Calculator</a><a class="lang-link" href="${R}${p}" hreflang="zh-Hant" lang="zh-Hant">中文</a></nav></div></header>
-  <main>${article||hero+collection+(p?'':calculator)+cards}</main>
+  <body><header class="top"><div class="w en-nav"><a class="logo" href="${E}">${brand}<span>.</span></a><nav aria-label="Main"><a href="${E}learn/">Guides</a><a href="${E}#calculator">Calculator</a><a class="lang-link" href="${R}${originals.includes(p)?'':p}" hreflang="zh-Hant" lang="zh-Hant">${originals.includes(p)?'中文首頁':'中文'}</a></nav></div></header>
+  <main>${article||hero+collection+hub+(p?'':calculator)+cards}</main>
   <footer><div class="w"><strong>Slow Rich Notes.</strong> Build wealth, one step at a time.<p>For educational purposes only. Investing involves risk, including loss of principal. This site does not provide personal investment advice.</p><a href="mailto:slowrichnotes@gmail.com">Contact</a> · <a href="${R}">Taiwan site (Traditional Chinese)</a></div></footer></body></html>`;
   const dir=path.join(ROOT,'en',p);
   fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
  }
  fs.writeFileSync(path.join(ROOT,'sitemap-en.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(p=>`<url><loc>${site}/en/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
-module.exports={build,alternates,language,routes};
+module.exports={build,alternates,language,routes,originals};

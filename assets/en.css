@@ -105,3 +105,17 @@ article.en-pane tr>:first-child{width:26%}
  article.en-pane th,article.en-pane td{padding:8px 3px}
 }
 article.en-pane th{white-space:nowrap}article.en-pane table{overflow-wrap:normal} article.en-pane tr>:first-child{width:25%} @media(max-width:420px){article.en-pane table{table-layout:auto}article.en-pane tr>:first-child{width:1%}article.en-pane:has(table){padding-inline:12px}}
+#tw-query{display:block;width:100%;border-radius:8px;border:1px solid #719683;padding:10px;font:inherit;color:inherit}
+#tw-count{font-size:14px;color:#52645b}
+#tw-list dt{white-space:nowrap}
+#tw-list dd{margin-bottom:12px}
+#field .tw-books svg{width:45px}
+#field .tw-books h3{font-size:21px}
+#field{padding-top:12px}
+#field h2{margin-bottom:20px}
+@media(max-width:480px){
+ article.en-pane table th{white-space:normal}
+ article.en-pane table{font-size:13px}
+ .en-nav{flex-wrap:wrap}
+ .en-figure div{min-width:0;overflow-wrap:anywhere}
+}
