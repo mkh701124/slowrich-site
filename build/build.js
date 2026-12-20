@@ -432,6 +432,7 @@ if(all.includes('recommend/'))throw new Error('sitemap 不該有 recommend/');
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(p=>`<url><loc>${SITE_URL}/${p}</loc><lastmod>${lastmodFor(p)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 english.build({ROOT,SITE_URL,esc});
 fs.writeFileSync(path.join(ROOT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/sitemap-en.xml\n`);
+require('./vietnamese').build();
 {
   const home=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
   const a50=artBySlug['0050-intro'];

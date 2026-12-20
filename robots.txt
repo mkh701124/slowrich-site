@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://slowrichnotes.com/sitemap.xml
 Sitemap: https://slowrichnotes.com/sitemap-en.xml
+Sitemap: https://slowrichnotes.com/sitemap-vi.xml
