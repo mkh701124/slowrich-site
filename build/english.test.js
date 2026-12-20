@@ -36,4 +36,25 @@ for(const p of routes){
    }
  }
 }
+for(const p of ['learn/0050-intro/','learn/0056-intro/']){
+ const html=read(p+'index.html');
+ assert(!html.includes('hreflang'),p);
+ assert(!html.includes('class="lang-link"'),p);
+}
+const taiwan=require('./en-taiwan');
+const field=require('./en-field');
+for(const g of [...taiwan,...field].filter(x=>x.faq)){
+ const html=read('en/learn/'+g.slug+'/index.html');
+ const scripts=[...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ const faq=scripts.find(x=>x['@type']==='FAQPage');
+ assert(faq,g.slug);
+ assert.equal(faq.mainEntity.length,g.faq.length,g.slug);
+ const visible=html.match(/<h2>Frequently asked questions<\/h2><dl class="tw-labels">([\s\S]*?)<\/dl>/);
+ assert(visible,g.slug);
+ g.faq.forEach((item,i)=>{
+  assert.equal(faq.mainEntity[i].name,item.q,g.slug);
+  assert.equal(faq.mainEntity[i].acceptedAnswer.text,item.a,g.slug);
+  assert(visible[1].includes('<dt>'+item.q+'</dt><dd>'+item.a+'</dd>'),g.slug+' '+item.q);
+ });
+}
 console.log((routes.length-originals.length)+' bilingual pairs and '+originals.length+' English originals verified');

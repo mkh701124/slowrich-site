@@ -37,17 +37,48 @@ module.exports=[
  source:['TWSE · Trading units and market sessions',trading]
 },
 {
- slug:'how-to-invest-in-taiwan-stocks',short:'Find your account-opening route',label:'Brokerage',
- title:'How to invest in Taiwan stocks as a foreign individual',
- desc:'Start with where you live and how you plan to access the market. The account-opening steps depend on both.',
+ slug:'how-to-invest-in-taiwan-stocks',short:'Buy Taiwan ETFs as a foreigner',label:'Brokerage',
+ title:'How to Buy Taiwan ETFs as a Foreigner',
+ desc:'Can foreigners buy Taiwan ETFs such as 0050? Yes. See how ARC holders in Taiwan and investors living abroad can buy them, and how US-listed Taiwan ETFs differ.',
  diagram:[['search','Status','Residence'],['book','Account','Documents'],['calendar','Funding','Settlement']],
- body:`<p>Suppose you work in Taipei and have an Alien Resident Certificate (ARC). Your friend lives abroad and wants exposure to the same companies. You may both be looking at 0050, but the paperwork and available products can differ.</p>
- <h2>If you live in Taiwan</h2><p>Ask a local securities broker (券商) whether it can register you as an onshore foreign individual. Under the TWSE rules for this route, the broker handles registration. For a typical ARC holder, prepare the ARC and a second identifying document such as a passport. Confirm the exact documents, name spelling, accepted bank accounts and branch requirements before visiting.</p>
- <h2>If you live abroad</h2><p>Ask your existing broker whether it supports direct TWSE trading for your country of residence. The offshore foreign investor route generally involves registration through a designated domestic agent or representative. Ask who handles that service and custody. A Taiwan-focused fund listed overseas may have different holdings, fees and currency exposure from a Taiwan-listed ETF.</p>
+ body:`<p><strong>Yes, foreigners can buy Taiwan ETFs such as 0050.</strong> How to buy Taiwan ETFs as a foreigner depends on where you live and whether you hold a Taiwan residence permit. A foreigner who lives in Taiwan and holds an Alien Resident Certificate (ARC) can have a Taiwan securities broker register them with the Taiwan Stock Exchange (TWSE) and then open a local brokerage account. A foreigner living outside Taiwan registers as an offshore foreign investor through a domestic agent, a custodian bank in Taiwan, before an account can be opened. Many non-residents instead buy a US-listed ETF that holds Taiwanese stocks, such as EWT or FLTW.</p>
+ <h2>Two kinds of “Taiwan ETFs”</h2>
+ <p>The phrase “Taiwan ETF” can mean two different things. The first is an ETF listed on the Taiwan Stock Exchange, such as 0050 or 0056, which trades in New Taiwan dollars. The second is an ETF listed in the United States that holds Taiwanese stocks, such as EWT (iShares MSCI Taiwan ETF) and FLTW (Franklin FTSE Taiwan ETF), which trades in US dollars.</p>
+ <p>The funds inside these products are not the same. 0050 tracks the FTSE TWSE Taiwan 50 Index, and TSMC made up 59.65% of 0050’s holdings on December 18, 2026 (Yuanta Securities Investment Trust). US-listed Taiwan ETFs follow indexes that limit the weight of a single stock: TSMC was 23.16% of EWT on December 18, 2026 (iShares holdings file) and 19.70% of FLTW on September 30, 2026 (Franklin factsheet).</p>
+ <div style="overflow-x:auto"><table><thead><tr><th scope="col"></th><th scope="col">Listed in Taiwan</th><th scope="col">Listed in the US</th></tr></thead><tbody>
+ <tr><th scope="row">Examples</th><td>0050, 0056</td><td>EWT, FLTW</td></tr>
+ <tr><th scope="row">Trading currency</th><td>New Taiwan dollar (TWD)</td><td>US dollar (USD)</td></tr>
+ <tr><th scope="row">Index</th><td>0050: FTSE TWSE Taiwan 50 Index; 0056: FTSE TWSE Taiwan Dividend+ Index</td><td>EWT: MSCI Taiwan 25/50 Index; FLTW: FTSE Taiwan Capped Index</td></tr>
+ <tr><th scope="row">TSMC weight</th><td>0050: 59.65% (Dec 18, 2026, Yuanta)</td><td>EWT: 23.16% (Dec 18, 2026, iShares); FLTW: 19.70% (Sep 30, 2026, Franklin)</td></tr>
+ <tr><th scope="row">Annual fund fee</th><td>0050: management fee about 0.0684% (Yuanta disclosure, Dec 18, 2026) plus a custody fee set by size tier; 0056: tiered management fee plus a 0.035% custody fee</td><td>EWT: expense ratio 0.59% (iShares, current prospectus); FLTW: total expense ratio 0.19% (Franklin factsheet, Sep 30, 2026)</td></tr>
+ </tbody></table></div>
+ <p>Fee figures are not all measured the same way. Yuanta’s 0.0684% is the fund’s size-weighted management fee only; a custody fee and other costs also come out of the fund. US expense ratios are the total annual fund operating expenses stated in the prospectus.</p>
+ <h2>If you live in Taiwan and hold an ARC</h2>
+ <p>Under TWSE rules, an onshore foreign individual investor prepares the required documents and appoints a securities broker to apply to the TWSE for registration in advance. After registration is completed, the investor can apply to the broker to open an account and trade securities, including Taiwan-listed ETFs. For an onshore foreign individual, the registration documents are the R.O.C. residence certificate (or overseas Chinese identification certificate) and another recognizable R.O.C. identification document, such as a health insurance ID, passport, driving license or student ID. To open the account, the broker asks for a passport, the residence certificate and the Certificate of Registration Completion. Brokers may also ask for a Taiwan bank account for settlement; confirm the exact list with the broker you choose.</p>
+ <ol><li>Prepare your ARC and passport.</li>
+ <li>Ask a Taiwan securities broker to register you with the TWSE as an onshore foreign investor.</li>
+ <li>Open a brokerage account and confirm which bank account is used for settlement.</li>
+ <li>Place orders for Taiwan-listed ETFs such as 0050 through the broker’s app or branch.</li></ol>
+ <h2>If you live outside Taiwan</h2>
+ <p>Under TWSE rules, offshore foreign investors appoint a domestic agent or representative, a custodian bank in Taiwan, to apply to the TWSE for registration. Only after registration does the agent apply to a securities broker to open an account and trade. If you already have a broker abroad, ask whether it supports direct TWSE trading for your country of residence, and who handles registration and custody.</p>
+ <p>Another route is to use a brokerage account in your own country to buy a US-listed ETF that holds Taiwanese stocks, such as EWT or FLTW. These products follow different indexes and have different fees and currency exposure from 0050 or 0056, as the table above shows.</p>
  <p>Citizenship, residency and special investor categories can change the process. If you are a Taiwanese citizen living overseas or have a different legal status, confirm which category applies before relying on either example.</p>
  <h2>Three questions to take to the broker</h2>
  <dl class="tw-labels"><dt lang="zh-Hant">開戶</dt><dd>Can I open this account with my current documents, and is an in-person visit required?</dd><dt lang="zh-Hant">交割戶</dt><dd>Which bank account pays for purchases, and when must funds be available?</dd><dt lang="zh-Hant">手續費</dt><dd>What would a NT$2,000 odd-lot order cost, including minimum fees and currency conversion?</dd></dl>
- <h2>Check the first order without sending it</h2><p>Use the preview to check the trading code, share count, limit price and total cost. For regular settlement, T+2 counts business days. A Monday trade normally settles Wednesday if both intervening days are business days. Brokers can require funds earlier. See the <a href="${contract}">TWSE settlement rule</a> and confirm your broker’s cutoff.</p>`,
+ <h2>Check the first order without sending it</h2>
+ <p>Use the preview to check the trading code, share count, limit price and total cost. For regular settlement, T+2 counts business days. A Monday trade normally settles Wednesday if both intervening days are business days. Brokers can require funds earlier. See the <a href="${contract}">TWSE settlement rule</a> and confirm your broker’s cutoff.</p>
+ <h2>Learn more about 0050 and 0056</h2>
+ <p>To see what 0050 holds and how its weights work, read <a href="../0050-intro/">what Taiwan’s 0050 ETF is</a>. To see how 0050 and 0056 pick and weight their stocks differently, read <a href="../0056-intro/">0050 vs 0056</a>. If you are new to funds, start with <a href="../what-is-etf/">how an ETF works</a>.</p>
+ <h2>Costs and taxes to check first</h2>
+ <p>Owning an ETF involves the fund’s own fees, broker commissions, and, in Taiwan, a securities transaction tax when you sell. Tax on distributions depends on your tax residency and on the rules in your home country. This guide does not cover personal tax situations; confirm them with your broker or a qualified tax adviser.</p>`,
+ faq:[
+  {q:'Can foreigners buy 0050 ETF?',a:'Yes. A foreigner with an ARC in Taiwan can register through a Taiwan broker and buy 0050 in a local brokerage account. A foreigner outside Taiwan must register as an offshore investor through a Taiwan custodian bank first, or can buy a US-listed Taiwan ETF instead.'},
+  {q:'Can foreigners buy Taiwan ETFs without an ARC?',a:'Yes, but not through the local ARC route. Offshore foreign investors appoint a Taiwan custodian bank to register with the Taiwan Stock Exchange before a brokerage account can be opened.'},
+  {q:'How can a foreigner buy Taiwan ETFs?',a:'It depends on residency. ARC holders in Taiwan register through a Taiwan securities broker and open a local account. Investors outside Taiwan register through a Taiwan custodian bank, or buy a US-listed Taiwan ETF such as EWT or FLTW through a broker in their own country.'},
+  {q:'Do I need a Taiwan bank account to buy Taiwan ETFs?',a:'Buying through a Taiwan broker involves paying for purchases from a bank account linked to the brokerage account. Requirements differ by broker and by route, so confirm with the broker.'},
+  {q:'Is EWT the same as 0050?',a:'No. Both hold large Taiwanese companies, but 0050 tracks the FTSE TWSE Taiwan 50 Index and held 59.65% in TSMC on December 18, 2026, while EWT tracks the MSCI Taiwan 25/50 Index and held 23.16% in TSMC on the same date.'},
+  {q:'What does Taiwan ETF mean in US search results?',a:'Often it means a US-listed fund that invests in Taiwan, such as EWT or FLTW. ETFs listed in Taiwan itself, such as 0050 and 0056, trade in New Taiwan dollars on the Taiwan Stock Exchange.'}
+ ],
  source:['TWSE · Registration and identification rules, Article 77-4',account]
 },
 {
