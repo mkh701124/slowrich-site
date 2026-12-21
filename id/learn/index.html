@@ -1,4 +1,15 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
+<!doctype html><html lang="id"><head>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#174f40">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js');
+  });
+}
+</script>
+<meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-THWY4LWZ07"></script>
 <script>
