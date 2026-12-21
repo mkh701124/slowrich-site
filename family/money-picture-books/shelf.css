@@ -11,7 +11,6 @@
 .shelf .path,.shelf .path a,.shelf .age{font-size:14px;letter-spacing:.05em;font-weight:650;color:var(--rust)}
 .opening h1{font-size:clamp(34px,4vw,51px);line-height:1.32;letter-spacing:.02em;margin:13px 0 16px}
 .opening p{max-width:26em;color:var(--mut);font-size:18px;line-height:1.83}
-.opening .age-answer{margin-top:12px;max-width:36em;color:var(--ink);font-size:16px;line-height:1.8}
 .shelf .actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:25px;font-weight:650}
 .shelf .go{display:inline-block;padding:10px 18px;text-decoration:none;border-radius:9px;min-height:46px;text-align:center}
 .shelf .go:hover{background:#306a57;color:white}
@@ -84,7 +83,7 @@
  .opening,.original,.closing,.shelf-list{grid-template-columns:1fr;gap:0}
  .opening{padding:22px 0 24px}
  .opening h1{font-size:clamp(28px,8.5vw,37px);margin:7px 0 9px}
- .opening p,.opening .age-answer{max-width:none}
+ .opening p{max-width:none}
  .age-table,.age-table tbody,.age-table tr,.age-table td{display:block;width:100%}
  .age-table thead{display:none}
  .age-table tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:10px 12px;background:var(--paper)}
