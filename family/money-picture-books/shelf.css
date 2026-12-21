@@ -11,6 +11,7 @@
 .shelf .path,.shelf .path a,.shelf .age{font-size:14px;letter-spacing:.05em;font-weight:650;color:var(--rust)}
 .opening h1{font-size:clamp(34px,4vw,51px);line-height:1.32;letter-spacing:.02em;margin:13px 0 16px}
 .opening p{max-width:26em;color:var(--mut);font-size:18px;line-height:1.83}
+.opening .age-answer{margin-top:12px;max-width:36em;color:var(--ink);font-size:16px;line-height:1.8}
 .shelf .actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:25px;font-weight:650}
 .shelf .go{display:inline-block;padding:10px 18px;text-decoration:none;border-radius:9px;min-height:46px;text-align:center}
 .shelf .go:hover{background:#306a57;color:white}
@@ -40,6 +41,12 @@
 .shelf .store{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
 .shelf .store a{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-weight:650;min-height:44px}
 .shelf .booknote{border-top:1px solid var(--line);padding-top:20px}
+#age-table{padding:8px 0 28px}
+#age-table h2{margin-bottom:16px}
+.age-table-wrap{max-width:100%;overflow-x:clip}
+.age-table{width:100%;max-width:100%}
+.age-table td a{font-weight:650}
+.closing > section > p + p{margin-top:12px}
 #empty{padding:18px 0 28px}
 #empty button{margin:8px}
 #snowball{background:#ecefdf;padding:52px 0}
@@ -77,7 +84,12 @@
  .opening,.original,.closing,.shelf-list{grid-template-columns:1fr;gap:0}
  .opening{padding:22px 0 24px}
  .opening h1{font-size:clamp(28px,8.5vw,37px);margin:7px 0 9px}
- .opening p{max-width:none}
+ .opening p,.opening .age-answer{max-width:none}
+ .age-table,.age-table tbody,.age-table tr,.age-table td{display:block;width:100%}
+ .age-table thead{display:none}
+ .age-table tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:10px 12px;background:var(--paper)}
+ .age-table td{border:0;padding:4px 0}
+ .age-table td:before{content:attr(data-label);display:block;font-size:12px;letter-spacing:.04em;font-weight:650;color:var(--rust)}
  .opening .actions{margin-top:16px;font-size:15px}
  .display-book{width:min(90%,366px);margin:18px auto 0}
  .shelf .path,.shelf .age{font-size:13px}
