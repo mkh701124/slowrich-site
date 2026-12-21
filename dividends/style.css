@@ -252,9 +252,29 @@
 .watch-strip{flex-wrap:wrap;margin-bottom:18px;color:#245e4d;font-size:14px}
 .dividend-app [data-watch-only]{font:inherit;font-weight:700;border:1px solid #d7aa52;border-radius:12px;background:#fff9e9;color:#754700;padding:8px 14px;cursor:pointer}
 .dividend-app [data-watch-only][aria-pressed=true]{color:#203d33;background:#ffcf68;border-color:#b67109}
-.watch-name{gap:2px;min-width:115px}
-.dividend-app .watch-star{width:44px;flex:none;vertical-align:middle;cursor:pointer;background:transparent;border:0;border-radius:12px}
-.watch-star svg{width:23px;fill:none;stroke:#507663;stroke-width:1.7;stroke-linejoin:round;vertical-align:middle}
+.watch-name{gap:2px;min-width:168px}
+.dividend-app .watch-star,.dividend-app .share-card-btn{width:44px;flex:none;vertical-align:middle;cursor:pointer;background:transparent;border:0;border-radius:12px}
+.watch-star svg,.share-card-btn svg{width:23px;fill:none;stroke:#507663;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .watch-star[aria-pressed=true] svg{fill:#ffce51;stroke:#925500}
 .watch-star:hover{background:#fff3cb}
+.dividend-app .share-card-btn:hover{background:#edf2e7}
 .dividend-app .tile-head .watch-star{margin-left:-6px}
+.dividend-app .tile-head > span{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap;min-width:0}
+.dividend-app .share-card-detail-action{margin:0 0 12px}
+.dividend-app .share-card-detail-btn{border:1px solid #bcd0bb;border-radius:999px;background:#f6f8f1;color:#174f40;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.dividend-app .share-card-detail-btn:hover{background:#edf2e7}
+.dividend-app .share-card-dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(420px,94vw);max-height:90dvh;margin:auto;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+.dividend-app .share-card-dialog::backdrop{background:#132b24a6}
+.dividend-app .share-card-panel{padding:16px 16px 18px}
+.dividend-app .share-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.dividend-app .share-card-head h2{margin:0;font-size:1.15rem;color:var(--b)}
+.dividend-app .share-card-close{width:44px;border:0;border-radius:12px;background:transparent;color:var(--b);font-size:1.4rem;line-height:1;cursor:pointer}
+.dividend-app .share-card-status{margin:0 0 10px;color:var(--mut);font-size:14px}
+.dividend-app .share-card-preview{background:#fffef9;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dividend-app .share-card-preview img{display:block;width:100%;height:auto}
+.dividend-app .share-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dividend-app .share-card-download,.dividend-app .share-card-share{flex:1 1 140px;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.dividend-app .share-card-download{border:0;background:var(--b);color:#fff}
+.dividend-app .share-card-download:disabled{opacity:.55;cursor:wait}
+.dividend-app .share-card-share{border:1px solid var(--line);background:#fffef9;color:var(--b)}
+.dividend-app .share-card-canvas{position:absolute;width:0;height:0;overflow:hidden}
