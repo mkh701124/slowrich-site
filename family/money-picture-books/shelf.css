@@ -7,7 +7,7 @@
 .shelf button:hover:not(:disabled),.shelf select:hover{border-color:var(--b)}
 .shelf button[aria-pressed=true],.shelf .go{background:var(--b);color:white;border-color:var(--b)}
 .shelf button:disabled{opacity:.46;cursor:default}
-.opening{display:grid;grid-template-columns:1fr 46%;gap:3%;align-items:center;padding:48px 0 52px;border-bottom:1px solid var(--line)}
+.opening{display:grid;grid-template-columns:1fr 46%;gap:3%;align-items:center;padding:48px 0 52px}
 .shelf .path,.shelf .path a,.shelf .age{font-size:14px;letter-spacing:.05em;font-weight:650;color:var(--rust)}
 .opening h1{font-size:clamp(34px,4vw,51px);line-height:1.32;letter-spacing:.02em;margin:13px 0 16px}
 .opening p{max-width:26em;color:var(--mut);font-size:18px;line-height:1.83}
@@ -40,7 +40,8 @@
 .shelf .store{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
 .shelf .store a{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-weight:650;min-height:44px}
 .shelf .booknote{border-top:1px solid var(--line);padding-top:20px}
-#age-table{padding:36px 0 28px}
+#books{padding-top:36px}
+#age-table{padding:12px 0 28px}
 #age-table h2{margin-bottom:16px}
 .age-table-wrap{max-width:100%;overflow-x:clip}
 .age-table{width:100%;max-width:100%}
@@ -100,7 +101,8 @@
  .shelf-list article{padding:20px 0 14px;gap:12px}
  .shelf .entry h3{font-size:21px}
  .shelf .entry{grid-template-columns:clamp(66px,21vw,90px) 1fr}
- #age-table{padding:28px 0 24px}
+ #books{padding-top:28px}
+ #age-table{padding:12px 0 24px}
  #snowball{padding:34px 0}
  .sample{grid-column:auto;grid-row:auto;margin:20px 0}
  .downloads .actions{gap:7px;font-size:15px}
