@@ -1,1 +1,30 @@
-module.exports="\n<!-- Google tag (gtag.js) -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-THWY4LWZ07\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n  gtag('config', 'G-THWY4LWZ07');\n</script>\n";
+// Shared GA4 snippet. Dimensions must be set before config so the first page_view inherits them.
+module.exports = [
+  '',
+  '<!-- Google tag (gtag.js) -->',
+  '<script async src="https://www.googletagmanager.com/gtag/js?id=G-THWY4LWZ07"></script>',
+  '<script>',
+  '  window.dataLayer = window.dataLayer || [];',
+  '  function gtag(){dataLayer.push(arguments);}',
+  "  gtag('js', new Date());",
+  '  (function(){',
+  "    var path = location.pathname || '/';",
+  "    if (path.length > 1 && path.charAt(path.length - 1) !== '/' && path.indexOf('.') === -1) path += '/';",
+  "    if (path.slice(-11) === '/index.html') path = path.slice(0, -10) || '/';",
+  "    var page_lang = path.indexOf('/en/') === 0 || path === '/en' ? 'en' : path.indexOf('/vi/') === 0 || path === '/vi' ? 'vi' : path.indexOf('/id/') === 0 || path === '/id' ? 'id' : 'zh-TW';",
+  "    var content_group = 'other';",
+  "    if (path === '/' || path === '/en/' || path === '/vi/' || path === '/id/') content_group = 'home';",
+  "    else if (path.indexOf('/family/save-to-18/') === 0 || path === '/calculators/' || path.indexOf('/calculators/') === 0 || path === '/dividends/' || path.indexOf('/dividends/') === 0) content_group = 'calc';",
+  "    else if (path === '/family/' || path.indexOf('/family/') === 0 || path.indexOf('/coloring/') === 0) content_group = 'family';",
+  "    else if (path === '/terms/' || path === '/en/learn/taiwan-stock-market-glossary/' || path === '/vi/tu-dien/' || path === '/id/kamus/') content_group = 'glossary';",
+  "    else if (path.indexOf('/terms/') === 0) content_group = 'terms';",
+  "    else if (path.indexOf('/learn/') === 0 || path.indexOf('/en/learn/') === 0 || path.indexOf('/vi/learn/') === 0 || path.indexOf('/id/learn/') === 0) content_group = 'learn';",
+  "    else if (path.indexOf('/notes/') === 0) content_group = 'notes';",
+  "    else if (path.indexOf('/lead/') === 0) content_group = 'lead';",
+  "    gtag('set', { page_lang: page_lang, content_group: content_group });",
+  '  })();',
+  "  gtag('config', 'G-THWY4LWZ07');",
+  '</script>',
+  '<script src="/assets/ga-events.js" defer></script>',
+  ''
+].join('\n');

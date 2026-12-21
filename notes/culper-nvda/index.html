@@ -5,8 +5,25 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  (function(){
+    var path = location.pathname || '/';
+    if (path.length > 1 && path.charAt(path.length - 1) !== '/' && path.indexOf('.') === -1) path += '/';
+    if (path.slice(-11) === '/index.html') path = path.slice(0, -10) || '/';
+    var page_lang = path.indexOf('/en/') === 0 || path === '/en' ? 'en' : path.indexOf('/vi/') === 0 || path === '/vi' ? 'vi' : path.indexOf('/id/') === 0 || path === '/id' ? 'id' : 'zh-TW';
+    var content_group = 'other';
+    if (path === '/' || path === '/en/' || path === '/vi/' || path === '/id/') content_group = 'home';
+    else if (path.indexOf('/family/save-to-18/') === 0 || path === '/calculators/' || path.indexOf('/calculators/') === 0 || path === '/dividends/' || path.indexOf('/dividends/') === 0) content_group = 'calc';
+    else if (path === '/family/' || path.indexOf('/family/') === 0 || path.indexOf('/coloring/') === 0) content_group = 'family';
+    else if (path === '/terms/' || path === '/en/learn/taiwan-stock-market-glossary/' || path === '/vi/tu-dien/' || path === '/id/kamus/') content_group = 'glossary';
+    else if (path.indexOf('/terms/') === 0) content_group = 'terms';
+    else if (path.indexOf('/learn/') === 0 || path.indexOf('/en/learn/') === 0 || path.indexOf('/vi/learn/') === 0 || path.indexOf('/id/learn/') === 0) content_group = 'learn';
+    else if (path.indexOf('/notes/') === 0) content_group = 'notes';
+    else if (path.indexOf('/lead/') === 0) content_group = 'lead';
+    gtag('set', { page_lang: page_lang, content_group: content_group });
+  })();
   gtag('config', 'G-THWY4LWZ07');
 </script>
+<script src="/assets/ga-events.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>他 6 個月前就說輝達有問題：放空報告是什麼？新手該怎麼看｜慢慢變有錢</title><meta name="description" content="放空機構 Culper Research 5 月發 40 頁報告指輝達有「中國問題」，6 個月後黃仁勳風波讓報告瘋傳。用故事看懂放空報告，以及新手該問的 3 個問題。"><link rel="canonical" href="https://slowrichnotes.com/notes/culper-nvda/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="他 6 個月前就說輝達有問題：放空報告是什麼？新手該怎麼看｜慢慢變有錢"><meta property="og:description" content="放空機構 Culper Research 5 月發 40 頁報告指輝達有「中國問題」，6 個月後黃仁勳風波讓報告瘋傳。用故事看懂放空報告，以及新手該問的 3 個問題。"><meta property="og:url" content="https://slowrichnotes.com/notes/culper-nvda/"><meta property="og:image" content="https://slowrichnotes.com/notes/culper-nvda/cover.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://slowrichnotes.com/notes/culper-nvda/cover.png">

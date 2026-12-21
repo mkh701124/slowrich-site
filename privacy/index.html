@@ -5,8 +5,25 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  (function(){
+    var path = location.pathname || '/';
+    if (path.length > 1 && path.charAt(path.length - 1) !== '/' && path.indexOf('.') === -1) path += '/';
+    if (path.slice(-11) === '/index.html') path = path.slice(0, -10) || '/';
+    var page_lang = path.indexOf('/en/') === 0 || path === '/en' ? 'en' : path.indexOf('/vi/') === 0 || path === '/vi' ? 'vi' : path.indexOf('/id/') === 0 || path === '/id' ? 'id' : 'zh-TW';
+    var content_group = 'other';
+    if (path === '/' || path === '/en/' || path === '/vi/' || path === '/id/') content_group = 'home';
+    else if (path.indexOf('/family/save-to-18/') === 0 || path === '/calculators/' || path.indexOf('/calculators/') === 0 || path === '/dividends/' || path.indexOf('/dividends/') === 0) content_group = 'calc';
+    else if (path === '/family/' || path.indexOf('/family/') === 0 || path.indexOf('/coloring/') === 0) content_group = 'family';
+    else if (path === '/terms/' || path === '/en/learn/taiwan-stock-market-glossary/' || path === '/vi/tu-dien/' || path === '/id/kamus/') content_group = 'glossary';
+    else if (path.indexOf('/terms/') === 0) content_group = 'terms';
+    else if (path.indexOf('/learn/') === 0 || path.indexOf('/en/learn/') === 0 || path.indexOf('/vi/learn/') === 0 || path.indexOf('/id/learn/') === 0) content_group = 'learn';
+    else if (path.indexOf('/notes/') === 0) content_group = 'notes';
+    else if (path.indexOf('/lead/') === 0) content_group = 'lead';
+    gtag('set', { page_lang: page_lang, content_group: content_group });
+  })();
   gtag('config', 'G-THWY4LWZ07');
 </script>
+<script src="/assets/ga-events.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>隱私權政策｜慢慢變有錢</title><meta name="description" content="慢慢變有錢如何蒐集、使用與保存你的個人資料，以及如何查詢或刪除。"><link rel="canonical" href="https://slowrichnotes.com/privacy/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="隱私權政策｜慢慢變有錢"><meta property="og:description" content="慢慢變有錢如何蒐集、使用與保存你的個人資料，以及如何查詢或刪除。"><meta property="og:url" content="https://slowrichnotes.com/privacy/"><meta property="og:image" content="https://slowrichnotes.com/assets/journal-zh.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://slowrichnotes.com/assets/journal-zh.png">
@@ -35,7 +52,7 @@
 <h2>利用期間</h2><p>自你同意起，至你退訂或要求刪除為止。</p>
 <h2>你的權利：查詢、更正、刪除</h2><p>依個資法第 3 條，你可以請求查詢、閱覽、製給複本、補充或更正、停止蒐集處理利用或刪除你的資料。請用你登記的 Email 寄信到 <a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a>，說明你要查詢或刪除，我們收到後會處理並回覆你。每封信件也都附有退訂方式。</p>
 <h2>不提供的影響</h2><p>Email 與同意為必要；若不提供，將無法寄送清單。</p>
-<h2>網站其他技術</h2><p>本網站使用 Google Fonts 載入字型。<!-- 若日後加入流量分析或 Cookie，請更新本段 --></p>
+<h2>網站其他技術</h2><p>本網站使用 Google Fonts 載入字型。本網站使用 Google Analytics 4（GA4）與 Cookie 記錄匿名瀏覽與點擊事件，以改善網站內容，不收集個人姓名或信箱等識別資料。</p>
 <h2>聯絡方式</h2><p>慢慢變有錢｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></p>
 <p class="note">最後更新：2026 年 10 月</p></article></div><section><div class="w"><div class="leadbox"><div><div class="tag l">免費下載</div><h2>《投資新手入門清單》</h2><p class="sub">開始投資前，你該知道的 10 件事，加上 12 個新手名詞小抄。留下 Email，清單寄到你的信箱。</p><a class="btn g" href="../lead/">免費領取 →</a></div><div class="prom"><div>✔ 開始投資前該知道的 10 件事</div><div>✔ 12 個新手名詞小抄</div><div>✔ 白話說明，零基礎也看得懂</div></div></div></div></section></main>
 <footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="../privacy/">隱私權政策</a>・<a href="../disclaimer/">免責聲明</a>・<a href="../family/">親子理財</a>・<a href="../calculators/">試算工具</a>・<a href="../tools/">慢慢推薦</a>・<a href="../about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>

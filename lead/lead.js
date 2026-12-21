@@ -61,16 +61,17 @@
       // text/plain + no-cors = a "simple request": no CORS preflight, which Apps Script can't answer.
       // The response is opaque, so a resolved fetch is treated as success; the script validates server-side.
       else await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-      showSuccess(payload.name);
+      showSuccess(payload.name, payload.source);
     } catch (err) {
       status.textContent = '網路好像不太穩，請稍後再試一次。';
       btn.disabled = false; btn.textContent = '免費寄給我';
     }
   });
-  function showSuccess(name) {
+  function showSuccess(name, leadSource) {
     $('form-view').hidden = true;
     const s = $('success-view'); s.hidden = false;
     if (name) $('success-name').textContent = `謝謝你，${name}！幾分鐘內就會收到 Email。`;
     s.focus();
+    if (typeof window.srTrack === 'function') window.srTrack('lead_submit', { magnet, lead_source: leadSource });
   }
 })();
