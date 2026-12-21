@@ -1,4 +1,4 @@
-// Run after building. Checks both the online pages and the original PDF routes.
+// Run after building. Checks the online pages and the original PDF routes.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
@@ -7,7 +7,8 @@ const catalog=JSON.parse(read('assets/library.json'));
 const base='family/storybooks/';
 const map=read('sitemap.xml');
 const site=process.env.SITE_URL?.replace(/\/$/,'')||'https://slowrichnotes.com';
-for(const id of ['','snowball/','i-want-it/']){
+const titles=['atm/','i-want-it/','snowball/'];
+for(const id of ['',...titles]){
   const dir=base+id,html=read(dir+'index.html'),url=site+'/'+dir;
   assert.equal(catalog.filter(entry=>entry.path===dir).length,1);
   assert(map.includes('<loc>'+url+'</loc>'));
@@ -26,7 +27,14 @@ for(const id of ['','snowball/','i-want-it/']){
     assert(fs.existsSync(f),f);
     if(target.hash)assert(fs.readFileSync(f,'utf8').includes('id="'+target.hash.slice(1)+'"'),target.href);
   }
-  if(!id)continue;
+  if(!id){
+    const items=graph.find(x=>x['@type']==='CollectionPage').mainEntity.itemListElement;
+    assert.deepEqual(items.map(i=>i.item.url),titles.map(t=>url+t));
+    assert.deepEqual(items.map(i=>i.item.audience.suggestedMaxAge),[6,5,5]);
+    continue;
+  }
+  const next=html.match(/class="next-story" href="([^"]+)"/)[1];
+  assert.equal(new URL(next,url).href,site+'/'+base+titles[(titles.indexOf(id)+1)%titles.length]);
   const book=graph.find(x=>x['@type']==='Book');
   const alt=JSON.parse(html.match(/class="page-text">(.*?)<\/script>/s)[1]);
   assert.equal(alt.length,book.numberOfPages);
@@ -36,6 +44,12 @@ for(const id of ['','snowball/','i-want-it/']){
   assert.equal(links.length,3);
   for(const [,n] of links)assert(alt[Number(n)-1]?.trim());
   assert(guide.includes(book.name));
+  if(id==='atm/'){
+    assert.deepEqual(links.map(m=>+m[1]),[12,23,26]);
+    assert(alt[19].includes('幫別人解決問題'));
+    for(const mode of ['pages','story'])assert(html.includes('href="atm-'+mode+'.pdf"'));
+    assert(html.includes('3–6 歲親子共讀'));
+  }
   assert(html.includes('name="description" content="'+catalog.find(x=>x.path===dir).desc+'"'));
   alt.forEach((text,i)=>{
     assert(text.trim());

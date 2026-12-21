@@ -7,8 +7,12 @@
 .story-crumb{padding-top:22px}
 .shelf-title{text-align:center;padding:30px 0 36px}
 .shelf-title p,.book-lead p{font-size:18px}
-.book-pair,.read-together,.book-lead,.book-download{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
-.book-pair{align-items:stretch;gap:36px}
+.book-shelf,.read-together,.book-lead,.book-download{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.book-shelf{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(22px,3vw,36px)}
+.edition.atm{--wash:#dceee1;--mark:#197362;--tilt:-4deg}
+.book-shelf .i-want-it{--tilt:4deg}
+.book-shelf .snowball{--tilt:-3deg}
+.book-shelf h2{font-size:clamp(21px,2.4vw,26px)}
 .edition{--wash:#fae9d0;--mark:#b44731;--tilt:-5deg}
 .edition.snowball{--wash:#e0eded;--mark:#427584;--tilt:5deg}
 .book-art{position:relative;isolation:isolate;display:grid;place-items:center;min-height:0;padding:32px 0 38px}
@@ -74,10 +78,17 @@ html:has(.cinema[open]){overflow:hidden}
 .next-story img{width:112px;height:auto;transform:rotate(-4deg);box-shadow:1px 4px 7px #1e372f33}
 .next-story strong{display:block;font:700 clamp(20px,3vw,26px)/1.8 var(--book);color:var(--ink)}
 .story-credit{font-size:14px;color:var(--mut)}
+@media(min-width:641px) and (max-width:900px){
+ .book-shelf{grid-template-columns:1fr}
+ .book-choice{display:grid;grid-template-columns:34% 1fr;column-gap:5%;align-content:start}
+ .book-choice .book-art{grid-row:1/7;align-self:center}
+ .book-choice .book-art img{width:72%}
+ .book-choice .rubric{margin-top:0}
+}
 @media(max-width:800px){
  .stories .book-download,.read-together{grid-template-columns:1fr;gap:20px}
  .book-lead{grid-template-columns:1.35fr 1fr;gap:3%}
- .book-pair{gap:24px}
+ .book-shelf{gap:24px}
  .book-art img{width:70%}
  .book-lead p,.shelf-title p{font-size:16px}
  .book-player{padding:8px 10px}
@@ -91,7 +102,7 @@ html:has(.cinema[open]){overflow:hidden}
  .story-crumb{padding-top:14px;font-size:13px}
  .shelf-title{padding:20px 0 24px}
  .shelf-title h1{font-size:clamp(26px,7.8vw,34px)}
- .book-pair{grid-template-columns:1fr;gap:26px}
+ .book-shelf{grid-template-columns:1fr;gap:26px}
  .book-choice .book-art{padding:15px 0 26px}
  .book-choice img{width:min(55%,210px)}
  .book-choice .rubric{margin-top:10px}
@@ -147,4 +158,9 @@ body:has(.book-player) #ui-top{display:none}
 @media(max-width:365px){
  .book-lead .book-actions{font-size:14px;gap:6px 12px}
  .book-lead .book-button{padding-inline:12px}
+}
+
+@media(max-width:640px){
+ .book-shelf h2{font-size:clamp(22px,6.3vw,26px)}
+ .atm .book-lead h1{font-size:clamp(25px,8vw,36px)}
 }

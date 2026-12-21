@@ -60,7 +60,7 @@ function addFamily(ctx) {
     p: 'family/',
     title: '親子理財',
     desc: LANDING_DESC,
-    extraHead: '<link rel="stylesheet" href="reading.css?v=2">',
+    extraHead: '<link rel="stylesheet" href="reading.css?v=3">',
     cssVer: '10',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -75,12 +75,13 @@ function addFamily(ctx) {
 <aside class="family-reading" aria-labelledby="reading-title">
   <div class="books">
     <a href="{R}family/storybooks/snowball/"><img src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" alt="小雪球，滾呀滾！"></a>
-    <a href="{R}family/storybooks/i-want-it/"><img src="{R}family/storybooks/i-want-it/pages/p-01.jpg" width="960" height="960" alt="可是，我好想要！"><b>新書</b></a>
+    <a href="{R}family/storybooks/i-want-it/"><img src="{R}family/storybooks/i-want-it/pages/p-01.jpg" width="960" height="960" alt="可是，我好想要！"></a>
+    <a href="{R}family/storybooks/atm/"><img src="{R}family/storybooks/atm/pages/p-01.jpg" width="960" height="960" alt="提款機，給我一百萬！"><b>新書</b></a>
   </div>
   <div>
-    <small>親子共讀　／　3–5 歲</small>
+    <small>親子共讀　／　3–6 歲</small>
     <h2 id="reading-title"><a href="{R}family/storybooks/">慢慢的理財繪本館</a></h2>
-    <p>和小雪球一起學累積，跟想要怪練習做選擇。兩本都能線上讀，也能下載 PDF。</p>
+    <p>跟著阿提找找錢從哪裡來，和想要怪練習做選擇，再陪小雪球一點一點長大。三本都能線上讀，也能下載 PDF。</p>
     <div class="destinations">
       <a class="collection" href="{R}family/storybooks/">打開繪本館 →</a>
       <a href="{R}family/money-picture-books/">按年齡挑 6 本好書</a>

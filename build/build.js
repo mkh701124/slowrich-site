@@ -127,11 +127,11 @@ function homeGoalSection(){
 <nav aria-label="首頁捷徑"><a class="btn b" href="{R}learn/before-you-invest-3-things/">從這裡開始</a><a href="#goal-calc">試算我的目標</a></nav>
 <aside class="home-books" aria-label="親子共讀">
   <a href="{R}family/storybooks/">
-    <img src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" alt="">
     <img src="{R}family/storybooks/i-want-it/pages/p-01.jpg" width="960" height="960" alt="">
-    <span><small>親子共讀 · 3–5 歲</small><strong>理財繪本館 →</strong></span>
+    <img src="{R}family/storybooks/atm/pages/p-01.jpg" width="960" height="960" alt="">
+    <span><small>親子共讀 · 3–6 歲</small><strong>理財繪本館 →</strong></span>
   </a>
-  <a href="{R}family/storybooks/i-want-it/">新書《可是，我好想要！》</a>
+  <a href="{R}family/storybooks/atm/">新書《提款機，給我一百萬！》</a>
 </aside></div>
 <img src="{R}assets/manman.svg" width="600" height="411" fetchpriority="high" alt="戴圓眼鏡的慢慢在桌前記帳，旁邊的計算機顯示三千元">
 </div>

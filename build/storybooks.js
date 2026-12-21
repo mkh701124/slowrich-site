@@ -1,6 +1,37 @@
 // Keep page text in reading order, including the cover and endpapers.
 const books = [
   {
+    id:'atm', no:'03', name:'提款機，給我一百萬！', topic:'工作與收入', pdf:'atm', maxAge:6,
+    title:'《提款機，給我一百萬！》錢從哪裡來？兒童理財繪本｜線上閱讀與 PDF',
+    intro:'慢慢踮起腳尖，大喊「提款機，給我一百萬！」嗶！嗶！嗶！阿提吐出好長的明細表，把慢慢捲成了一顆壽司。可是，錢呢？',
+    summary:'慢慢看上了一臺紅色玩具公車。媽媽只帶了買早餐的錢，她卻知道哪裡有錢！便利商店門口的提款機阿提一聽到「一百萬」，嚇得噴出一長串明細表，還伸出兩條小短腿。牠要帶慢慢去哪裡？',
+    lesson:'錢從哪裡來？跟著阿提找找誰有好辦法',
+    together:'從早餐店的蛋餅到裁縫店裡太長的褲腳，陪孩子看看大人上班時都幫了誰。讀完這本幼兒理財繪本，用三張玩具鈔票玩提款機，再聊聊慢慢的背包公車為什麼不收車錢。',
+    description:'提款機裡的錢從哪裡來？《提款機，給我一百萬！》陪 3–6 歲孩子從早餐店、公車和裁縫店認識工作、薪水與存款。可免費線上閱讀 34 頁繪本，下載 PDF，跟著共讀指南玩提款機遊戲。',
+    guide:{
+      title:'錢從哪裡來？從提款機一路找回媽媽的裁縫店',
+      opening:'「錢不夠，再去領就好啦！」如果孩子也這麼說，讀《提款機，給我一百萬！》時，先讓他猜猜阿提肚子裡藏著什麼。翻到那隻母雞，問問孩子，慢慢以為鈔票是怎麼來的？',
+      picture:26,alt:'慢慢張開紅色背包，讓小恐龍當司機，載著媽媽的三顆毛線球。',caption:'哪位乘客坐在小恐龍旁邊？請孩子替背包公車報站。',
+      parts:[
+        [12,'為什麼按了提款機，不能想領多少就領多少？','媽媽領出來的是自己帳戶裡的存款。可以用兩隻手演給孩子看。一手握著三張紙鈔，當作銀行帳戶，另一手張開當錢包。請孩子幫媽媽領一張。','「錢包多了一張，哪裡少了一張？」把兩隻手靠在一起數一數。再請孩子把錢存回去，看看兩邊的數量怎麼變。'],
+        [23,'媽媽幫客人改褲子，誰付她薪水？','翻回第 21 頁，看看小男孩的鞋子露出來多少。再看他跳過水窪的樣子。問孩子「如果褲腳還是那麼長，他跳得過去嗎？」','媽媽在裁縫店工作，幫客人把褲子改到合身。客人付修改費給店家，老闆每個月把薪水存進媽媽的帳戶。慢慢一路追問的那筆錢，原來跟一雙差點被褲腳絆住的小腳有關。'],
+        [26,'幫別人解決問題，每次都會賺到錢嗎？','慢慢說「幫別人解決問題，就有機會賺到錢！」讀到「有機會」時，停一下。公車司機載阿公去市場，慢慢也開了一班車。這兩班車各載了誰？','媽媽問車錢多少，慢慢先邀她上車。可以接著問「如果有人幫你撿回滾走的毛線球，你會怎麼謝謝他？」讓孩子說說，沒有收錢的幫忙，給別人帶來了什麼。']
+      ],
+      related:['family/money-coloring-earn/','一起畫一畫，下載《錢從哪裡來》著色練習本']
+    },
+    lead:'今天有誰幫你想了個好辦法？',
+    hint:'每次聽到「誰有好辦法？」就停一下，讓孩子搶在阿提前面回答。',
+    marks:[[9,'一百萬！'],[15,'誰有好辦法'],[25,'背包公車']],
+    game:'一百元跑去哪裡了？', play:'拿三張紙，各畫一顆星星，約好每張代表一百元。孩子當阿提，你當來領錢的客人。領走一張，再請孩子指給你看，帳戶裡還剩多少錢？換人當阿提，再玩一次。',
+    questions:['阿姨的蛋餅一上桌，慢慢的肚子怎麼安靜了？','如果你是修車爺爺，會先看看腳踏車的哪裡？','讓你來開背包公車，你會載誰？要在哪裡停車？'],
+    faq:[
+      ['孩子還不會算一百元，也能玩提款機嗎？','可以。把每張玩具鈔票當成一顆星星，先讓孩子數三顆。領走一顆，看看哪邊剩兩顆、哪邊有一顆。先把錢的去向弄清楚，金額可以等孩子有興趣再談。'],
+      ['怎麼跟孩子解釋上班和賺錢的關係？','挑一個孩子熟悉的人，從「他幫了誰」開始聊。阿公走不到那麼遠的市場，司機開車載他。司機替公車公司工作，公司付他薪水。再換孩子猜猜你上班時會幫誰。'],
+      ['阿提每天幫忙領錢，也有薪水嗎？','故事裡的阿提會跑會跳，真的提款機是一臺機器，不領薪水。下次經過提款機，可以一起找找出鈔口和明細表出口，再猜猜看，機器沒鈔票或故障時，誰會來幫忙？']
+    ],
+    end:'小恐龍開著紙箱做的紅色公車，載著黃、藍、紅三顆毛線球。三隻小豬撲滿正在排隊等上車。'
+  },
+  {
     id:'i-want-it', no:'02', name:'可是，我好想要！', topic:'想要與需要', pdf:'want',
     title:'《可是，我好想要！》想要與需要繪本｜免費線上閱讀與 PDF',
     intro:'一枚金幣，一整車的想要怪。小恐龍、草莓冰淇淋、愛心氣球……如果只能選一樣，慢慢會把誰帶回家？',
@@ -71,11 +102,12 @@ const cover=b=>`<img src="${src(b)}" width="960" height="960" alt="《${b.name}�
 const panel=(b,body)=>`<div class="edition ${b.id}">${body}</div>`;
 const label=b=>`<div class="rubric">第 ${b.no} 本　／　${b.topic}</div>`;
 const series='慢慢的理財繪本';
-const common=[
-  ['幾歲可以開始親子共讀？','這套故事為 3–5 歲的孩子設計。先讓孩子看圖、模仿聲音，再用故事裡的情境聊聊錢，不必先認字或會算數。'],
+const age=b=>'3–'+(b.maxAge||5)+' 歲';
+const common=b=>[
+  ['幾歲可以開始親子共讀？',(b?'這本故事適合 '+age(b)+' 親子共讀。':'前兩本適合 3–5 歲，第三本《提款機，給我一百萬！》適合 3–6 歲。')+'先讓孩子看圖、模仿聲音，再用故事裡的情境聊聊錢，不必先認字或會算數。'],
   ['可以免費下載完整繪本 PDF 嗎？','可以。每本都有手機單頁版和親子跨頁版，直接下載就能離線閱讀，不用註冊或填寫信箱。']
 ];
-const shelfFaq=[...common,['第一次讀，該從哪本開始？','兩本故事可以分開讀。孩子逛街時常說「我好想要」，就從想要怪開始。對「一點點怎麼變多」好奇，可以先讀小雪球。']];
+const shelfFaq=[...common(),['第一次讀，該從哪本開始？','孩子好奇錢從哪裡來，可以先跟著阿提逛一圈。孩子逛街時常說「我好想要」，就從想要怪開始。對「一點點怎麼變多」好奇，可以先讀小雪球。']];
 const faqBlock=items=>`<section class="book-faq"><h2>家長常問的問題</h2>${items.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
 const crumbs=b=>`<nav class="story-crumb" aria-label="所在位置"><a href="{R}family/">親子理財</a>　/　${b?`<a href="{R}${library}">原創繪本圖書館</a>　/　第 ${b.no} 本`:'原創繪本圖書館'}</nav>`;
 function reader(b){
@@ -105,7 +137,7 @@ function reader(b){
   </section>`;
 }
 function downloads(b){
-  const pdf=b.id==='snowball'?'{R}family/money-picture-books/snowball/snowball':'want';
+  const pdf=b.id==='snowball'?'{R}family/money-picture-books/snowball/snowball':b.pdf;
   return `<section class="book-download" id="download">
     <div><h2>把故事帶回家</h2><p>免費下載完整 PDF，離線也能讀。每份約 15 MB。</p></div>
     <div class="book-actions">${[['pages','手機單頁版'],['story','親子跨頁版']].map(([k,t])=>`<a class="book-button" href="${pdf}-${k}.pdf" download="${b.name}-${t}.pdf">${t} ↓</a>`).join('')}</div>
@@ -113,9 +145,9 @@ function downloads(b){
 }
 function indexBody(){
   return `<div class="stories w">${crumbs()}
-    <div class="shelf-title"><div class="rubric">${series}　／　3–5 歲親子共讀</div>
-    <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？兩本原創理財故事書都能線上共讀，也能下載 PDF。</p></div>
-    <div class="book-pair">${books.map(b=>panel(b,`<a class="book-choice" href="{R}${pathFor(b)}">
+    <div class="shelf-title"><div class="rubric">${series}　／　3–6 歲親子共讀</div>
+    <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？三本原創理財故事書都能線上共讀，也能下載 PDF。</p></div>
+    <div class="book-shelf">${books.map(b=>panel(b,`<a class="book-choice" href="{R}${pathFor(b)}">
       <div class="book-art">${cover(b)}</div>
       ${label(b)}<h2>${b.name}</h2>
       <p>${b.summary}</p>
@@ -143,12 +175,12 @@ function guideBody({guide:g}){
   </article>`;
 }
 function detailBody(b){
-  const other=books.find(x=>x!==b);
+  const other=books[(books.indexOf(b)+1)%books.length];
   return `<div class="stories w">${crumbs(b)}
     ${panel(b,`<div class="book-lead">
       <div class="book-art">${cover(b)}</div>
       <div>${label(b)}<h1>${b.name}</h1>
-      <div class="book-meta">3–5 歲親子共讀　·　全書 34 頁　·　免費</div>
+      <div class="book-meta">${age(b)}親子共讀　·　全書 34 頁　·　免費</div>
       <p>${b.intro}</p>
       <div class="book-actions"><a class="book-button" href="#read" data-start>開始讀故事 ↓</a><a href="#download">下載 PDF</a><a href="#guide">共讀指南</a></div></div>
     </div>`)}
@@ -159,7 +191,7 @@ function detailBody(b){
     <ol>${b.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>
     <div class="book-game"><div class="rubric">親子遊戲</div><h2>${b.game}</h2><p>${b.play}</p>
     <a href="#read" data-game>翻到活動頁 ↑</a></div></div>
-    ${faqBlock([...b.faq,...common])}
+    ${faqBlock([...b.faq,...common(b)])}
     <a class="next-story" href="{R}${pathFor(other)}">${cover(other)}<span>下一本讀什麼？<strong>${other.name} →</strong>${other.topic}</span></a>
     <div class="story-credit">慢慢變有錢原創系列　·　圖文以 AI 輔助創作　·　<a href="{R}${library}">回繪本圖書館</a></div>
   </div>`;
@@ -169,10 +201,10 @@ module.exports=function({page,out,SITE_URL}){
   const bookData=b=>({'@type':'Book','@id':url(pathFor(b))+'#book',name:b.name,url:url(pathFor(b)),
     image:url(pathFor(b))+'pages/p-01.jpg',inLanguage:'zh-Hant-TW',isAccessibleForFree:true,numberOfPages:34,
     author:{'@type':'Organization',name:'慢慢變有錢'},description:b.summary,about:b.topic,bookFormat:'https://schema.org/EBook',
-    audience:{'@type':'PeopleAudience',suggestedMinAge:3,suggestedMaxAge:5}});
+    audience:{'@type':'PeopleAudience',suggestedMinAge:3,suggestedMaxAge:b.maxAge||5}});
   for(const b of [null,...books]){
     const p=b?pathFor(b):library;
-    const faq=b?[...b.faq,...common]:shelfFaq;
+    const faq=b?[...b.faq,...common(b)]:shelfFaq;
     const trail=[['','首頁'],['family/','親子理財'],[library,'原創繪本圖書館']];
     if(b)trail.push([p,b.name]);
     const jsonLd={'@context':'https://schema.org','@graph':[
@@ -180,10 +212,10 @@ module.exports=function({page,out,SITE_URL}){
       {'@type':'BreadcrumbList',itemListElement:trail.map(([path,name],i)=>({'@type':'ListItem',position:i+1,item:url(path),name}))},
       {'@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
     ]};
-    out.push(page({p,title:b?b.title:'理財繪本圖書館｜3–5 歲兒童理財故事書 PDF',
-      desc:b?b.description:'適合 3–5 歲親子共讀的兒童理財繪本。《可是，我好想要！》陪孩子分辨想要與需要，《小雪球，滾呀滾！》用雪花說明累積與複利。可線上閱讀、下載 PDF，書末附親子遊戲。',
+    out.push(page({p,title:b?b.title:'理財繪本圖書館｜3–6 歲兒童理財故事書 PDF',
+      desc:b?b.description:'適合 3–6 歲親子共讀的兒童理財繪本。《提款機，給我一百萬！》帶孩子找出錢從哪裡來，《可是，我好想要！》陪孩子分辨想要與需要，《小雪球，滾呀滾！》用雪花說明累積與複利。可線上閱讀、下載 PDF，書末附親子遊戲。',
       image:'/'+pathFor(b||books[0])+'pages/p-01.jpg',noCta:true,cssVer:'12',jsonLd,
-      extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=3">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
+      extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=4">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
       body:b?detailBody(b):indexBody()}));
   }
 };

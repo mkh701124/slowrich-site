@@ -1,10 +1,11 @@
 /* Keep the featured book and both destinations above the family tools. */
 #ui-main .pagehead{padding:26px 0 22px}
 #ui-main .intro-drawing svg{width:80px;margin-left:18px}
-.family-reading{display:grid;grid-template-columns:clamp(205px,27vw,304px) 1fr;align-items:center;gap:clamp(22px,4vw,60px);margin-top:20px;padding:25px clamp(24px,5vw,72px);background:#edf1df;border:1px solid #d3dec6;border-radius:16px}
-.family-reading .books{display:flex;align-items:center;gap:4%}
-.family-reading .books a{position:relative;width:48%;transform:rotate(-5deg)}
-.family-reading .books a+a{transform:rotate(5deg)}
+.family-reading{display:grid;grid-template-columns:clamp(245px,32vw,378px) 1fr;align-items:center;gap:clamp(22px,4vw,60px);margin-top:20px;padding:25px clamp(24px,5vw,72px);background:#edf1df;border:1px solid #d3dec6;border-radius:16px}
+.family-reading .books{display:flex;align-items:center;gap:2%}
+.family-reading .books a{position:relative;width:32%;transform:rotate(-5deg)}
+.family-reading .books a:nth-child(2){transform:translateY(-5%)}
+.family-reading .books a:last-child{transform:rotate(5deg)}
 .family-reading .books img{display:block;width:100%;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 2px #fff,0 4px #c3ad82,0 8px 10px #422b1621}
 .family-reading .books b{position:absolute;right:-10px;top:-11px;background:var(--rust);color:white;padding:2px 9px;font-size:13px;border-radius:20px}
 .family-reading small{font-size:14px;font-weight:700;color:var(--rust);letter-spacing:.08em}
@@ -20,7 +21,7 @@
  #ui-main .pagehead{padding:18px 0}
  #ui-main .intro-drawing svg{width:56px;margin-left:8px}
  .family-reading{margin-top:14px;grid-template-columns:1fr;gap:12px;padding:20px 16px 16px;text-align:center}
- .family-reading .books{width:min(85%,280px);justify-self:center}
+ .family-reading .books{width:min(96%,330px);justify-self:center}
  .family-reading small{font-size:13px}
  .family-reading p{font-size:15px;text-wrap:pretty}
  .family-reading .destinations{justify-content:center;gap:5px 16px;margin-top:10px}
@@ -39,5 +40,5 @@
  #ui-main .intro-drawing svg{width:38px;padding:4px}
  #ui-main .pagehead p{display:none}
  .family-reading{margin-top:10px;padding-block:14px;gap:8px}
- .family-reading .books{width:min(65%,185px)}
+ .family-reading .books{width:min(84%,250px)}
 }
