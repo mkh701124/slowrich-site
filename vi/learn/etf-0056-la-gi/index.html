@@ -1,15 +1,30 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><script>
-if(location.hostname==='slowrichnotes.com'||location.hostname==='www.slowrichnotes.com'){
- const tag=document.createElement('script');
- tag.async=true;
- tag.src='https://www.googletagmanager.com/gtag/js?id=G-THWY4LWZ07';
- document.head.appendChild(tag);
- window.dataLayer=window.dataLayer||[];
- window.gtag=function(){window.dataLayer.push(arguments)};
- window.gtag('js',new Date());
- window.gtag('config','G-THWY4LWZ07');
-}
-</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-THWY4LWZ07"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  (function(){
+    var path = location.pathname || '/';
+    if (path.length > 1 && path.charAt(path.length - 1) !== '/' && path.indexOf('.') === -1) path += '/';
+    if (path.slice(-11) === '/index.html') path = path.slice(0, -10) || '/';
+    var page_lang = path.indexOf('/en/') === 0 || path === '/en' ? 'en' : path.indexOf('/vi/') === 0 || path === '/vi' ? 'vi' : path.indexOf('/id/') === 0 || path === '/id' ? 'id' : 'zh-TW';
+    var content_group = 'other';
+    if (path === '/' || path === '/en/' || path === '/vi/' || path === '/id/') content_group = 'home';
+    else if (path.indexOf('/family/save-to-18/') === 0 || path === '/calculators/' || path.indexOf('/calculators/') === 0 || path === '/dividends/' || path.indexOf('/dividends/') === 0) content_group = 'calc';
+    else if (path === '/family/' || path.indexOf('/family/') === 0 || path.indexOf('/coloring/') === 0) content_group = 'family';
+    else if (path === '/terms/' || path === '/en/learn/taiwan-stock-market-glossary/' || path === '/vi/tu-dien/' || path === '/id/kamus/') content_group = 'glossary';
+    else if (path.indexOf('/terms/') === 0) content_group = 'terms';
+    else if (path.indexOf('/learn/') === 0 || path.indexOf('/en/learn/') === 0 || path.indexOf('/vi/learn/') === 0 || path.indexOf('/id/learn/') === 0) content_group = 'learn';
+    else if (path.indexOf('/notes/') === 0) content_group = 'notes';
+    else if (path.indexOf('/lead/') === 0) content_group = 'lead';
+    gtag('set', { page_lang: page_lang, content_group: content_group });
+  })();
+  gtag('config', 'G-THWY4LWZ07');
+</script>
+<script src="/assets/ga-events.js" defer></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
  <title>ETF 0056 là gì? Cổ tức, lịch chi trả và phí | Chậm mà giàu</title><meta name="description" content="Hiểu cách quỹ chọn cổ phiếu trả cổ tức cao và cách tính lãi lỗ sau khi nhận tiền phân phối."><link rel="canonical" href="https://slowrichnotes.com/vi/learn/etf-0056-la-gi/">
  <meta property="og:title" content="ETF 0056 là gì? Cổ tức, lịch chi trả và phí"><meta property="og:url" content="https://slowrichnotes.com/vi/learn/etf-0056-la-gi/"><meta property="og:locale" content="vi_VN"><meta property="og:description" content="Hiểu cách quỹ chọn cổ phiếu trả cổ tức cao và cách tính lãi lỗ sau khi nhận tiền phân phối.">
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ETF 0056 là gì? Cổ tức, lịch chi trả và phí","url":"https://slowrichnotes.com/vi/learn/etf-0056-la-gi/","inLanguage":"vi","description":"Hiểu cách quỹ chọn cổ phiếu trả cổ tức cao và cách tính lãi lỗ sau khi nhận tiền phân phối.","author":{"@type":"Organization","name":"Slow Rich Notes","url":"https://slowrichnotes.com"}}</script>

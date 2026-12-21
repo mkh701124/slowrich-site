@@ -28,7 +28,9 @@ console.log('Verified 9 Vietnamese pages, links, language switches and sitemap')
 let total=0;
 for(const [p] of pages){
  const doc=read(p);
- assert.equal(doc.split("window.gtag('config','G-THWY4LWZ07')").length,2);
+ assert.equal(doc.split("gtag('config', 'G-THWY4LWZ07')").length,2);
+ assert.equal(doc.split('src="/assets/ga-events.js"').length,2);
+ assert(doc.indexOf("gtag('set', { page_lang: page_lang, content_group: content_group })") < doc.indexOf("gtag('config', 'G-THWY4LWZ07')"));
  if(!p.startsWith('/vi/learn/')||p==='/vi/learn/')continue;
  assert(!doc.includes('hreflang='));
  const schema=[...doc.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x['@type']==='FAQPage');

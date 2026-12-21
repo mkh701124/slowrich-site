@@ -5,8 +5,25 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  (function(){
+    var path = location.pathname || '/';
+    if (path.length > 1 && path.charAt(path.length - 1) !== '/' && path.indexOf('.') === -1) path += '/';
+    if (path.slice(-11) === '/index.html') path = path.slice(0, -10) || '/';
+    var page_lang = path.indexOf('/en/') === 0 || path === '/en' ? 'en' : path.indexOf('/vi/') === 0 || path === '/vi' ? 'vi' : path.indexOf('/id/') === 0 || path === '/id' ? 'id' : 'zh-TW';
+    var content_group = 'other';
+    if (path === '/' || path === '/en/' || path === '/vi/' || path === '/id/') content_group = 'home';
+    else if (path.indexOf('/family/save-to-18/') === 0 || path === '/calculators/' || path.indexOf('/calculators/') === 0 || path === '/dividends/' || path.indexOf('/dividends/') === 0) content_group = 'calc';
+    else if (path === '/family/' || path.indexOf('/family/') === 0 || path.indexOf('/coloring/') === 0) content_group = 'family';
+    else if (path === '/terms/' || path === '/en/learn/taiwan-stock-market-glossary/' || path === '/vi/tu-dien/' || path === '/id/kamus/') content_group = 'glossary';
+    else if (path.indexOf('/terms/') === 0) content_group = 'terms';
+    else if (path.indexOf('/learn/') === 0 || path.indexOf('/en/learn/') === 0 || path.indexOf('/vi/learn/') === 0 || path.indexOf('/id/learn/') === 0) content_group = 'learn';
+    else if (path.indexOf('/notes/') === 0) content_group = 'notes';
+    else if (path.indexOf('/lead/') === 0) content_group = 'lead';
+    gtag('set', { page_lang: page_lang, content_group: content_group });
+  })();
   gtag('config', 'G-THWY4LWZ07');
 </script>
+<script src="/assets/ga-events.js" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>錢不夠還敢下單？「違約交割」後果有多重、怎麼避免｜慢慢變有錢</title><meta name="description" content="買股票要在 T+2 上午 10 點前備好交割款，扣不到錢就是違約交割。白話整理 7% 違約金、帳戶註銷、5 年內開戶受限、聯合徵信紀錄與情節重大時的刑責，以及新手避免違約的 4 個習慣。"><link rel="canonical" href="https://slowrichnotes.com/notes/default-settlement-what/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="錢不夠還敢下單？「違約交割」後果有多重、怎麼避免｜慢慢變有錢"><meta property="og:description" content="買股票要在 T+2 上午 10 點前備好交割款，扣不到錢就是違約交割。白話整理 7% 違約金、帳戶註銷、5 年內開戶受限、聯合徵信紀錄與情節重大時的刑責，以及新手避免違約的 4 個習慣。"><meta property="og:url" content="https://slowrichnotes.com/notes/default-settlement-what/"><meta property="og:image" content="https://slowrichnotes.com/notes/default-settlement-what/cover.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://slowrichnotes.com/notes/default-settlement-what/cover.png">
