@@ -40,7 +40,7 @@
 .shelf .store{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
 .shelf .store a{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-weight:650;min-height:44px}
 .shelf .booknote{border-top:1px solid var(--line);padding-top:20px}
-#age-table{padding:8px 0 28px}
+#age-table{padding:36px 0 28px}
 #age-table h2{margin-bottom:16px}
 .age-table-wrap{max-width:100%;overflow-x:clip}
 .age-table{width:100%;max-width:100%}
@@ -100,6 +100,7 @@
  .shelf-list article{padding:20px 0 14px;gap:12px}
  .shelf .entry h3{font-size:21px}
  .shelf .entry{grid-template-columns:clamp(66px,21vw,90px) 1fr}
+ #age-table{padding:28px 0 24px}
  #snowball{padding:34px 0}
  .sample{grid-column:auto;grid-row:auto;margin:20px 0}
  .downloads .actions{gap:7px;font-size:15px}
