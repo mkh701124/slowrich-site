@@ -126,10 +126,12 @@ function homeGoalSection(){
 <p>從第一份薪水，到第一次投資。<br>一起把錢的事情，慢慢弄懂。</p>
 <nav aria-label="首頁捷徑"><a class="btn b" href="{R}learn/before-you-invest-3-things/">從這裡開始</a><a href="#goal-calc">試算我的目標</a></nav>
 <aside class="home-books" aria-label="親子共讀">
-  <a href="{R}family/money-picture-books/"><img src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" alt="">
-    <span><small>親子共讀 · 3 歲到國小</small><strong>兒童理財繪本推薦 →</strong></span>
+  <a href="{R}family/storybooks/">
+    <img src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" alt="">
+    <img src="{R}family/storybooks/i-want-it/pages/p-01.jpg" width="960" height="960" alt="">
+    <span><small>親子共讀 · 3–5 歲</small><strong>理財繪本館 →</strong></span>
   </a>
-  <a href="{R}family/money-picture-books/#snowball">免費試讀《小雪球》</a>
+  <a href="{R}family/storybooks/i-want-it/">新書《可是，我好想要！》</a>
 </aside></div>
 <img src="{R}assets/manman.svg" width="600" height="411" fetchpriority="high" alt="戴圓眼鏡的慢慢在桌前記帳，旁邊的計算機顯示三千元">
 </div>
@@ -248,7 +250,7 @@ ${relItem('family/etf-types/','親子理財',familyApi.ETF_TITLE)}
 <script src="{R}assets/save-to-18.js?v=journal1"></script>`;
 }
 // HOME
-out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'從第一份薪水到第一次投資，和慢慢一起認識 ETF、複利與台股股息，用目標試算器安排每月存款。',jsonLd:websiteLd(),cssVer:'12',extraHead:'<link rel="stylesheet" href="./assets/home.css?v=3">',body:`
+out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'從第一份薪水到第一次投資，和慢慢一起認識 ETF、複利與台股股息，用目標試算器安排每月存款。',jsonLd:websiteLd(),cssVer:'12',extraHead:'<link rel="stylesheet" href="./assets/home.css?v=4">',body:`
 ${homeGoalSection()}
 <section class="home-div"><div class="w"><a class="card" href="{R}dividends/"><div><small>股利預估工具</small><h2>跟著股息找價差</h2><p>比較台股 5% / 6% / 7% 殖利率目標價，查看預估股利、信心度與公式失真警示。</p><span class="more">查看股息找價差 →</span></div>
 <div class="home-example"><strong>假設每股配 3 元</strong><div>5% 目標價<i></i><b>60 元</b></div><div>6% 目標價<i></i><b>50 元</b></div><div>7% 目標價<i></i><b>42.86 元</b></div></div></a></div></section>
@@ -398,6 +400,7 @@ out.push(page({
 }));
 require('./tools.js')({page,head,out,SITE_URL});
 // FAMILY：親子理財。內容在 build/family.js，頁殼仍由 page() 產生。
+require('./storybooks')({page,out,SITE_URL});
 familyApi({page,head,out,articleLd,crumbLd,SITE_URL});
 // 404 分支：不輸出指向 /404/ 的 canonical；noindex；og:url 為首頁；無 JSON-LD。檔案仍是根目錄 404.html。
 page({p:'404/',title:'找不到這一頁',desc:'找不到這一頁。',canonical:false,ogUrl:SITE_URL+'/',robots:'noindex',body:prose('找不到這一頁','網址可能打錯了，或這一頁已經搬家。',`<p>你可以：</p><ul><li><a href="/">回首頁</a></li><li><a href="/">到股票新手翻譯器查名詞</a></li></ul>`),noCta:true});

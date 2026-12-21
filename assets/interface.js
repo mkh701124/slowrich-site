@@ -5,6 +5,24 @@
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
   const menu = $('#navtoggle'), more = $('#ui-more');
+  // Enhance the existing static family link, including hand-authored pages.
+  const family = $('.top nav > a[href$="/family/"]');
+  if(family){
+    const group=document.createElement('details'), summary=document.createElement('summary');
+    const links=document.createElement('div');
+    summary.textContent='親子理財';
+    family.replaceWith(group);
+    family.textContent='親子理財首頁';
+    links.append(family);
+    for(const [href,label] of [['storybooks/','理財繪本'],['money-picture-books/','兒童繪本推薦'],['money-coloring/','理財著色本']]){
+      const a=document.createElement('a');
+      a.href=new URL('family/'+href,root).href;
+      a.textContent=label;
+      if(path==='family/'+href)a.setAttribute('aria-current','page');
+      links.append(a);
+    }
+    group.append(summary,links);
+  }
   const groups = all('.top nav details');
   function closeNav() {
     menu.checked=false;

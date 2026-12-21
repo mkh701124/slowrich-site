@@ -1,0 +1,189 @@
+// Keep page text in reading order, including the cover and endpapers.
+const books = [
+  {
+    id:'i-want-it', no:'02', name:'可是，我好想要！', topic:'想要與需要', pdf:'want',
+    title:'《可是，我好想要！》想要與需要繪本｜免費線上閱讀與 PDF',
+    intro:'一枚金幣，一整車的想要怪。小恐龍、草莓冰淇淋、愛心氣球……如果只能選一樣，慢慢會把誰帶回家？',
+    summary:'在一枚金幣市集裡，慢慢每說一次「我好想要」，就有一隻毛茸茸的想要怪冒出來。小恐龍、草莓冰淇淋、愛心氣球，樣樣都喜歡。正當想要怪搶著喊「選我！」，慢慢突然覺得好渴。她會先拿出金幣，還是摸摸口袋？',
+    lesson:'逛街什麼都想買？陪孩子分辨想要和需要',
+    together:'讀這本幼兒理財繪本時，和孩子找找慢慢的水壺，再問「如果是你，這枚金幣會怎麼用？」書末附「一枚金幣市集」遊戲和願望畫紙，讓孩子練習做選擇，也把願意等一等的東西畫下來。',
+    description:'孩子逛街什麼都想買？《可是，我好想要！》是給 3–5 歲孩子的想要與需要繪本。跟著慢慢逛一枚金幣市集，練習做選擇。附親子對話、願望畫紙與完整 PDF，可線上閱讀。',
+    guide:{
+      title:'想要和需要怎麼分？從慢慢口袋裡的水壺說起',
+      opening:'在一枚金幣市集，每樣東西都只賣一枚金幣。慢慢買得起冰淇淋，也買得起小恐龍，偏偏兩樣不能一起帶走。讀《可是，我好想要！》時，先別急著問「該買哪個」。等慢慢喊「停！」，請孩子跟著她摸摸喉嚨。',
+      picture:17,alt:'慢慢坐在草地上，拿出口袋裡的紅色水壺喝水。',caption:'找到水壺了嗎？回到第 5 頁，看看它一路躲在哪裡。',
+      parts:[
+        [17,'口渴了，需要的是水，還是買一瓶水？','「需要」是眼前得先照顧的事，「想要」是很喜歡、可以想想何時再有的東西。慢慢需要喝水，手邊剛好有水壺。解了渴，她還是可以喜歡草莓冰淇淋。','換個情境問問孩子：「如果水壺空了呢？」一起找找附近有沒有飲水機，或想想要向誰求助。孩子也許會發現，就算不花這枚金幣，也有機會喝到水。'],
+        [13,'孩子一直吵著買玩具，大人可以怎麼說？','想要怪搶著喊「選我」的時候，試著讓孩子替每一隻配音。輪到大人當想要怪，再請孩子幫忙想辦法。當孩子說「我兩個都要」，可以接著問「你想怎麼跟它們一起玩？」','「你很喜歡這隻恐龍，想帶牠回家陪你睡覺，對嗎？今天我們只買晚餐的菜。要不要把牠畫下來，星期六再一起看看？」'],
+        [30,'用一張願望畫紙，練習等一等','書末有一張「下次再想想」願望畫紙。請孩子畫出想要的東西，大人在旁邊記下孩子的原話和約好再看的日子。對孩子來說，今天沒買，喜歡的心情也有地方放。','約好的那天，記得把畫拿出來。問問「你還想帶牠回家嗎？」再看一次不代表一定會買。孩子可以改變主意，也可以保留原來的願望。']
+      ],
+      related:['family/money-ledger/','有零用錢了？用兒童記帳表記下這週的選擇']
+    },
+    lead:'孩子每次出門都說「我好想要」嗎？',
+    hint:'讀到「噗！」就停一下，讓孩子猜猜，下一隻想要怪會從哪裡冒出來。',
+    marks:[[7,'小恐龍'],[13,'一車想要怪'],[21,'下次再想想']],
+    game:'一枚金幣市集', play:'挑三件家裡的玩具，拿一張紙畫一枚大金幣。讓孩子先當老闆，你演一個什麼都想買的客人。再交換角色，看看孩子會怎麼選。',
+    questions:['換成你推這台車，你會把哪一樣帶回家？','慢慢口渴時需要什麼？你在哪一頁就看見它了？','有沒有一樣東西，你也想先畫進小本子裡？'],
+    faq:[
+      ['孩子選了玩具，是不是就沒分清楚想要和需要？','先問他為什麼這樣選。慢慢喝完水，手上還有一枚金幣。她可以挑一樣喜歡的東西，也可以留到下次。孩子能說出自己怎麼選，比猜中大人心裡的答案更有意思。'],
+      ['孩子一直吵著買東西，可以怎麼回應？','可以先說「你真的很喜歡它耶！」再說明今天能買什麼。如果今天不買，可以問孩子願不願意畫下來，約好哪一天一起再看。'],
+      ['如何陪孩子練習等一等？','把書末的願望頁印下來，畫一樣今天想要的東西。隔天再看看，還是很想要、改變主意，都可以聊聊原因。']
+    ],
+    end:'小黃和小藍趴在蠟筆上睡著了。'
+  },
+  {
+    id:'snowball', no:'01', name:'小雪球，滾呀滾！', topic:'累積與複利', pdf:'snowball',
+    title:'《小雪球，滾呀滾！》給孩子的複利繪本｜免費線上閱讀與 PDF',
+    intro:'噗！紅毛帽一戴，小雪球怎麼不見了？跟慢慢一起找一條長長的雪坡，看看小雪球要滾幾圈，才能露出笑臉。',
+    summary:'慢慢把紅毛帽送給小雪球，帽沿卻把它整張臉都遮住了。小雪球想長大一點，好看見慢慢的笑臉。可是第一圈才滾完，雪就全飛走了！換到黏黏的雪地上，這次會有什麼不一樣？',
+    lesson:'雪球怎麼越滾越大？從存錢聊到複利',
+    together:'這本複利繪本把利息比作雪花。和孩子找找有藍點的雪花，看看它又牽住了誰。就像存錢時把利息留下來，下次連利息也能生出利息。書末的「雪花牽朋友」遊戲，只要紙和筆就能玩。',
+    description:'怎麼跟孩子解釋複利？《小雪球，滾呀滾！》用紅毛帽和會牽手的雪花，陪 3–5 歲孩子看懂一點一滴的累積。附滾雪球親子遊戲、存錢例子與完整 PDF，可線上閱讀。',
+    guide:{
+      title:'怎麼跟孩子解釋複利？找找雪球上的藍點點',
+      opening:'《小雪球，滾呀滾！》裡，小雪球只有一個心願。它想戴著慢慢送的紅毛帽，也想看見她的臉。第一次試戴，眼前一片黑。再滾幾圈，它看見了什麼？念到「鞋子！」時，不妨和孩子一起蹲下來，從小雪球的高度往上看。',
+      picture:16,alt:'一朵有藍點的雪花伸出手，牽住了另一朵雪花。',caption:'第一朵雪花黏上來以後，誰又幫忙牽來了新朋友？',
+      parts:[
+        [11,'同樣滾一圈，為什麼有時候沒變大？','先請孩子吹一口氣，學學乾雪飛走的聲音。再看下一個跨頁，換成黏黏的雪，請孩子用一隻手握住你的手指。這一回，小雪球出發時，上一圈黏來的雪花還在。','如果孩子問「那要去哪裡滾？」就翻到小雪球望著山坡的那一幕，讓他用手指走一遍長坡和短坡。哪一條路能多滾幾圈？'],
+        [16,'存錢和複利有什麼不同？','每星期往撲滿放一枚硬幣，錢變多了，因為你又存了一枚。如果錢存在會付利息的帳戶裡，把上次得到的利息也留下來，下次連這筆利息都能生出新的利息。這就是複利。','和孩子一起找有藍點的雪花。它第一次是被牽來的新朋友，下一圈卻伸手牽住了別人。試著用孩子的話說：「原來，新來的小幫手也會找幫手！」'],
+        [29,'第二年怎麼多了 1 元利息？','假設存入 10,000 元，年利率固定為 1%，每年計息一次。第一年得到 100 元利息。若把利息領走，第二年仍用 10,000 元計息，又得到 100 元。','若把利息留在帳戶，第二年就用 10,100 元計息，得到 101 元。多出的 1 元來自第一年的利息，就像藍點點牽來的新朋友。這是簡化的計算示例，實際利率與計息方式依存款條件而定。']
+      ],
+      related:['learn/compound-interest/','延伸閱讀〈複利與時間的關係〉'],
+      source:'https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest'
+    },
+    lead:'怎麼讓孩子看見「一點點」的力量？',
+    hint:'讀到「滾一圈，黏一點」，和孩子一起轉轉手腕，再用手指找找有藍點的雪花。',
+    marks:[[7,'紅毛帽'],[15,'雪花牽手'],[21,'長長的坡']],
+    game:'雪花牽朋友',play:'在紙上畫一朵雪花。第一圈，讓它牽一朵有藍點的新雪花。第二圈，讓每朵雪花各牽一個新朋友。請孩子指出來，哪一朵是藍點點牽來的？',
+    questions:['小雪球第一次戴上紅毛帽，怎麼看不見慢慢了？','乾乾的雪和黏黏的雪，哪一種比較容易滾成球？','如果再滾一圈，哪一朵雪花也能牽新朋友？'],
+    faq:[
+      ['把零用錢放進撲滿，也會有複利嗎？','撲滿裡的硬幣不會自己生出利息。可以問孩子「今天多的那一枚，是誰放進去的？」再一起翻到藍點雪花牽手的那頁，比一比自己存進去的錢和利息有什麼不同。'],
+      ['孩子還不會算數，能讀這本嗎？','可以先一起找紅毛帽、比一比雪球大小。等孩子想知道雪球怎麼長大，再玩書末的雪花牽朋友。'],
+      ['雪球越滾越大，代表投資一定會賺錢嗎？','故事用雪花示範累積。實際投資報酬可能上升或下降，也可能虧損。']
+    ],
+    end:'慢慢戴上紅毛帽，從雪堆裡探出頭來。'
+  }
+];
+const library='family/storybooks/';
+const pathFor=b=>library+b.id+'/';
+const src=b=>'{R}'+pathFor(b)+'pages/p-01.jpg';
+const cover=b=>`<img src="${src(b)}" width="960" height="960" alt="《${b.name}》封面">`;
+const panel=(b,body)=>`<div class="edition ${b.id}">${body}</div>`;
+const label=b=>`<div class="rubric">第 ${b.no} 本　／　${b.topic}</div>`;
+const series='慢慢的理財繪本';
+const common=[
+  ['幾歲可以開始親子共讀？','這套故事為 3–5 歲的孩子設計。先讓孩子看圖、模仿聲音，再用故事裡的情境聊聊錢，不必先認字或會算數。'],
+  ['可以免費下載完整繪本 PDF 嗎？','可以。每本都有手機單頁版和親子跨頁版，直接下載就能離線閱讀，不用註冊或填寫信箱。']
+];
+const shelfFaq=[...common,['第一次讀，該從哪本開始？','兩本故事可以分開讀。孩子逛街時常說「我好想要」，就從想要怪開始。對「一點點怎麼變多」好奇，可以先讀小雪球。']];
+const faqBlock=items=>`<section class="book-faq"><h2>家長常問的問題</h2>${items.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
+const crumbs=b=>`<nav class="story-crumb" aria-label="所在位置"><a href="{R}family/">親子理財</a>　/　${b?`<a href="{R}${library}">原創繪本圖書館</a>　/　第 ${b.no} 本`:'原創繪本圖書館'}</nav>`;
+function reader(b){
+  const text=require('./story-'+b.id+'.json').slice();
+  if(text.length!==34)throw Error('Missing pages for '+b.id);
+  text[0]='封面　'+b.name;
+  text[32]=b.end;
+  const chapters=[[1,'封面'],[5,'故事開始'],...b.marks,[29,'動手玩'],[31,'共讀指南'],[34,'封底']];
+  return `<section class="read-zone" id="read" aria-label="線上閱讀">
+    <noscript>請開啟 JavaScript 使用翻頁功能，或直接<a href="#download">下載完整 PDF</a>。</noscript>
+    <div class="book-player" tabindex="0" data-book="${b.id}" role="group" aria-label="《${b.name}》翻頁閱讀">
+      <div class="book-bar">
+        <select aria-label="跳到指定段落"><option value="">跳頁</option>${chapters.map(([n,t])=>`<option value="${n}">${t}</option>`).join('')}</select>
+        <span class="book-count" role="status"></span>
+        <button class="expand" type="button">全螢幕</button>
+      </div>
+      <div class="paper-pages"></div>
+      <div class="book-bar">
+        <button class="prev" type="button">← 上一頁</button>
+        <input type="range" min="1" max="${text.length}" value="5" aria-label="閱讀進度">
+        <button class="next" type="button">下一頁 →</button>
+      </div>
+      <script type="application/json" class="page-text">${JSON.stringify(text).replace(/</g,'\\u003c')}</script>
+    </div>
+    <p class="player-tip">左右滑動或按方向鍵翻頁。閱讀進度只記在這個瀏覽器。</p>
+    <dialog class="cinema" aria-label="全螢幕閱讀"></dialog>
+  </section>`;
+}
+function downloads(b){
+  const pdf=b.id==='snowball'?'{R}family/money-picture-books/snowball/snowball':'want';
+  return `<section class="book-download" id="download">
+    <div><h2>把故事帶回家</h2><p>免費下載完整 PDF，離線也能讀。每份約 15 MB。</p></div>
+    <div class="book-actions">${[['pages','手機單頁版'],['story','親子跨頁版']].map(([k,t])=>`<a class="book-button" href="${pdf}-${k}.pdf" download="${b.name}-${t}.pdf">${t} ↓</a>`).join('')}</div>
+  </section>`
+}
+function indexBody(){
+  return `<div class="stories w">${crumbs()}
+    <div class="shelf-title"><div class="rubric">${series}　／　3–5 歲親子共讀</div>
+    <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？兩本原創理財故事書都能線上共讀，也能下載 PDF。</p></div>
+    <div class="book-pair">${books.map(b=>panel(b,`<a class="book-choice" href="{R}${pathFor(b)}">
+      <div class="book-art">${cover(b)}</div>
+      ${label(b)}<h2>${b.name}</h2>
+      <p>${b.summary}</p>
+      <h3>${b.lesson}</h3><p>${b.together}</p>
+      <span>線上讀《${b.name}》 →</span></a>`)).join('')}</div>
+    <div class="story-more"><a href="{R}family/money-picture-books/">按年齡挑書，看看另外 6 本兒童理財繪本推薦 →</a></div>
+    ${faqBlock(shelfFaq)}
+  </div>`;
+}
+function guideBody({guide:g}){
+  return `<article class="family-guide" id="guide" aria-labelledby="guide-title">
+    <div class="rubric">給家長的共讀指南</div>
+    <h2 id="guide-title">${g.title}</h2>
+    <div class="guide-layout">
+      <div><p>${g.opening}</p>
+        ${g.parts.map(([n,title,first,second])=>`<h3>${title}</h3>
+        <p>${first}</p><p>${second}</p>
+        <a href="#read" data-leaf="${n}">一起翻到第 ${n} 頁 ↑</a>`).join('')}
+        <div class="guide-links"><a href="{R}${g.related[0]}">${g.related[1]} →</a>
+        ${g.source?`<a href="${g.source}">複利定義參考 · Investor.gov</a>`:''}</div>
+      </div>
+      <figure><img loading="lazy" width="960" height="960" src="pages/p-${g.picture}.jpg" alt="${g.alt}">
+      <figcaption>${g.caption}</figcaption></figure>
+    </div>
+  </article>`;
+}
+function detailBody(b){
+  const other=books.find(x=>x!==b);
+  return `<div class="stories w">${crumbs(b)}
+    ${panel(b,`<div class="book-lead">
+      <div class="book-art">${cover(b)}</div>
+      <div>${label(b)}<h1>${b.name}</h1>
+      <div class="book-meta">3–5 歲親子共讀　·　全書 34 頁　·　免費</div>
+      <p>${b.intro}</p>
+      <div class="book-actions"><a class="book-button" href="#read" data-start>開始讀故事 ↓</a><a href="#download">下載 PDF</a><a href="#guide">共讀指南</a></div></div>
+    </div>`)}
+    ${reader(b)}
+    ${downloads(b)}
+    ${guideBody(b)}
+    <div class="read-together"><div><div class="rubric">陪孩子聊一聊</div><h2>${b.lead}</h2><p>${b.hint}</p>
+    <ol>${b.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>
+    <div class="book-game"><div class="rubric">親子遊戲</div><h2>${b.game}</h2><p>${b.play}</p>
+    <a href="#read" data-game>翻到活動頁 ↑</a></div></div>
+    ${faqBlock([...b.faq,...common])}
+    <a class="next-story" href="{R}${pathFor(other)}">${cover(other)}<span>下一本讀什麼？<strong>${other.name} →</strong>${other.topic}</span></a>
+    <div class="story-credit">慢慢變有錢原創系列　·　圖文以 AI 輔助創作　·　<a href="{R}${library}">回繪本圖書館</a></div>
+  </div>`;
+}
+module.exports=function({page,out,SITE_URL}){
+  const url=p=>SITE_URL+'/'+p;
+  const bookData=b=>({'@type':'Book','@id':url(pathFor(b))+'#book',name:b.name,url:url(pathFor(b)),
+    image:url(pathFor(b))+'pages/p-01.jpg',inLanguage:'zh-Hant-TW',isAccessibleForFree:true,numberOfPages:34,
+    author:{'@type':'Organization',name:'慢慢變有錢'},description:b.summary,about:b.topic,bookFormat:'https://schema.org/EBook',
+    audience:{'@type':'PeopleAudience',suggestedMinAge:3,suggestedMaxAge:5}});
+  for(const b of [null,...books]){
+    const p=b?pathFor(b):library;
+    const faq=b?[...b.faq,...common]:shelfFaq;
+    const trail=[['','首頁'],['family/','親子理財'],[library,'原創繪本圖書館']];
+    if(b)trail.push([p,b.name]);
+    const jsonLd={'@context':'https://schema.org','@graph':[
+      b?bookData(b):{'@type':'CollectionPage',name:series,url:url(p),mainEntity:{'@type':'ItemList',itemListElement:books.map((v,i)=>({'@type':'ListItem',position:i+1,item:bookData(v)}))}},
+      {'@type':'BreadcrumbList',itemListElement:trail.map(([path,name],i)=>({'@type':'ListItem',position:i+1,item:url(path),name}))},
+      {'@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+    ]};
+    out.push(page({p,title:b?b.title:'理財繪本圖書館｜3–5 歲兒童理財故事書 PDF',
+      desc:b?b.description:'適合 3–5 歲親子共讀的兒童理財繪本。《可是，我好想要！》陪孩子分辨想要與需要，《小雪球，滾呀滾！》用雪花說明累積與複利。可線上閱讀、下載 PDF，書末附親子遊戲。',
+      image:'/'+pathFor(b||books[0])+'pages/p-01.jpg',noCta:true,cssVer:'12',jsonLd,
+      extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=3">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
+      body:b?detailBody(b):indexBody()}));
+  }
+};

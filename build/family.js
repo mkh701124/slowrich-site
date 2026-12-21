@@ -60,7 +60,7 @@ function addFamily(ctx) {
     p: 'family/',
     title: '親子理財',
     desc: LANDING_DESC,
-    extraHead: '<link rel="stylesheet" href="reading.css?v=1">',
+    extraHead: '<link rel="stylesheet" href="reading.css?v=2">',
     cssVer: '10',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -73,17 +73,17 @@ function addFamily(ctx) {
     body: head('親子理財', LANDING_DESC) + `
 <div class="w">
 <aside class="family-reading" aria-labelledby="reading-title">
-  <a class="books" href="{R}family/money-picture-books/" aria-label="前往兒童理財繪本推薦">
-    <img class="spread" src="{R}family/money-picture-books/snowball/share.jpg" width="1200" height="600" alt="">
-    <img class="cover" src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" fetchpriority="high" alt="小雪球，滾呀滾！">
-  </a>
+  <div class="books">
+    <a href="{R}family/storybooks/snowball/"><img src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" alt="小雪球，滾呀滾！"></a>
+    <a href="{R}family/storybooks/i-want-it/"><img src="{R}family/storybooks/i-want-it/pages/p-01.jpg" width="960" height="960" alt="可是，我好想要！"><b>新書</b></a>
+  </div>
   <div>
-    <small>親子共讀　／　3 歲到國小</small>
-    <h2 id="reading-title"><a href="{R}family/money-picture-books/">兒童理財繪本推薦</a></h2>
-    <p>按年齡挑 6 本好書，還能免費下載<span>《小雪球，滾呀滾！》</span></p>
+    <small>親子共讀　／　3–5 歲</small>
+    <h2 id="reading-title"><a href="{R}family/storybooks/">慢慢的理財繪本館</a></h2>
+    <p>和小雪球一起學累積，跟想要怪練習做選擇。兩本都能線上讀，也能下載 PDF。</p>
     <div class="destinations">
-      <a class="collection" href="{R}family/money-picture-books/">看完整書單 →</a>
-      <a href="{R}family/money-picture-books/#snowball">免費試讀《小雪球》</a>
+      <a class="collection" href="{R}family/storybooks/">打開繪本館 →</a>
+      <a href="{R}family/money-picture-books/">按年齡挑 6 本好書</a>
     </div>
   </div>
 </aside>
@@ -96,6 +96,9 @@ function addFamily(ctx) {
 <a class="card" href="{R}family/open-child-account/"><small>開戶</small><br><b>幫小孩開證券戶，爸媽先準備這 5 樣</b><p>法定代理人要準備哪些證件、印章和小孩名下的交割戶。不推薦任何券商。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}family/etf-types/"><small>存股</small><br><b>${ETF_TITLE}</b><p>先想清楚目標是成長還是現金流、配息要不要再投入，以及費用和成分。代號僅為舉例，非推薦。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}family/money-coloring-hongbao/"><small>紅包</small><br><b>紅包怎麼處理</b><p>親子理財著色練習本第二本。5 頁可列印著色頁，打開紅包數一數，分成花、存、分享三份，每一份怎麼用，最後寫進我的紅包計畫表。</p><span class="more">打開練習本 →</span></a>
+<a class="card" href="{R}family/money-coloring-earn/"><small>賺錢</small><br><b>錢從哪裡來</b><p>親子理財著色練習本第三本。5 頁可列印著色頁，爸爸媽媽工作賺錢，我幫忙也可以賺錢，錢不是變出來的，最後寫進我的工作表。</p><span class="more">打開練習本 →</span></a>
+<a class="card" href="{R}family/money-coloring-dino/"><small>恐龍</small><br><b>恐龍理財著色練習本：錢會長大</b><p>親子理財著色練習本第四本。5 頁可列印著色頁，暴龍把錢存起來，三角龍每天存一點，長頸龍等一等，劍龍挖到化石寶藏，最後寫下我的存錢目標。</p><span class="more">打開練習本 →</span></a>
+<a class="card" href="{R}family/money-ledger/"><small>記帳</small><br><b>兒童零用錢記帳表</b><p>免費可列印，A4 一頁。幫忙賺到的錢、拿到的零用錢，一週 7 行寫下來，大格子，3–5 歲也能用。</p><span class="more">打開記帳表 →</span></a>
 <div class="card soon"><small>即將推出</small><br><b>幫小孩投資時的稅</b><p>贈與稅，還有小孩的所得怎麼跟爸媽一起申報。這篇還沒上線。</p></div>
 </div>
 </div></section>
@@ -114,6 +117,7 @@ function addFamily(ctx) {
 <div class="card soon"><small>即將推出</small><br><b>零用錢怎麼給</b><p>這篇還沒上線。</p></div>
 <a class="card" href="{R}family/money-coloring/"><small>著色練習本</small><br><b>親子理財著色練習本：拿到紅包，先存起來</b><p>5 頁可列印著色頁，3–5 歲。從過年拿到紅包開始，學存錢、想要還是需要、花錢、分享、存錢目標。</p><span class="more">打開練習本 →</span></a>
 <a class="card" href="{R}family/money-picture-books/"><small>繪本推薦</small><br><b>兒童理財繪本推薦：6 本按年齡挑</b><p>小兔子學理財、小小經濟學家、我的第一個小豬撲滿等 6 本，按 3–5 歲、5–8 歲、國小分好，讀完接免費著色本動手做。＋免費原創理財故事書《小雪球》</p><span class="more">看推薦 →</span></a>
+<a class="card" href="{R}coloring/dinosaur/"><small>恐龍著色</small><br><b>恐龍著色畫免費下載</b><p>15 張免費恐龍塗色圖，3–5 歲，粗線大區塊，A4 免費列印。每張附一句英文，邊著色邊學單字。</p><span class="more">去圖庫 →</span></a>
 <div class="card soon"><small>即將推出</small><br><b>怎麼跟小孩解釋股票</b><p>這篇還沒上線。</p></div>
 <a class="card" href="{R}learn/what-is-a-stock/"><small>觀念</small><br><b>股票到底是什麼？用一間飲料店看懂</b><p>股票是公司的一小塊所有權。可能分到股利，股價也會跌。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}learn/what-is-etf/"><small>工具</small><br><b>ETF 是什麼？一次看懂</b><p>ETF 是一籃子股票或債券。分散單一公司風險，但不保證賺。</p><span class="more">閱讀 →</span></a>
