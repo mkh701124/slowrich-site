@@ -120,6 +120,21 @@
     <p class="hint">價格基準：<span id="priceAsOf">—</span>。此為資料快照，非即時報價。</p>
   </div>
   <dialog id="report" aria-labelledby="reportTitle"><form method="dialog"><button>關閉分析 ×</button></form><section id="detail" class="detail"></section></dialog>
+  <dialog id="shareCard" class="share-card-dialog" aria-labelledby="shareCardTitle">
+    <div class="share-card-panel">
+      <div class="share-card-head">
+        <h2 id="shareCardTitle">個股分享卡</h2>
+        <button type="button" class="share-card-close" aria-label="關閉分享卡">×</button>
+      </div>
+      <p id="shareCardStatus" class="share-card-status" role="status">正在產生分享卡…</p>
+      <div class="share-card-preview"><img id="shareCardImage" alt="" hidden></div>
+      <div class="share-card-actions">
+        <button type="button" id="shareCardDownload" class="share-card-download" disabled>下載分享卡 PNG</button>
+        <button type="button" id="shareCardShare" class="share-card-share" hidden>分享圖片</button>
+      </div>
+    </div>
+  </dialog>
+  <canvas id="shareCardCanvas" class="share-card-canvas" width="1080" height="1350" hidden></canvas>
   <div class="rank-tools">
     <div><button data-view="cards">卡片</button><button data-view="table">表格</button></div>
     <select id="cardSort" aria-label="卡片排序"><option value="">使用上方排行</option></select>
@@ -176,4 +191,4 @@
     <p class="src">資料來源：公開資訊觀測站、證交所、公司法說會、Finnhub 預估。資料與研究說明沿用交接版本，預估仍須以公司正式公告核對。</p>
   </section>
 </div>
-<noscript>請啟用 JavaScript 以使用搜尋與排名。</noscript></div><script src="app.js" defer></script>
+<noscript>請啟用 JavaScript 以使用搜尋與排名。</noscript></div><script src="app.js" defer></script><script src="share-card.js" defer></script>

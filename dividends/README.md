@@ -4,6 +4,7 @@
 
 - `data/stocks.json` 是唯一股票資料來源，沿用使用者 2026-12-17 交接資料；本次整合沒有重新查證或改寫財務數據。
 - `app.js` 以 fetch 載入資料，支援載入失敗與搜尋無結果提示。須透過 HTTP 預覽。
+- `share-card.js` 在瀏覽器以 Canvas 產生個股分享卡 PNG，不需後端。
 - `style.css` 所有選擇器限定於 `.dividend-app`，不修改全站樣式。
 - 頁面內容維護於 `build/dividends-body.html`，頁面設定為 `build/dividends.js`，不要直接編輯產生的 `index.html`。
 - `node build/build.js` 重建站內頁面；`node build/dividends.test.js` 檢查資料數、門檻、排名、失真分數上限、零股利與載入錯誤。

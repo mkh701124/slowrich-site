@@ -100,6 +100,13 @@ let watched=readWatch();
 function watchButton(s) {
   return `<button type="button" class="watch-star" data-watch="${s.code}" aria-label="觀察 ${s.name} ${s.code}" aria-pressed="${watched.has(s.code)}" title="加入或移出觀察清單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg></button>`;
 }
+function shareCardButton(s) {
+  const label = `產生「${s.name} ${s.code}」分享卡`;
+  return `<button type="button" class="share-card-btn" data-share-card="${s.code}" aria-label="${label}" title="${label}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.2" r="2.35"/><circle cx="6" cy="12" r="2.35"/><circle cx="18" cy="18.8" r="2.35"/><path d="M8.15 10.85 15.7 6.55M8.15 13.15 15.7 17.45"/></svg></button>`;
+}
+function dividendShareContext(){
+  return {stocks: STOCKS, threshold: currentThreshold, priceAsOf};
+}
 function watchStatus(){
   const count=STOCKS.filter(s=>watched.has(s.code)).length;
   document.querySelectorAll('[data-watch-only]').forEach(b=>{
@@ -266,7 +273,7 @@ function render(append=false){
     if(cards) {
       const gapText=d===null?'無法估算目標價':d===0?'現價等於目標價':`現價比目標價${d<0?'低':'高'} ${Math.abs(d)}%`;
       return `<article class="stock-tile">
-        <div class="tile-head"><span>${watchButton(s)} #${i+1}　${name}</span>${markMatch('信心度'+s.confidence,confidenceMatches)}</div>
+        <div class="tile-head"><span>${watchButton(s)}${shareCardButton(s)} #${i+1}　${name}</span>${markMatch('信心度'+s.confidence,confidenceMatches)}</div>
         ${s.confidence_note.startsWith('⚠️')?'<small class="all-match">公式失真，請查看算法</small>':''}
         ${bars([['現價',s.price],[currentThreshold+'% 目標',targetFor(s)||null,'mint']],'元')}
         <b class="gap-text">${markMatch(gapText,gapMatches)}</b>
@@ -277,7 +284,7 @@ function render(append=false){
       </article>`;
     }
     return `<tr>
-      <td>${i+1}</td><td><div class="watch-name">${watchButton(s)}<div>${name}</div></div></td><td class="num mobile-hide">${s.price}</td>
+      <td>${i+1}</td><td><div class="watch-name">${watchButton(s)}${shareCardButton(s)}<div>${name}</div></div></td><td class="num mobile-hide">${s.price}</td>
       <td class="num">${s.div_low} - ${s.div_high}元</td><td class="num">${y}</td>
       <td class="num history-value">${displayMetric(s.avg_yield_5y, '%')}</td><td class="num history-value">${impliedPrice}</td>
       <td class="num valuation-value">${markMatch(displayMetric(s.pe, ' 倍'), peMatches)}</td><td class="num valuation-value">${displayMetric(s.peer_pe, ' 倍')}</td>
@@ -294,6 +301,7 @@ function showDetail(code){
 
   const t=targetFor(s), d=distFor(s);
   el.innerHTML=`<h2 id="reportTitle">${s.name} ${s.code} — 有沒有機會到 ${currentThreshold}%？</h2>
+  <p class="share-card-detail-action"><button type="button" class="share-card-detail-btn" data-share-card="${s.code}">產生個股分享卡</button></p>
   <p>${s.confidence_note.startsWith("⚠️") ? s.confidence_note : s.note}</p>
   ${analysis(s)}
   <div class="grid">
