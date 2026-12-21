@@ -10,6 +10,19 @@
   const magnet = (document.body.dataset.magnet || form.dataset.magnet || 'invest').trim() || 'invest';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const setErr = (input, msg) => { $(input.id + '-err').textContent = msg; input.setAttribute('aria-invalid', msg ? 'true' : 'false'); };
+  function resolveSource(q) {
+    const utm = (q.get('utm_source') || '').trim();
+    if (utm) return utm;
+    const ref = document.referrer || '';
+    if (ref) {
+      try {
+        const host = new URL(ref).hostname.toLowerCase();
+        if (host === 'slowrichnotes.com' || host.endsWith('.slowrichnotes.com')) return 'site';
+      } catch (_) {}
+      return 'ig_bio';
+    }
+    return 'direct';
+  }
   function validate() {
     let ok = true, first = null;
     const v = email.value.trim();
@@ -35,7 +48,7 @@
       consent: true,
       consent_text_version: CONSENT_TEXT_VERSION,
       timestamp: new Date().toISOString(),
-      source: q.get('utm_source') || 'ig_bio',
+      source: resolveSource(q),
       utm_medium: q.get('utm_medium') || '',
       utm_campaign: q.get('utm_campaign') || '',
       page: location.href.split('?')[0],
