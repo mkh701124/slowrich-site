@@ -1,0 +1,42 @@
+/* Keep the featured book and both destinations above the family tools. */
+#ui-main .pagehead{padding:26px 0 22px}
+#ui-main .intro-drawing svg{width:80px;margin-left:18px}
+.family-reading{display:grid;grid-template-columns:clamp(205px,27vw,304px) 1fr;align-items:center;gap:clamp(22px,4vw,60px);margin-top:20px;padding:25px clamp(24px,5vw,72px);background:#edf1df;border:1px solid #d3dec6;border-radius:16px}
+.family-reading .books{position:relative;display:block;aspect-ratio:1.65}
+.family-reading img{display:block;position:absolute;height:auto}
+.family-reading .spread{width:91%;right:0;top:13%;transform:rotate(5deg);box-shadow:0 3px #fff,0 5px #dbc7a2,0 10px 17px #422b1621}
+.family-reading .cover{width:52%;bottom:8%;left:1%;border-radius:2px 5px 5px 2px;transform:rotate(-8deg);box-shadow:1px 3px #fff,2px 5px #eedeba,2px 7px #a66d37,3px 13px 15px #46351e38}
+.family-reading small{font-size:14px;font-weight:700;color:var(--rust);letter-spacing:.08em}
+.family-reading h2{margin:3px 0 5px;font-size:clamp(24px,2.6vw,31px);line-height:1.4}
+.family-reading h2 a{text-decoration:none}
+.family-reading h2 a:hover{text-decoration:underline}
+.family-reading p{margin:0;color:var(--ink)}
+.family-reading .destinations{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:15px}
+.family-reading .destinations a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:16px;font-weight:700}
+.family-reading .collection{background:var(--b);border-radius:8px;color:white;padding:7px 17px;text-decoration:none}
+.family-reading .collection:hover{background:#2c6553}
+@media(max-width:720px){
+ #ui-main .pagehead{padding:18px 0}
+ #ui-main .intro-drawing svg{width:56px;margin-left:8px}
+ .family-reading{margin-top:14px;grid-template-columns:1fr;gap:12px;padding:20px 16px 16px;text-align:center}
+ .family-reading .books{width:min(68%,230px);justify-self:center}
+ .family-reading small{font-size:13px}
+ .family-reading p{font-size:15px;text-wrap:pretty}
+ .family-reading .destinations{justify-content:center;gap:5px 16px;margin-top:10px}
+ .family-reading .destinations a{font-size:15px}
+ .family-reading .collection{padding:7px 12px}
+}
+@media(max-width:360px){
+ .family-reading{padding-inline:10px}
+ .family-reading .destinations{column-gap:10px}
+ .family-reading .destinations a{font-size:14px}
+ .family-reading .collection{padding-inline:9px}
+}
+.family-reading p span{display:inline-block}
+@media(max-width:720px) and (max-height:700px){
+ #ui-main .pagehead{padding:12px 0}
+ #ui-main .intro-drawing svg{width:38px;padding:4px}
+ #ui-main .pagehead p{display:none}
+ .family-reading{margin-top:10px;padding-block:14px;gap:8px}
+ .family-reading .books{width:min(65%,185px)}
+}

@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const LANDING_DESC = '主軸仍是投資新手。這裡把「幫小孩存、幫小孩開戶」的觀念和工具放在一起。不是育兒雜誌，也不報明牌。';
+const LANDING_DESC = '從理財繪本、著色本到零用錢記帳表，陪孩子認識錢。家長也能查開戶流程、試算教育金。';
 const GUIDE_TITLE = '幫小孩開證券戶，爸媽先準備這 5 樣';
 const GUIDE_DESC = '幫小孩開證券戶，法定代理人要準備哪些證件、印章和小孩名下的交割戶？這篇用 5 樣清單和 4 個步驟說明誰要到場、能不能線上開，以及贈與稅、股利合併申報要注意什麼。不推薦任何券商。';
 const CALC_TITLE = '每月存多少，存到 18 歲有多少';
@@ -60,6 +60,7 @@ function addFamily(ctx) {
     p: 'family/',
     title: '親子理財',
     desc: LANDING_DESC,
+    extraHead: '<link rel="stylesheet" href="reading.css?v=1">',
     cssVer: '10',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -70,6 +71,23 @@ function addFamily(ctx) {
       inLanguage: 'zh-Hant-TW'
     },
     body: head('親子理財', LANDING_DESC) + `
+<div class="w">
+<aside class="family-reading" aria-labelledby="reading-title">
+  <a class="books" href="{R}family/money-picture-books/" aria-label="前往兒童理財繪本推薦">
+    <img class="spread" src="{R}family/money-picture-books/snowball/share.jpg" width="1200" height="600" alt="">
+    <img class="cover" src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" fetchpriority="high" alt="小雪球，滾呀滾！">
+  </a>
+  <div>
+    <small>親子共讀　／　3 歲到國小</small>
+    <h2 id="reading-title"><a href="{R}family/money-picture-books/">兒童理財繪本推薦</a></h2>
+    <p>按年齡挑 6 本好書，還能免費下載<span>《小雪球，滾呀滾！》</span></p>
+    <div class="destinations">
+      <a class="collection" href="{R}family/money-picture-books/">看完整書單 →</a>
+      <a href="{R}family/money-picture-books/#snowball">免費試讀《小雪球》</a>
+    </div>
+  </div>
+</aside>
+</div>
 <section><div class="w">
 <div class="hello"><img class="portrait" src="{R}assets/portrait.svg" width="96" height="96" alt="慢慢"><p class="bubble">幫小孩存、幫小孩開戶，先把觀念和工具放在一起。</p></div>
 <h2>入門必看</h2>
@@ -95,6 +113,7 @@ function addFamily(ctx) {
 <div class="grid g3">
 <div class="card soon"><small>即將推出</small><br><b>零用錢怎麼給</b><p>這篇還沒上線。</p></div>
 <a class="card" href="{R}family/money-coloring/"><small>著色練習本</small><br><b>親子理財著色練習本：拿到紅包，先存起來</b><p>5 頁可列印著色頁，3–5 歲。從過年拿到紅包開始，學存錢、想要還是需要、花錢、分享、存錢目標。</p><span class="more">打開練習本 →</span></a>
+<a class="card" href="{R}family/money-picture-books/"><small>繪本推薦</small><br><b>兒童理財繪本推薦：6 本按年齡挑</b><p>小兔子學理財、小小經濟學家、我的第一個小豬撲滿等 6 本，按 3–5 歲、5–8 歲、國小分好，讀完接免費著色本動手做。＋免費原創理財故事書《小雪球》</p><span class="more">看推薦 →</span></a>
 <div class="card soon"><small>即將推出</small><br><b>怎麼跟小孩解釋股票</b><p>這篇還沒上線。</p></div>
 <a class="card" href="{R}learn/what-is-a-stock/"><small>觀念</small><br><b>股票到底是什麼？用一間飲料店看懂</b><p>股票是公司的一小塊所有權。可能分到股利，股價也會跌。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}learn/what-is-etf/"><small>工具</small><br><b>ETF 是什麼？一次看懂</b><p>ETF 是一籃子股票或債券。分散單一公司風險，但不保證賺。</p><span class="more">閱讀 →</span></a>
