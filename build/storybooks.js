@@ -95,6 +95,7 @@ const books = [
     end:'慢慢戴上紅毛帽，從雪堆裡探出頭來。'
   }
 ];
+const shelfBooks = [...books].sort((a,b)=>Number(a.no)-Number(b.no));
 const library='family/storybooks/';
 const pathFor=b=>library+b.id+'/';
 const src=b=>'{R}'+pathFor(b)+'pages/p-01.jpg';
@@ -147,7 +148,7 @@ function indexBody(){
   return `<div class="stories w">${crumbs()}
     <div class="shelf-title"><div class="rubric">${series}　／　3–6 歲親子共讀</div>
     <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？三本原創理財故事書都能線上共讀，也能下載 PDF。</p></div>
-    <div class="book-shelf">${books.map(b=>panel(b,`<a class="book-choice" href="{R}${pathFor(b)}">
+    <div class="book-shelf">${shelfBooks.map(b=>panel(b,`<a class="book-choice" href="{R}${pathFor(b)}">
       <div class="book-art">${cover(b)}</div>
       ${label(b)}<h2>${b.name}</h2>
       <p>${b.summary}</p>
@@ -208,7 +209,7 @@ module.exports=function({page,out,SITE_URL}){
     const trail=[['','首頁'],['family/','親子理財'],[library,'原創繪本圖書館']];
     if(b)trail.push([p,b.name]);
     const jsonLd={'@context':'https://schema.org','@graph':[
-      b?bookData(b):{'@type':'CollectionPage',name:series,url:url(p),mainEntity:{'@type':'ItemList',itemListElement:books.map((v,i)=>({'@type':'ListItem',position:i+1,item:bookData(v)}))}},
+      b?bookData(b):{'@type':'CollectionPage',name:series,url:url(p),mainEntity:{'@type':'ItemList',itemListElement:shelfBooks.map((v,i)=>({'@type':'ListItem',position:i+1,item:bookData(v)}))}},
       {'@type':'BreadcrumbList',itemListElement:trail.map(([path,name],i)=>({'@type':'ListItem',position:i+1,item:url(path),name}))},
       {'@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
     ]};

@@ -29,8 +29,11 @@ for(const id of ['',...titles]){
   }
   if(!id){
     const items=graph.find(x=>x['@type']==='CollectionPage').mainEntity.itemListElement;
-    assert.deepEqual(items.map(i=>i.item.url),titles.map(t=>url+t));
-    assert.deepEqual(items.map(i=>i.item.audience.suggestedMaxAge),[6,5,5]);
+    const shelfOrder=['snowball/','i-want-it/','atm/'].map(t=>url+t);
+    const links=Array.from(html.matchAll(/class="book-choice" href="([^"]+)"/g),m=>new URL(m[1],url).href);
+    assert.deepEqual(links,shelfOrder);
+    assert.deepEqual(items.map(i=>i.item.url),shelfOrder);
+    assert.deepEqual(items.map(i=>i.item.audience.suggestedMaxAge),[5,5,6]);
     continue;
   }
   const next=html.match(/class="next-story" href="([^"]+)"/)[1];
