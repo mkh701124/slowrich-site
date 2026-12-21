@@ -77,3 +77,33 @@ a.card:hover {border-color:#94b5a0;box-shadow:0 6px 16px #132c5b17}
   #goal-out {scroll-margin-top:74px}
   .back-to-goal {display:block;text-align:center;padding:10px;margin-top:10px;background:#edf2e7;border-radius:12px;text-decoration:none;font-weight:700}
 }
+
+.journal-cover .home-books {
+  position:relative;
+  margin-top:24px;
+  max-width:370px;
+  padding:12px 10px 10px 110px;
+  border-radius:14px;
+  background:#eaf0df;
+  line-height:1.5;
+}
+.home-books a {display:block;width:fit-content}
+.journal-cover .home-books a:first-child {text-decoration:none}
+.journal-cover .home-books img {
+  position:absolute;
+  width:80px;
+  top:50%;
+  left:15px;
+  transform:translateY(-50%) rotate(-5deg);
+  box-shadow:1px 3px 7px #1e372f33;
+  border-radius:2px 5px 5px 2px;
+}
+.journal-cover .home-books small {font-size:13px}
+.home-books strong {display:block;font:700 20px/1.5 var(--book);color:var(--ink)}
+.home-books a:last-child {font-size:15px;text-decoration:underline;text-underline-offset:3px;padding-block:3px}
+.home-books a:hover strong {text-decoration:underline}
+@media(max-width:360px),(min-width:760px) and (max-width:900px){
+  .journal-cover .home-books {padding-left:86px}
+  .journal-cover .home-books img {left:10px;width:64px}
+  .home-books strong {font-size:18px}
+}
