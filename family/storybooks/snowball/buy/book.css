@@ -445,3 +445,10 @@ video{max-width:89vw;max-height:88dvh}
 .progress .meterHead{margin-top:5px}
 .meterHead strong{font-weight:750}
 @media(max-width:370px){.progress>div:first-child{font-size:13px}}
+
+.gallerySec .galleryIntro{color:var(--mut);margin-top:8px}
+.gallerySec .gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.gallerySec .gallery figure{flex:0 0 78%;scroll-snap-align:center}
+.gallerySec .gallery img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 3px 12px rgba(30,55,47,.14)}
+.gallerySec .gallery figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
+.gallerySec .hint{font-size:13px;color:var(--mut);margin-top:8px}
