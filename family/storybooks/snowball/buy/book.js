@@ -234,9 +234,9 @@ function progressView(record,now){
  const date=new Date(stamp+8*3600000).toISOString().slice(5,16).replace('-','/').replace('T',' ');
  const rest=salesGoal-record.sold,ended=now>=closesAt;
  return {sold:record.sold,
-  title:'已售 '+record.sold+' / '+salesGoal+' 本',
-  text:ended?'本團已截止':rest?'再 '+rest+' 本成團':'已達成團目標',
-  note:(now-stamp>90*60000?'上次核對 ':'更新於 ')+date+(ended?'':' · 以賣場為準')};
+  title:'已揪 '+record.sold+' / '+salesGoal+' 本',
+  text:ended?'本團已截止':rest?'揪團中':'已達成團目標',
+  note:(ended?'':(rest?'還差 '+rest+' 本就成團 · ':'已達成團目標 · '))+(now-stamp>90*60000?'上次核對 ':'更新於 ')+date+(ended?'':' · 以賣場為準')};
 }
 let progressLoading=false,lastProgress=null,lastAttempt=0,progressRetried=false;
 async function refreshSales(){
