@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="820" viewBox="0 0 600 820">
+<rect width="600" height="820" fill="#fffefa"/>
+<rect x="21" y="21" width="558" height="778" rx="16" stroke="#a2bdcf" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+<g fill="#174f40" font-family="PingFang TC, sans-serif" text-anchor="middle">
+<text x="300" y="82" font-size="19" letter-spacing="4">慢慢的理財繪本 01</text>
+<text x="300" y="152" font-size="46" font-weight="bold">小雪球存錢挑戰表</text>
+<text x="300" y="203" font-size="22" fill="#974328">存一次，幫一朵雪花塗上顏色！</text>
+<text x="175" y="282" font-size="24">我想存錢做的事</text>
+<path d="M277 290H517" stroke="#174f40" stroke-width="2"/>
+<g id="petal" fill="none" stroke="#618495" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="translate(140 390)">
+<path id="leaf" d="M-7 -12 -7 -29 -19 -38 -13 -45 -6 -40 0 -58 6 -40 13 -45 19 -38 7 -29 7 -12"/>
+<use href="#leaf" transform="rotate(60)"/><use href="#leaf" transform="rotate(120)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(240)"/><use href="#leaf" transform="rotate(300)"/></g>
+<use href="#petal" x="160"/><use href="#petal" x="320"/>
+<use href="#petal" y="150"/><use href="#petal" x="160" y="150"/><use href="#petal" x="320" y="150"/>
+<path d="M28 726Q151 620 330 712T573 656V777Q573 794 557 794H43Q27 794 27 778Z" fill="#daeaf3"/>
+<circle cx="299" cy="689" r="61" fill="white" stroke="#88aabd" stroke-width="3"/>
+<g fill="#174f40"><circle cx="277" cy="685" r="5"/><circle cx="321" cy="685" r="5"/></g>
+<circle cx="260" cy="701" r="8" fill="#ffa098"/><circle cx="338" cy="701" r="8" fill="#ffa098"/>
+<path d="M288 700Q300 713 311 700" fill="none" stroke="#174f40" stroke-linecap="round" stroke-width="3"/>
+<text x="300" y="778" font-size="17">慢慢變有錢　 slowrichnotes.com</text>
+</g></svg>
