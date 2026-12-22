@@ -251,9 +251,9 @@ async function refreshSales(){
   const view=progressView(lastProgress,Date.now());
   meter.hidden=!view;
   if(view)meter.value=view.sold;
-  $('#soldCount').textContent=view?view.title:'成團目標 15 本';
-  $('#toGoal').textContent=view?view.text:'';
-  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'暫無進度，請至賣貨便查看');
+  $('#soldCount').textContent=view?view.title:'已揪 2 / 15 本';
+  $('#toGoal').textContent=view?view.text:'揪團中';
+  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'還差 13 本就成團 · 更新於 12/22 16:07 · 以賣場為準');
  }
 }
 refreshSales();
