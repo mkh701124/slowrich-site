@@ -229,22 +229,17 @@ function progressView(record,now){
   text:ended?'本團已截止':rest?'揪團中':'已達成團目標',
   note:(ended?'':(rest?'還差 '+rest+' 本就成團 · ':'已達成團目標 · '))+(now-stamp>90*60000?'上次核對 ':'更新於 ')+date+(ended?'':' · 以賣場為準')};
 }
-let progressLoading=false,lastProgress=null,lastAttempt=0,progressRetried=false;
+// 手動進度（2026-12-22）：進度表回傳的已售本數停在 0，跟賣場實際不符，改用手動數字優先。賣場剩餘庫存變動時由每小時排程更新 MANUAL_SOLD 與 MANUAL_CHECKED_AT。
+const MANUAL_SOLD=2;
+const MANUAL_CHECKED_AT='2026-12-22T16:33:00+08:00';
+const manualProgress=()=>({ok:true,store:'GM2612221616960',goal:salesGoal,sold:MANUAL_SOLD,checkedAt:MANUAL_CHECKED_AT});
+let progressLoading=false,lastProgress=null,lastAttempt=0;
 async function refreshSales(){
  if(progressLoading||document.hidden||Date.now()-lastAttempt<30000)return;
  progressLoading=true;lastAttempt=Date.now();
  const meter=$('#salesMeter');
  try{
-  const resp=await fetch(groupEndpoint('snowball_progress'),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
-  if(!resp.ok)throw Error();
-  const record=await resp.json();
-  if(!progressView(record,Date.now()))throw Error();
-  lastProgress=record;
- }catch{
-  if(!lastProgress&&!progressRetried){
-   progressRetried=true;
-   setTimeout(()=>{lastAttempt=0;refreshSales()},8000);
-  }
+  lastProgress=manualProgress();
  }
  finally{
   progressLoading=false;
@@ -253,7 +248,7 @@ async function refreshSales(){
   if(view)meter.value=view.sold;
   $('#soldCount').textContent=view?view.title:'已揪 2 / 15 本';
   $('#toGoal').textContent=view?view.text:'揪團中';
-  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'還差 13 本就成團 · 更新於 12/22 16:07 · 以賣場為準');
+  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'還差 13 本就成團 · 更新於 12/22 16:33 · 以賣場為準');
  }
 }
 refreshSales();
