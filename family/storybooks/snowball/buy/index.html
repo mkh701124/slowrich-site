@@ -12,7 +12,7 @@
 <meta property="og:description" content="和 3–5 歲孩子一起滾雪球，從故事裡認識累積與複利。免費翻閱全書，看看首刷好禮與慢慢親子共讀群組。">
 <meta property="og:image" content="https://slowrichnotes.com/family/storybooks/snowball/pages/p-01.jpg">
 <meta property="og:image:alt" content="《小雪球，滾呀滾！》繪本封面">
-<link rel="icon" href="../../../../assets/favicon.svg"><link rel="stylesheet" href="book.css"><script defer src="book.js"></script>
+<link rel="icon" href="../../../../assets/favicon.svg"><link rel="stylesheet" href="book.css?v=benefits4"><script defer src="book.js?v=group2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -54,21 +54,53 @@
 <div class="intro">
 <div class="eyebrow"><svg><use href="#book"/></svg>慢慢的理財繪本 01 <span></span> 3–5 歲親子共讀</div>
 <h1>小雪球，滾呀滾！</h1>
-<p class="hook">原來，錢也會像雪球一樣長大<span>！</span></p>
-<p class="lead">一頂太大的紅毛帽，一顆想長大的小雪球。<br>跟著慢慢滾一圈，陪孩子看懂累積與複利。</p>
+<p class="hook">現在的爸媽，理財觀念其實都不錯。<br>難的是，<strong>把這些觀念說成孩子聽得懂的話。</strong></p>
+<p class="lead">所以，我們把「複利」寫成小雪球的故事。</p>
 </div>
 <div class="offer">
 <div class="price"><strong><small>NT$</small>299</strong><s>NT$380</s><span>首刷限定價</span></div>
 <div class="delivery">7-ELEVEN 取貨付款　運費 $38　<span>單本含運 <b>$337</b></span></div>
-<a class="perk" href="#club"><svg aria-hidden="true"><use href="#gift"/></svg><span>首刷贈存錢挑戰表，購書可加入共讀群組<small>入群享兒童理財活動「慢慢好友價」</small></span><svg aria-hidden="true"><use href="#next"/></svg></a>
-<div class="progress">
-<div><span><svg><use href="#time"/></svg><time datetime="2026-12-22">12/22</time> – <time id="until" datetime="2026-12-28">12/28</time> 收單</span><span>滿 <b>15</b> 本成團</span></div>
-<div class="remaining"><span id="stockNote">額滿提前結單，以賣貨便庫存為準</span><button data-dialog="order">試算含運價</button></div>
+<div class="progress" id="progress" aria-label="首刷成團進度">
+<div><span><svg><use href="#time"/></svg><time datetime="2026-12-22">12/22</time> – <time id="until" datetime="2026-12-28">12/28</time> 收單</span><span>額滿提前結單</span></div>
+<div class="meterHead" aria-live="polite"><strong id="soldCount">成團目標 15 本</strong><span id="toGoal"></span></div>
+<progress id="salesMeter" aria-label="首刷已售本數" max="15" hidden></progress>
+<div class="remaining"><span id="stockNote">正在讀取已售本數…</span><button data-dialog="order">試算含運價</button></div>
 </div>
+<a class="perk" href="#benefits"><svg aria-hidden="true"><use href="#gift"/></svg><span>首刷贈存錢挑戰表，購書可加入共讀群組<small>入群享課程好友價 · 看 6 項跟團好處</small></span><svg aria-hidden="true"><use href="#next"/></svg></a>
 <div class="actions"><a class="primary shopLink" href="https://myship.7-11.com.tw/general/detail/GM2612221616960" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bag"/></svg><span>我要跟團</span></a><button class="line" data-page="1"><svg><use href="#book"/></svg>免費試讀</button></div>
+<button type="button" class="hostEntry" data-dialog="host" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#people"/></svg><b>我是團爸／團媽</b><span>洽談開團與分潤</span><svg aria-hidden="true"><use href="#next"/></svg></button>
 <p class="note">前往賣貨便下單 · 未成團由賣家取消，無須先付款</p>
 </div>
 </div>
+</section>
+<section class="wrap benefits" id="benefits" aria-labelledby="benefitsTitle">
+<h2 id="benefitsTitle">跟團有什麼好處？</h2>
+<dl>
+<div>
+<dt><span aria-hidden="true">玩</span>拿在手上玩，不用看螢幕</dt>
+<dd>「藍點點牽住了誰？」讓孩子用手指沿著雪花的小手找朋友，再一起畫雪花、滾雪球。故事和免費 PDF 一樣，這一本可以抱著翻、帶出門。</dd>
+</div>
+<div>
+<dt><span aria-hidden="true">省</span>首團早鳥價，每本省 81 元</dt>
+<dd>平裝原價 380 元，首團每本只要 <strong>299 元</strong>。下一團優惠價暫定平裝 350 元、精裝 400 元。</dd>
+</div>
+<div>
+<dt><span aria-hidden="true">限</span>首刷只在這裡開團</dt>
+<dd>這一批不進書店，只透過這次團購預訂。滿 15 本就成團，依大家訂購的本數印製。</dd>
+</div>
+<div>
+<dt><span aria-hidden="true">首</span>首刷限定，送存錢挑戰表</dt>
+<dd>首刷封底印有紀念字樣，每本附一張「小雪球存錢挑戰表」。和孩子約好，每存一次錢，就幫一朵雪花塗上顏色。<br><button type="button" class="textLink" data-dialog="sheet" aria-haspopup="dialog">看看存錢挑戰表 →</button></dd>
+</div>
+<div>
+<dt><span aria-hidden="true">伴</span>加入慢慢共讀群組</dt>
+<dd>取書後，憑訂單編號就能申請加入。「雪花也會交朋友嗎？」來群組分享孩子的妙答，和其他爸媽交換共讀點子。<br><a class="textLink" href="#join">看入群的 3 個步驟 →</a></dd>
+</div>
+<div>
+<dt><span aria-hidden="true">惠</span>慢慢好友課程限定優惠</dt>
+<dd>共讀群組成員報名慢慢主辦的兒童理財體驗營、課程和活動，都享有<strong>慢慢好友價</strong>。課程預計冬季舉辦，需另行報名，日期與優惠以活動公告為準。</dd>
+</div>
+</dl>
 </section>
 <section class="wrap section story" id="story">
 <div>
@@ -139,13 +171,14 @@
 </section>
 <section class="last section"><h2 id="lastTitle">再滾一圈，一起讓小雪球成團。</h2><p>首刷平裝版 NT$299 · 單本含運 NT$337</p>
 <div class="actions"><a class="primary shopLink" href="https://myship.7-11.com.tw/general/detail/GM2612221616960" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bag"/></svg><span>我要跟團</span></a><button class="line" data-dialog="sharing"><svg><use href="#share"/></svg>揪朋友一起</button></div>
+<div><button type="button" class="textLink" data-dialog="host" aria-haspopup="dialog">我是團爸／團媽，想了解合作 →</button></div>
 <div class="wishInvite">
 <div class="wishTally"><svg aria-hidden="true"><use href="#people"/></svg><span data-wishes>正在讀取許願人數…</span></div>
 <button class="textLink" data-dialog="wish" aria-haspopup="dialog">許願下一團 →</button>
 </div></section>
 </main>
 <footer><div class="wrap"><div>慢慢變有錢 · Slow Rich Notes<small>原創理財繪本系列　圖文以 AI 輔助創作</small></div><a href="../../">理財繪本館</a><a href="mailto:slowrichnotes@gmail.com">聯絡我們</a><a href="../../../../privacy/">隱私權</a></div></footer>
-<div class="dock"><div><b>NT$299</b><small>單本含運 $337</small></div><button class="dockRead" data-page="1">免費試讀</button><a class="primary shopLink" href="https://myship.7-11.com.tw/general/detail/GM2612221616960" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bag"/></svg><span>我要跟團</span></a></div>
+<div class="dock"><button class="dockHost" type="button" data-dialog="host" aria-haspopup="dialog">我是團爸／團媽</button><button class="dockRead" data-page="1">免費試讀</button><a class="primary shopLink" href="https://myship.7-11.com.tw/general/detail/GM2612221616960" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bag"/></svg><span>我要跟團</span></a></div>
 <dialog id="order" aria-labelledby="oTitle">
 <p class="kicker">金額試算 · 最終金額依賣貨便結帳為準</p><h2 id="oTitle">小雪球首刷團購</h2>
 <div class="row"><img class="mini" src="../pages/p-01.jpg" alt=""><div><strong>小雪球，滾呀滾！</strong><br>首刷平裝 · NT$299／本</div></div>
@@ -154,6 +187,22 @@
 <div class="row total" aria-live="polite">取貨付款試算<strong id="amount"></strong></div>
 <small>以同一包裹試算。前往賣貨便後，請在商品頁重新選擇本數，再選門市結帳。</small>
 <a class="primary shopLink wide" href="https://myship.7-11.com.tw/general/detail/GM2612221616960" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bag"/></svg><span>前往賣貨便選購</span></a>
+</dialog>
+<dialog id="host" aria-labelledby="hostTitle">
+<p class="kicker">小雪球，滾呀滾！</p>
+<h2 id="hostTitle">團爸／團媽合作登記</h2>
+<p class="hostIntro">想和社團、班級或親友一起訂書嗎？留下聯絡方式，我們會和你聊聊開團方式與分潤。</p>
+<form id="hostForm" method="post">
+<input type="text" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" hidden>
+<label>怎麼稱呼你？<input name="name" required maxlength="40" autocomplete="name" placeholder="姓名或暱稱"></label>
+<label>電子信箱<input name="email" required type="email" autocomplete="email" autocapitalize="none" maxlength="254" placeholder="reader@example.com"></label>
+<label>LINE ID（選填）<input name="line" maxlength="64" autocomplete="off" autocapitalize="none" placeholder="方便聯絡時再填"></label>
+<label>預計揪幾本？<select name="size"><option>尚未確定</option><option>1–9 本</option><option>10–29 本</option><option>30–49 本</option><option>50 本以上</option></select></label>
+<label class="wishConsent"><input name="consent" type="checkbox" required><span>我同意慢慢變有錢將以上資料保存在 Google 試算表，僅用於本書團購合作聯絡。</span></label>
+<small id="hostNote">登記不會下單，也不計入成團本數或下一團許願人數。</small>
+<button class="primary wide" type="submit">送出合作登記</button>
+<div id="hostResult" class="status" role="status" hidden></div>
+</form>
 </dialog>
 <dialog id="wish" aria-label="許願下一團">
 <p class="kicker">小雪球，滾呀滾！</p><h2>許願下一團</h2>
@@ -176,11 +225,10 @@
 <label><input type="radio" name="edition" value="兩種版本都可以">兩種版本都可以</label>
 </fieldset>
 <label>希望購買的本數<select name="quantity"><option>1 本</option><option>2 本</option><option>3 本以上</option></select></label>
-<label class="wishHost"><input type="checkbox" id="wishHost" name="host" value="yes"><span><b>我是團爸／團媽</b><small>我有興趣揪團，想了解合作方式與分潤。</small></span></label>
 <small id="wishNote">同一信箱只計 1 人。許願不等於下單。</small>
-<label class="wishConsent"><input id="wishConsent" type="checkbox" required><span>我同意慢慢變有錢保存許願資料，寄送確認信和下一團通知。<span id="hostConsent" hidden>我也同意收到本書的揪團合作資訊。</span></span></label>
+<label class="wishConsent"><input id="wishConsent" type="checkbox" required><span>我同意慢慢變有錢保存許願資料，寄送確認信和下一團通知。</span></label>
 <small id="consentError" role="alert" hidden></small>
-<details class="wishPrivacy"><summary>資料會怎麼使用？</summary><p>我們會將信箱、選填的聯絡資料、購書偏好、揪團意願和同意紀錄保存在 Google 試算表。網頁只顯示許願總人數。許願不會訂閱電子報。可隨時寄信至 <a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a> 取消通知或要求刪除資料。</p></details>
+<details class="wishPrivacy"><summary>資料會怎麼使用？</summary><p>我們會將信箱、選填的聯絡資料、購書偏好和同意紀錄保存在 Google 試算表。網頁只顯示許願總人數。許願不會訂閱電子報。可隨時寄信至 <a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a> 取消通知或要求刪除資料。</p></details>
 <small id="wishMode">首次登記會寄出一封確認信，請留意收件匣。</small>
 <button class="primary wide" type="submit">送出許願</button><div id="result" class="status" role="status" hidden></div></form>
 </dialog>

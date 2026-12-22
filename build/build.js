@@ -127,10 +127,11 @@ function homeGoalSection(){
 <nav aria-label="首頁捷徑"><a class="btn b" href="{R}learn/before-you-invest-3-things/">從這裡開始</a><a href="#goal-calc">試算我的目標</a></nav>
 <aside class="home-books" aria-label="親子共讀">
   <a href="{R}family/storybooks/">
-    <img src="{R}family/storybooks/i-want-it/pages/p-01.jpg" width="960" height="960" alt="">
+    <img src="{R}family/storybooks/snowball/pages/p-01.jpg" width="960" height="960" alt="">
     <img src="{R}family/storybooks/atm/pages/p-01.jpg" width="960" height="960" alt="">
     <span><small>親子共讀 · 3–6 歲</small><strong>理財繪本館 →</strong></span>
   </a>
+  <a class="home-print" href="{R}family/storybooks/snowball/buy/">《小雪球》實體書團購 →</a>
   <a href="{R}family/storybooks/atm/">新書《提款機，給我一百萬！》</a>
 </aside></div>
 <img src="{R}assets/manman.svg" width="600" height="411" fetchpriority="high" alt="戴圓眼鏡的慢慢在桌前記帳，旁邊的計算機顯示三千元">
@@ -250,7 +251,7 @@ ${relItem('family/etf-types/','親子理財',familyApi.ETF_TITLE)}
 <script src="{R}assets/save-to-18.js?v=journal1"></script>`;
 }
 // HOME
-out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'從第一份薪水到第一次投資，和慢慢一起認識 ETF、複利與台股股息，用目標試算器安排每月存款。',jsonLd:websiteLd(),cssVer:'12',extraHead:'<link rel="stylesheet" href="./assets/home.css?v=4">',body:`
+out.push(page({p:'',title:'慢慢變有錢｜投資新手的白話筆記',desc:'從第一份薪水到第一次投資，和慢慢一起認識 ETF、複利與台股股息，用目標試算器安排每月存款。',jsonLd:websiteLd(),cssVer:'12',extraHead:'<link rel="stylesheet" href="./assets/home.css?v=5">',body:`
 ${homeGoalSection()}
 <section class="home-div"><div class="w"><a class="card" href="{R}dividends/"><div><small>股利預估工具</small><h2>跟著股息找價差</h2><p>比較台股 5% / 6% / 7% 殖利率目標價，查看預估股利、信心度與公式失真警示。</p><span class="more">查看股息找價差 →</span></div>
 <div class="home-example"><strong>假設每股配 3 元</strong><div>5% 目標價<i></i><b>60 元</b></div><div>6% 目標價<i></i><b>50 元</b></div><div>7% 目標價<i></i><b>42.86 元</b></div></div></a></div></section>

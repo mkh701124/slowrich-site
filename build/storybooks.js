@@ -144,10 +144,12 @@ function downloads(b){
     <div class="book-actions">${[['pages','手機單頁版'],['story','親子跨頁版']].map(([k,t])=>`<a class="book-button" href="${pdf}-${k}.pdf" download="${b.name}-${t}.pdf">${t} ↓</a>`).join('')}</div>
   </section>`
 }
+const printLink=label=>`<a class="print-edition" href="{R}${library}snowball/buy/">${label} →</a>`;
 function indexBody(){
   return `<div class="stories w">${crumbs()}
     <div class="shelf-title"><div class="rubric">${series}　／　3–6 歲親子共讀</div>
-    <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？三本原創理財故事書都能線上共讀，也能下載 PDF。</p></div>
+    <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？三本原創理財故事書都能線上共讀，也能下載 PDF。</p>
+    ${printLink('《小雪球，滾呀滾！》實體書團購')}</div>
     <div class="book-shelf">${shelfBooks.map(b=>panel(b,`<a class="book-choice" href="{R}${pathFor(b)}">
       <div class="book-art">${cover(b)}</div>
       ${label(b)}<h2>${b.name}</h2>
@@ -183,7 +185,7 @@ function detailBody(b){
       <div>${label(b)}<h1>${b.name}</h1>
       <div class="book-meta">${age(b)}親子共讀　·　全書 34 頁　·　免費</div>
       <p>${b.intro}</p>
-      <div class="book-actions"><a class="book-button" href="#read" data-start>開始讀故事 ↓</a><a href="#download">下載 PDF</a><a href="#guide">共讀指南</a></div></div>
+      <div class="book-actions"><a class="book-button" href="#read" data-start>開始讀故事 ↓</a><a href="#download">下載 PDF</a><a href="#guide">共讀指南</a></div>${b.id==='snowball'?printLink('實體書團購與共讀群組'):''}</div>
     </div>`)}
     ${reader(b)}
     ${downloads(b)}
@@ -216,7 +218,7 @@ module.exports=function({page,out,SITE_URL}){
     out.push(page({p,title:b?b.title:'理財繪本圖書館｜3–6 歲兒童理財故事書 PDF',
       desc:b?b.description:'適合 3–6 歲親子共讀的兒童理財繪本。《提款機，給我一百萬！》帶孩子找出錢從哪裡來，《可是，我好想要！》陪孩子分辨想要與需要，《小雪球，滾呀滾！》用雪花說明累積與複利。可線上閱讀、下載 PDF，書末附親子遊戲。',
       image:'/'+pathFor(b||books[0])+'pages/p-01.jpg',noCta:true,cssVer:'12',jsonLd,
-      extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=4">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
+      extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=5">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
       body:b?detailBody(b):indexBody()}));
   }
 };

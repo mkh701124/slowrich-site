@@ -101,11 +101,12 @@ a.card:hover {border-color:#94b5a0;box-shadow:0 6px 16px #132c5b17}
 .journal-cover .home-books small {font-size:13px}
 .journal-cover .home-books img+img{left:48px;top:54%;transform:translateY(-50%) rotate(6deg)}
 .home-books strong {display:block;font:700 20px/1.5 var(--book);color:var(--ink)}
-.home-books a:last-child {font-size:15px;text-decoration:underline;text-underline-offset:3px;padding-block:3px}
+.home-books .home-print {font-weight:700;color:var(--rust)}
+.home-books a:not(:first-child) {font-size:15px;text-decoration:underline;text-underline-offset:3px;padding-block:3px}
 .home-books a:hover strong {text-decoration:underline}
 @media(max-width:395px),(min-width:760px) and (max-width:925px){
   .journal-cover .home-books {padding-left:101px}
-  .journal-cover .home-books a:last-child{font-size:13px}
+  .journal-cover .home-books a:not(:first-child){font-size:13px}
   .journal-cover .home-books img+img{left:33px}
   .journal-cover .home-books img {left:8px;width:58px}
   .home-books strong {font-size:18px}

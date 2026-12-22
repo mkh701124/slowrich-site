@@ -84,6 +84,7 @@ function addFamily(ctx) {
     <p>跟著阿提找找錢從哪裡來，和想要怪練習做選擇，再陪小雪球一點一點長大。三本都能線上讀，也能下載 PDF。</p>
     <div class="destinations">
       <a class="collection" href="{R}family/storybooks/">打開繪本館 →</a>
+      <a href="{R}family/storybooks/snowball/buy/">《小雪球》實體書團購 →</a>
       <a href="{R}family/money-picture-books/">按年齡挑 6 本好書</a>
     </div>
   </div>

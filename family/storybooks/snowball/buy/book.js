@@ -96,12 +96,6 @@ const wishForm=$('#want'),method=$('#notifyMethod'),contact=$('#wishContact'),em
 const wishResult=$('#result'),wishButton=$('#want button[type=submit]');
 const offline=location.protocol==='file:', localPreview=offline||['localhost','127.0.0.1'].includes(location.hostname);
 const wishConsent=$('#wishConsent'),wishKey=wishForm.dataset.magnet;
-const wishHost=$('#wishHost');
-function syncWishHost(){
- $('#hostConsent').hidden=!wishHost.checked;
- wishConsent.checked=false;
-}
-wishHost.onchange=syncWishHost;
 const leadEndpoint='https://script.google.com/macros/s/AKfycbwB7UFhmdmwZOc9ZqS7CGdIBhylgbV1Mu2mYtx38pzzSoidpmvUzRysoAcrYuEFK1Ue/exec';
 const wishApi=localPreview?'http://127.0.0.1:8137/api/snowball-wishes':
  leadEndpoint+'?action=storybook_wish&magnet='+encodeURIComponent(wishKey);
@@ -160,7 +154,7 @@ function setContact(){
 }
 method.onchange=setContact;
 wishForm.oninput=clearWishFeedback;
-$('#wish').onclose=()=>{wishForm.reset();syncWishHost();setContact()};
+$('#wish').onclose=()=>{wishForm.reset();setContact()};
 wishForm.noValidate=true;
 function invalidWish(field,selector,message){
  $(selector).textContent=message;$(selector).hidden=false;
@@ -172,7 +166,6 @@ wishForm.onsubmit=async e=>{
  clearWishFeedback();
  const data=Object.fromEntries(new FormData(wishForm));
  data.email=email.value.trim().toLowerCase();
- data.host=wishHost.checked;
  if(!email.validity.valid||!/^[a-z0-9_][a-z0-9._%+'-]*@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(data.email))
   return invalidWish(email,'#emailError','請填寫完整的電子信箱，例如 reader@example.com。');
  if(!contact.disabled){
@@ -188,7 +181,7 @@ wishForm.onsubmit=async e=>{
   const count=await wishRequestCount(data);
   displayWishes(count);
   wishResult.removeAttribute('data-error');
-  wishResult.textContent=(localPreview?'測試完成！':'謝謝你的許願！')+'目前已有 '+count.toLocaleString('zh-TW')+' 人許願下一團。同一信箱只計一次。'+(data.host?'已勾選團爸／團媽合作意願。':'');
+  wishResult.textContent=(localPreview?'測試完成！':'謝謝你的許願！')+'目前已有 '+count.toLocaleString('zh-TW')+' 人許願下一團。同一信箱只計一次。';
  }catch{
   wishResult.dataset.error='';
   wishResult.textContent='無法確認是否登記成功，請稍後用同一信箱再試一次。';
@@ -202,9 +195,10 @@ if(localPreview)window.addEventListener('focus',refreshWishes);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWishes()});
 if(location.hash!=='#wish')refreshWishes();
 function previewWish(){
- if(location.hash!=='#wish')return;
+ const id=location.hash.slice(1);
+ if(!['wish','host'].includes(id))return;
  history.replaceState(null,'',location.pathname+location.search);
- if(!$('#wish').open)show('wish');
+ if(!document.querySelector('dialog[open]'))show(id);
 }
 window.addEventListener('hashchange',previewWish);
 previewWish();
@@ -216,6 +210,7 @@ function syncSale(){
  if(ended){
   all('.shopLink span').forEach(node=>node.textContent='查看賣場');
   $('#stockNote').textContent='本團已截止';
+  $('#toGoal').textContent='';
   $('#lastTitle').textContent='本次首刷團購已截止';
   $('#shareCopy').textContent='《小雪球，滾呀滾！》首刷團購已截止，仍可免費閱讀完整繪本。';
   $('#poster').hidden=true;
@@ -228,6 +223,88 @@ syncSale();
 window.addEventListener('pageshow',syncSale);
 document.addEventListener('visibilitychange',syncSale);
 if(Date.now()<closesAt)setTimeout(syncSale,Math.min(2147483647,closesAt-Date.now()+100));
+// Only the non-personal sales count comes from the hourly progress sheet.
+const salesGoal=15;
+const groupEndpoint=action=>leadEndpoint+'?action='+action;
+function progressView(record,now){
+ if(!record||record.ok!==true||record.store!=='GM2612221616960'||record.goal!==salesGoal||
+    !Number.isInteger(record.sold)||record.sold<0||record.sold>salesGoal)return null;
+ const stamp=Date.parse(record.checkedAt);
+ if(!Number.isFinite(stamp)||stamp<Date.parse('2026-12-22T00:00:00+08:00')||stamp>now+60000)return null;
+ const date=new Date(stamp+8*3600000).toISOString().slice(5,16).replace('-','/').replace('T',' ');
+ const rest=salesGoal-record.sold,ended=now>=closesAt;
+ return {sold:record.sold,
+  title:'已售 '+record.sold+' / '+salesGoal+' 本',
+  text:ended?'本團已截止':rest?'再 '+rest+' 本成團':'已達成團目標',
+  note:(now-stamp>90*60000?'上次核對 ':'更新於 ')+date+(ended?'':' · 以賣場為準')};
+}
+let progressLoading=false,lastProgress=null,lastAttempt=0,progressRetried=false;
+async function refreshSales(){
+ if(progressLoading||document.hidden||Date.now()-lastAttempt<30000)return;
+ progressLoading=true;lastAttempt=Date.now();
+ const meter=$('#salesMeter');
+ try{
+  const resp=await fetch(groupEndpoint('snowball_progress'),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(!resp.ok)throw Error();
+  const record=await resp.json();
+  if(!progressView(record,Date.now()))throw Error();
+  lastProgress=record;
+ }catch{
+  if(!lastProgress&&!progressRetried){
+   progressRetried=true;
+   setTimeout(()=>{lastAttempt=0;refreshSales()},8000);
+  }
+ }
+ finally{
+  progressLoading=false;
+  const view=progressView(lastProgress,Date.now());
+  meter.hidden=!view;
+  if(view)meter.value=view.sold;
+  $('#soldCount').textContent=view?view.title:'成團目標 15 本';
+  $('#toGoal').textContent=view?view.text:'';
+  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'暫無進度，請至賣貨便查看');
+ }
+}
+refreshSales();
+document.addEventListener('visibilitychange',refreshSales);
+window.addEventListener('pageshow',refreshSales);
+setInterval(refreshSales,5*60*1000);
+
+const hostForm=$('#hostForm'),hostResult=$('#hostResult'),hostSend=$('#hostForm button[type=submit]');
+if(localPreview)$('#hostNote').textContent='本機預覽，請用測試資料。資料不會送出或儲存。';
+let sendingHost=false;
+function hostFeedback(message,failed){
+ hostResult.textContent=message;
+ hostResult.toggleAttribute('data-error',failed);
+ hostResult.hidden=false;
+ hostResult.scrollIntoView({block:'nearest'});
+}
+hostForm.oninput=()=>{hostResult.hidden=true};
+$('#host').onclose=()=>{if(!sendingHost){hostForm.reset();hostResult.hidden=true}};
+hostForm.onsubmit=async e=>{
+ e.preventDefault();
+ if(sendingHost)return;
+ const data=Object.fromEntries(new FormData(hostForm));
+ data.name=data.name.trim();data.email=data.email.trim().toLowerCase();data.line=data.line.trim();
+ data.magnet='snowball_host';data.consent=hostForm.elements.consent.checked;data.consent_text_version='host-v1';
+ if(!data.name||/^[=+@-]|[\u0000-\u001f]/.test(data.name))return hostFeedback('請填寫姓名或暱稱。',true);
+ if(!/^[a-z0-9_][a-z0-9._%+'-]*@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(data.email))return hostFeedback('請填寫完整的電子信箱。',true);
+ if(!/^[a-zA-Z0-9._-]{0,64}$/.test(data.line))return hostFeedback('請確認 LINE ID，或先留空。',true);
+ if(!data.consent||data.website)return;
+ sendingHost=true;hostSend.disabled=true;hostSend.textContent='送出中…';
+ try{
+  if(!localPreview){
+   const resp=await fetch(groupEndpoint('snowball_host'),{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:AbortSignal.timeout(25000)});
+   if(!resp.ok)throw Error();
+   const result=await resp.json();
+   if(result.ok!==true||result.api!=='snowball-host-v1')throw Error();
+  }
+  hostForm.reset();
+  hostFeedback(localPreview?'測試完成，未送出合作登記。':'已收到合作登記！我們會透過你留下的方式聯絡你。',false);
+ }catch{hostFeedback('無法確認是否送出，請用同一信箱重試，或來信 slowrichnotes@gmail.com。',true)}
+ finally{sendingHost=false;hostSend.disabled=false;hostSend.textContent='送出合作登記';if(!$('#host').open){hostForm.reset();hostResult.hidden=true}}
+};
+
 async function copy(text){
  try{await navigator.clipboard.writeText(text);$('#notice').textContent='已複製，可以貼給朋友了。'}
  catch{$('#notice').textContent='請長按複製 '+text}
