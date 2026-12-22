@@ -10,7 +10,6 @@ function show(id){
  const d=document.getElementById(id);
  d.showModal();d.scrollTop=0;
  if(id==='film'){video.currentTime=0;video.play().catch(()=>{})}
- if(id==='order')update(1);
  if(id==='wish'){clearWishFeedback();refreshWishes()}
  if(id==='sharing'){$('#notice').textContent=''}
 }
@@ -84,14 +83,6 @@ function expand(full){
 }
 $('#expand').onclick=()=>expand(!reader.classList.contains('full'));
 reader.onclose=()=>expand(false);
-const minus=$('#minus'),plus=$('#plus');
-let qty=1;
-function update(n){
- qty=Math.max(1,Math.min(15,n));minus.disabled=qty===1;plus.disabled=qty===15;
- $('#qty').value=qty;$('#cost').textContent='NT$'+(299*qty).toLocaleString('zh-TW');
- $('#amount').textContent='NT$'+(299*qty+38).toLocaleString('zh-TW');
-}
-minus.onclick=()=>update(qty-1);plus.onclick=()=>update(qty+1);
 const wishForm=$('#want'),method=$('#notifyMethod'),contact=$('#wishContact'),email=$('#wishEmail');
 const wishResult=$('#result'),wishButton=$('#want button[type=submit]');
 const offline=location.protocol==='file:', localPreview=offline||['localhost','127.0.0.1'].includes(location.hostname);
