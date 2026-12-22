@@ -9,6 +9,9 @@
 .shelf-title p,.book-lead p{font-size:18px}
 .stories .print-edition{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:8px 16px;min-height:44px;border:1px solid #dfc8a6;border-radius:24px;background:#fff2da;color:#8b391e;font-size:clamp(14px,3.8vw,16px);font-weight:700;line-height:1.5;text-decoration:none;text-wrap:balance}
 .stories .print-edition:hover{background:#f8e6c5;text-decoration:underline;text-underline-offset:4px}
+.shelf-title .print-edition{margin-top:20px;padding:10px clamp(14px,5vw,24px);min-height:46px;max-width:100%;border:0;background:#a83e1d;color:white;font-size:clamp(14px,4vw,16px)}
+.shelf-title .print-edition:is(:hover,:focus-visible){background:#823017;text-decoration:none}
+.shelf-title .print-edition:focus-visible{outline:3px solid var(--b);outline-offset:4px}
 .book-shelf,.read-together,.book-lead,.book-download{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
 .book-shelf{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(22px,3vw,36px)}
 .edition.atm{--wash:#dceee1;--mark:#197362;--tilt:-4deg}

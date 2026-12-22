@@ -78,36 +78,27 @@ a.card:hover {border-color:#94b5a0;box-shadow:0 6px 16px #132c5b17}
   .back-to-goal {display:block;text-align:center;padding:10px;margin-top:10px;background:#edf2e7;border-radius:12px;text-decoration:none;font-weight:700}
 }
 
-.journal-cover .home-books {
-  position:relative;
-  margin-top:24px;
-  max-width:398px;
-  padding:12px 8px 10px 130px;
-  border-radius:14px;
-  background:#eaf0df;
-  line-height:1.5;
+.snow-feature.w{max-width:1140px;margin-top:22px}
+.snow-feature .home-print{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(18px,3vw,40px);
+  padding:18px clamp(24px,4vw,54px);border:1px solid #c8dbd4;border-radius:18px;
+  background:linear-gradient(100deg,#e3f0ec 5%,#f2f7efeb 54%,#ecf5f23b),url(../family/storybooks/snowball/buy/winter.jpg) center 78%/cover;
+  color:var(--ink);text-decoration:none;line-height:1.5
 }
-.home-books a {display:block;width:fit-content}
-.journal-cover .home-books a:first-child {text-decoration:none}
-.journal-cover .home-books img {
-  position:absolute;
-  width:70px;
-  top:48%;
-  left:15px;
-  transform:translateY(-50%) rotate(-5deg);
-  box-shadow:1px 3px 7px #1e372f33;
-  border-radius:2px 5px 5px 2px;
-}
-.journal-cover .home-books small {font-size:13px}
-.journal-cover .home-books img+img{left:48px;top:54%;transform:translateY(-50%) rotate(6deg)}
-.home-books strong {display:block;font:700 20px/1.5 var(--book);color:var(--ink)}
-.home-books .home-print {font-weight:700;color:var(--rust)}
-.home-books a:not(:first-child) {font-size:15px;text-decoration:underline;text-underline-offset:3px;padding-block:3px}
-.home-books a:hover strong {text-decoration:underline}
-@media(max-width:395px),(min-width:760px) and (max-width:925px){
-  .journal-cover .home-books {padding-left:101px}
-  .journal-cover .home-books a:not(:first-child){font-size:13px}
-  .journal-cover .home-books img+img{left:33px}
-  .journal-cover .home-books img {left:8px;width:58px}
-  .home-books strong {font-size:18px}
+.home-print img{display:block;width:112px;height:auto;transform:rotate(-6deg);border-radius:2px 6px 6px 2px;box-shadow:0 3px #fffaf0,0 5px #bd9d72,0 11px 16px #173d3833}
+.snow-copy small{display:block;font-weight:700;font-size:14px;letter-spacing:.05em;color:#934020}
+.snow-copy strong{display:block;font:800 clamp(26px,3vw,34px)/1.4 var(--book);margin:3px 0}
+.snow-action{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:46px;padding:10px 22px;border-radius:32px;background:#a83e1d;color:white;font-weight:700}
+.home-print:hover .snow-action,.home-print:focus-visible .snow-action{background:#823017}
+.journal-cover .home-books{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:6px 12px;flex-wrap:wrap;font-size:14px;text-underline-offset:4px}
+.home-books a:first-child{font-weight:700}
+@media(max-width:759px){
+ .snow-feature.w{margin-top:14px}
+ .snow-feature .home-print{grid-template-columns:30% 1fr;padding:16px;gap:9px 16px;background-position:65% bottom}
+ .home-print img{grid-row:1/3;width:100%;max-width:114px;justify-self:center}
+ .snow-copy small{font-size:12px;letter-spacing:0}
+ .snow-copy strong{font-size:clamp(20px,5.6vw,26px);margin:4px 0 0}
+ .snow-copy>span{display:none}
+ .snow-action{justify-self:start;padding:8px 16px;font-size:14px;min-height:40px}
+ .journal-cover .home-books{margin-top:16px;font-size:13px;gap:4px 7px}
 }
