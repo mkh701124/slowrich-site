@@ -196,14 +196,25 @@ previewWish();
 const shopUrl=$('.shopLink').href;
 const readUrl='https://slowrichnotes.com/family/storybooks/snowball/';
 const closesAt=Date.parse($('#until').dateTime+'T00:00:00+08:00')+86400000;
+const groupEndpoint=action=>leadEndpoint+'?action='+action;
+const salesGoal=15;
+const extraLimit=15;
+// Muse 每小時核對賣貨便，累計已售 = 30 − 追加剩餘庫存（15–30 本）。同步更新時間與 HTML 的 book.js 版本。
+const MANUAL_SOLD=15;
+const MANUAL_CHECKED_AT='2026-12-23T13:27:36+08:00';
 function syncSale(){
- const ended=Date.now()>=closesAt;
- if(ended){
+ const now=Date.now(),stamp=Date.parse(MANUAL_CHECKED_AT);
+ const rest=salesGoal+extraLimit-MANUAL_SOLD;
+ const verified=Number.isInteger(rest)&&rest>=0&&rest<=extraLimit&&
+  stamp>=Date.parse('2026-12-23T00:00:00+08:00')&&stamp<=now+60000;
+ const closed=now>=closesAt?'已截止':verified&&rest===0?'已額滿':'';
+ $('#extraCount').textContent=closed?'追加'+closed:verified?'追加剩餘 '+rest+' 本':'首刷追加 15 本';
+ const checked=verified?new Date(stamp+8*3600000).toISOString().slice(5,16).replace('-','/').replace('T',' '):'';
+ $('#stockNote').textContent=checked?(now-stamp>90*60000?'上次核對 ':'更新於 ')+checked+' · 以賣場為準':'剩餘本數以賣貨便為準';
+ if(closed){
   all('.shopLink span').forEach(node=>node.textContent='查看賣場');
-  $('#stockNote').textContent='本團已截止';
-  $('#toGoal').textContent='';
-  $('#lastTitle').textContent='本次首刷團購已截止';
-  $('#shareCopy').textContent='《小雪球，滾呀滾！》首刷團購已截止，仍可免費閱讀完整繪本。';
+  $('#lastTitle').textContent='本次首刷團購'+closed;
+  $('#shareCopy').textContent='《小雪球，滾呀滾！》首刷團購'+closed+'，仍可免費閱讀完整繪本。';
   $('#poster').hidden=true;
  }
  const message=$('#shareCopy').textContent+'\n賣貨便 '+shopUrl+'\n免費閱讀 '+readUrl;
@@ -214,47 +225,7 @@ syncSale();
 window.addEventListener('pageshow',syncSale);
 document.addEventListener('visibilitychange',syncSale);
 if(Date.now()<closesAt)setTimeout(syncSale,Math.min(2147483647,closesAt-Date.now()+100));
-// Only the non-personal sales count comes from the hourly progress sheet.
-const salesGoal=15;
-const groupEndpoint=action=>leadEndpoint+'?action='+action;
-function progressView(record,now){
- if(!record||record.ok!==true||record.store!=='GM2612221616960'||record.goal!==salesGoal||
-    !Number.isInteger(record.sold)||record.sold<0||record.sold>salesGoal)return null;
- const stamp=Date.parse(record.checkedAt);
- if(!Number.isFinite(stamp)||stamp<Date.parse('2026-12-22T00:00:00+08:00')||stamp>now+60000)return null;
- const date=new Date(stamp+8*3600000).toISOString().slice(5,16).replace('-','/').replace('T',' ');
- const rest=salesGoal-record.sold,ended=now>=closesAt;
- return {sold:record.sold,
-  title:'已揪 '+record.sold+' / '+salesGoal+' 本',
-  text:ended?'本團已截止':rest?'揪團中':'已達成團目標',
-  note:(ended?'':(rest?'還差 '+rest+' 本就成團 · ':'已達成團目標 · '))+(now-stamp>90*60000?'上次核對 ':'更新於 ')+date+(ended?'':' · 以賣場為準')};
-}
-// 手動進度（2026-12-22）：進度表回傳的已售本數停在 0，跟賣場實際不符，改用手動數字優先。賣場剩餘庫存變動時由每小時排程更新 MANUAL_SOLD 與 MANUAL_CHECKED_AT。
-const MANUAL_SOLD=15;
-const MANUAL_CHECKED_AT='2026-12-23T12:32:00+08:00';
-const manualProgress=()=>({ok:true,store:'GM2612221616960',goal:salesGoal,sold:MANUAL_SOLD,checkedAt:MANUAL_CHECKED_AT});
-let progressLoading=false,lastProgress=null,lastAttempt=0;
-async function refreshSales(){
- if(progressLoading||document.hidden||Date.now()-lastAttempt<30000)return;
- progressLoading=true;lastAttempt=Date.now();
- const meter=$('#salesMeter');
- try{
-  lastProgress=manualProgress();
- }
- finally{
-  progressLoading=false;
-  const view=progressView(lastProgress,Date.now());
-  meter.hidden=!view;
-  if(view)meter.value=view.sold;
-  $('#soldCount').textContent=view?view.title:'已揪 15 / 15 本';
-  $('#toGoal').textContent=view?view.text:'已達成團目標';
-  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'已達成團目標 · 更新於 12/23 12:32 · 以賣場為準');
- }
-}
-refreshSales();
-document.addEventListener('visibilitychange',refreshSales);
-window.addEventListener('pageshow',refreshSales);
-setInterval(refreshSales,5*60*1000);
+setInterval(syncSale,5*60*1000);
 
 const hostForm=$('#hostForm'),hostResult=$('#hostResult'),hostSend=$('#hostForm button[type=submit]');
 if(localPreview)$('#hostNote').textContent='本機預覽，請用測試資料。資料不會送出或儲存。';
@@ -352,11 +323,11 @@ $('#poster').onclick=async()=>{
   c.save();c.translate(144,0);
   label('首刷團購 NT$299',1495,61,'#a64022');
   label('掃碼前往賣貨便',1572,42);
-  label('12/28 截止 · 滿 15 本提前結單',1641,32);
+  label('首刷追加 15 本 · 12/28 截止',1641,32);
   c.restore();
  }else{
   label('首刷團購 NT$299',1510,78,'#a64022');
- label('12/28 截止 · 滿 15 本提前結單',1618,40);
+ label('首刷追加 15 本 · 12/28 截止',1618,40);
  }
  label(shopUrl.replace('https://',''),1755,32);
  const a=document.createElement('a');a.href=canvas.toDataURL('image/jpeg',.94);a.download='snowball-myship.jpg';a.click()

@@ -452,3 +452,8 @@ video{max-width:89vw;max-height:88dvh}
 .gallerySec .gallery img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 3px 12px rgba(30,55,47,.14)}
 .gallerySec .gallery figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
 .gallerySec .hint{font-size:13px;color:var(--mut);margin-top:8px}
+
+.progress .extraIntro{font-size:14px;line-height:1.65;margin:12px 0 8px;color:var(--ink)}
+.progress .extraOffer{background:#f8edda;border-radius:10px;padding:9px 12px;color:var(--rust);gap:4px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.extraOffer strong{font-size:17px}
+.extraOffer span{font-size:14px;font-weight:700}
