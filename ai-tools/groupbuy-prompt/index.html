@@ -1,0 +1,207 @@
+<!doctype html><html lang="zh-Hant-TW"><head>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#174f40">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js');
+  });
+}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-THWY4LWZ07"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  (function(){
+    var path = location.pathname || '/';
+    if (path.length > 1 && path.charAt(path.length - 1) !== '/' && path.indexOf('.') === -1) path += '/';
+    if (path.slice(-11) === '/index.html') path = path.slice(0, -10) || '/';
+    var page_lang = path.indexOf('/en/') === 0 || path === '/en' ? 'en' : path.indexOf('/vi/') === 0 || path === '/vi' ? 'vi' : path.indexOf('/id/') === 0 || path === '/id' ? 'id' : 'zh-TW';
+    var content_group = 'other';
+    if (path === '/' || path === '/en/' || path === '/vi/' || path === '/id/') content_group = 'home';
+    else if (path.indexOf('/family/save-to-18/') === 0 || path === '/calculators/' || path.indexOf('/calculators/') === 0 || path === '/dividends/' || path.indexOf('/dividends/') === 0) content_group = 'calc';
+    else if (path === '/family/' || path.indexOf('/family/') === 0 || path.indexOf('/coloring/') === 0) content_group = 'family';
+    else if (path === '/terms/' || path === '/en/learn/taiwan-stock-market-glossary/' || path === '/vi/tu-dien/' || path === '/id/kamus/') content_group = 'glossary';
+    else if (path.indexOf('/terms/') === 0) content_group = 'terms';
+    else if (path.indexOf('/learn/') === 0 || path.indexOf('/en/learn/') === 0 || path.indexOf('/vi/learn/') === 0 || path.indexOf('/id/learn/') === 0) content_group = 'learn';
+    else if (path.indexOf('/notes/') === 0) content_group = 'notes';
+    else if (path.indexOf('/lead/') === 0) content_group = 'lead';
+    gtag('set', { page_lang: page_lang, content_group: content_group });
+  })();
+  gtag('config', 'G-THWY4LWZ07');
+</script>
+<script src="/assets/ga-events.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>團購頁提示詞｜學習加速工具區｜慢慢變有錢</title><meta name="description" content="有人說小雪球團購頁很像大公司做的，其實是一個人加一個 AI 做出來的。這份提示詞把設計、結構、互動、文案全部拆開，複製貼給你的 AI，就能做自己的團購頁。"><link rel="canonical" href="../../ai-tools/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="團購頁提示詞｜學習加速工具區｜慢慢變有錢"><meta property="og:description" content="有人說小雪球團購頁很像大公司做的，其實是一個人加一個 AI 做出來的。這份提示詞把設計、結構、互動、文案全部拆開，複製貼給你的 AI，就能做自己的團購頁。"><meta property="og:url" content="https://slowrichnotes.com/ai-tools/groupbuy-prompt/"><meta property="og:image" content="../../assets/journal-zh.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="../../assets/journal-zh.png">
+<meta name="theme-color" content="#245e4d"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/site.css?v=6-c3"><link rel="stylesheet" href="../guide.css?v=de78c05c4b28"><link rel="stylesheet" href="../../assets/interface.css?v=3"><link rel="stylesheet" href="../../assets/journal.css?v=1"><script defer src="../../assets/interface.js?v=1" data-path="ai-tools/groupbuy-prompt/"></script></head>
+<body data-area="ai-tools">
+<a class="skip-main" href="#ui-main">跳到內容</a><header class="top"><div class="w nav">
+ <a class="logo" href="../../">慢慢變有錢<span>。</span><small lang="en">Slow Rich Notes</small></a>
+ <div class="ui-actions"><button data-open="search" aria-label="全站搜尋"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></button><button data-open="saved" aria-label="我的收藏"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button></div>
+ <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="選單"><label class="navbtn" for="navtoggle" aria-hidden="true"><span></span></label>
+ <nav aria-label="主選單"><details><summary>學投資</summary><div><a href="../../learn/">新手入門</a><a href="../../notes/">投資筆記</a><a href="../../terms/">股票新手翻譯器</a></div></details>
+ <details><summary>理財工具</summary><div><a href="../../calculators/">試算工具</a><a href="../../#goal-calc">百萬目標試算</a><a href="../../family/save-to-18/">教育金試算</a></div></details>
+ <a href="../../dividends/">股息找價差</a><a href="../../family/">親子理財</a>
+ <details><summary>慢慢推薦</summary><div><a href="../../tools/">推薦課程</a><a href="../../ai-tools/" aria-current="page">學習加速工具區</a></div></details>
+ <a href="../../about/">關於慢慢</a><a href="../../lead/" class="cta">免費清單</a></nav></div>
+ <div id="read-progress"></div></header>
+ <nav class="ui-dock" aria-label="手機快捷列"><a href="../../"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>首頁</a><a href="../../learn/"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>學習</a><a href="../../calculators/"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14q1 0 1 2v16q0 2-2 2H6q-2 0-2-2V4Q4 2 5 2ZM8 7h8M8 12h1m3 0h1m3 0h1M8 17h1m3 0h1m3 0h1"/></svg>試算</a><a href="../../dividends/"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V4m0 16h18M7 15l5-6 3 3 6-8m-5 0h5v5"/></svg>找價差</a><button id="ui-more" aria-expanded="false"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>更多</button></nav>
+ <dialog id="library" aria-label="搜尋與個人書架"><div class="library-head"><button data-open="search">搜尋</button><button data-open="saved">收藏</button><button data-open="recent">最近看過</button><button id="lib-close" aria-label="關閉">×</button></div>
+ <input id="lib-input" type="search" placeholder="找文章、名詞或工具，例如 ETF" aria-label="搜尋全站內容">
+ <div id="lib-info" role="status"></div><div id="lib-list"></div><button id="clear-recent" hidden>清除閱讀紀錄</button></dialog>
+ <button id="ui-top" aria-label="回到頂部" hidden><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14l7-7 7 7M12 7v14M5 3h14"/></svg></button>
+<main id="ui-main"><section class="skill-store" aria-labelledby="store-title">
+  <div class="w">
+    <p><a href="../">← 回學習加速工具區</a></p>
+    <h1 id="store-title">團購頁提示詞</h1>
+    <p style="color:#57695e;font-size:17px;line-height:1.8;margin:10px 0 8px">有人說我們小雪球團購頁很像大公司做的。其實是一個人加一個 AI 做出來的。</p>
+    <p style="line-height:1.9">這份提示詞把那頁的設計、結構、互動、文案全部拆開，複製貼給你的 AI（ChatGPT、Claude、Codex 都可以），就能做自己的團購頁。成品頁第一團 15 本，15.5 小時賣完。<a href="../../family/storybooks/snowball/buy/">看看成品頁 →</a></p>
+    <figure class="skill-example" style="max-width:420px;margin:22px 0">
+      <a href="../../family/storybooks/snowball/buy/" aria-label="開啟小雪球團購頁成品">
+        <img src="../../family/storybooks/snowball/pages/p-01.jpg" width="420" height="420" alt="《小雪球，滾呀滾！》繪本封面" decoding="async">
+      </a>
+      <figcaption>成品頁：《小雪球，滾呀滾！》團購頁</figcaption>
+    </figure>
+
+    <h2 class="guide-heading">三步用法</h2>
+    <ol class="guide-steps" style="list-style:decimal;padding-left:1.4em;line-height:1.9">
+      <li>把下面整段提示詞複製，貼給你的 AI Agent。</li>
+      <li>先把 [括號裡的內容] 換成你自己的產品資訊，素材（封面圖、內頁圖、短片）先準備好再開始。</li>
+      <li>一次做一版，做完先在手機上看過，再改。</li>
+    </ol>
+
+    <h2 class="guide-heading">先準備的素材</h2>
+    <ul style="line-height:1.9">
+      <li>產品主圖 1 張（封面／實品照）、情境照 1 張、內頁或細節圖 3–10 張</li>
+      <li>25 秒左右的短片（可有可無，有的話轉化率更好）</li>
+      <li>價格、原價、團購門檻本數、收單截止日、取貨／付款方式、運費、退貨規則</li>
+      <li>賣場連結（賣貨便、蝦皮、LINE 都可以）</li>
+      <li>品牌色（沒有就直接用提示詞裡的配色）</li>
+    </ul>
+
+    <h2 class="guide-heading">這頁為什麼看起來像大公司做的</h2>
+    <ul style="line-height:1.9">
+      <li><strong>配色和字體全站一致</strong>，不是一頁一種風格（提示詞裡的色票直接抄走就能用）</li>
+      <li><strong>每一段只解決一個疑慮</strong>，順序是照買家的心理走的，不是照商家想講的排</li>
+      <li><strong>信任寫得很具體</strong>：發票、七日退貨、取貨再付款、瑕疵換貨運費我出，不是「品質保證」四個字帶過</li>
+      <li><strong>先試再買</strong>：34 頁整本攤開給你翻，翻完再決定，沒什麼好藏的</li>
+      <li><strong>CTA 出現三次</strong>（首屏、比較表後、結尾），手機上還多一個底部固定按鈕，隨時都能買</li>
+    </ul>
+
+    <div class="card skill-prompt">
+      <h3>完整提示詞</h3>
+      <p style="font-size:14px;color:#57695e">這份提示詞是從成品頁反推的。原始 Codex 提示詞沒有留存，我直接抓了站上 live 頁的原始碼，把設計、結構、互動、文案全部拆成規格，再寫回成提示詞。</p>
+      <pre id="groupbuy-prompt" style="white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #d4daca;border-radius:10px;padding:16px;font-size:14px;line-height:1.7;max-height:560px;overflow:auto">你是一位資深電商 landing page 設計師＋前端工程師。
+幫我做一個「團購銷售頁」，單一 HTML + 一個 CSS + 一個 JS，
+靜態頁面，不用後端框架、不接資料庫，手機優先。
+
+【產品資訊】
+- 產品名稱：[例如：《小雪球，滾呀滾！》實體書]
+- 一句話定位：[例如：給 3–5 歲的原創理財繪本，教孩子「錢會長大」]
+- 目標讀者：[例如：想教孩子存錢、卻不知道怎麼開口的爸媽]
+- 團購價：[NT$299]，原價：[NT$380]，優惠標籤：[首刷限定價]
+- 成團門檻：[15 本]，收單截止：[12/28]，額滿提前結單
+- 付款取貨：[7-ELEVEN 取貨付款，到店再付錢，不用先付款]
+- 運費：[NT$38，取貨時一併付]
+- 出貨時間：[成團後 10–14 個工作天]
+- 賣場連結：[賣貨便連結]
+- 附贈：[首刷贈存錢挑戰表一張]
+- 品牌名稱：[慢慢變有錢 Slow Rich Notes]
+- 固定台詞（一定要出現在首屏）：[現代人的理財觀念其實都不錯，但觀念轉化成孩子懂的語言，又是另外一個挑戰。]
+
+【設計系統】（照抄，不要自己發明配色）
+- 紙面底色 #fcf9ef、墨綠文字 #193f35、主綠 #145440、鏽紅強調 #a64022、次要文字 #57695e、分隔線 #d4daca、暖白卡片 #fffdf6
+- 標題用宋體（Songti TC / Noto Serif TC / Georgia），900 粗，h1 41–56px、h2 27–36px；內文用系統黑體，16px、行高 1.8
+- 眉題／小標用鏽紅，14px、粗體、字距 .09em，左右各一條 27px 金色細線
+- 按鈕全部膠囊圓角 30px、最小高度 54px；主按鈕深綠底白字，次按鈕綠框透明底；按下去縮放 .98
+- 卡片白底、1px #dfd9c8 邊框、圓角 24px
+- 禁止：全屏宣傳圖、亮黃按鈕、藍紫漸層、玻璃效果、厚重陰影
+
+【首屏 Hero】
+- 左邊是產品圖：書封面用 3D 微傾斜（perspective 1150px、rotateY 6deg、rotateZ -6deg），
+  多層 box-shadow 做出書頁厚度，書脊處一條淡淡漸層；旁邊浮兩片小雪花／星星裝飾，
+  下方一排縮圖（封面、情境照、內頁、短片縮圖），可以左右切換，點封面可放大
+- 右邊是文案，順序固定：眉題（系列編號＋適用年齡）→ 大標題 → 痛點句（固定台詞，
+  關鍵句加淡黃底線標示）→ 一句話解法（綠色粗體）→ 價格列（大字團購價＋刪除線原價＋優惠標籤）
+  → 取貨付款方式 → 成團進度條（截止日＋額滿提前結單，進度用 &lt;progress&gt;，綠色填充）
+  → 附贈說明列 → 兩個行動按鈕（主：我要跟團，連賣場新分頁開；次：免費試讀）
+  → 團爸／團媽合作入口 → 一行小字（前往賣場下單 · 到店取貨再付款）
+- 手機版：文案置中放最上面，圖片在下；首屏按鈕隱藏，改用底部固定 Dock（團爸／團媽｜免費試讀｜我要跟團）
+
+【頁面段落順序】（每一組解決一個疑慮，不要調換）
+1. 適合對象：4 張卡片，兩欄排列，每張一個圓形單字徽章（孩／爸／嬤／禮）＋標題＋一句話
+2. 產品故事：左右分欄，文字在左、跨頁圖在右，圖上有播放鍵，點開 25 秒短片對話框
+3. 三個亮點試讀：三欄，每欄一組跨頁圖＋一個概念詞（累積／複利／耐心）＋一個問孩子的問題＋一句給爸媽的提示
+4. 整本試閱：橫向滑動相簿，全部內頁都放上去，每張標頁碼，提示「左右滑動翻頁」
+5. 跟團有什麼好處：6 項，單字徽章開頭（玩／省／限／首／伴／惠），每項標題＋一句話
+6. 創作手記：情境照＋一段「為什麼做這本書」，中間放一句置中引言，上下各一條金色細線，文末放作者簽名
+7. 社群／會員區：贈品圖＋會員價說明＋三個加入理由＋「今晚可以怎麼讀」可展開問答＋三步驟加入卡片（找訂單編號→寄申請信→點邀請連結，申請信 mailto 已寫好主旨內文）
+8. 比較表：三欄（一起讀／電子版／實體版），最後一欄綠底白字標頭、整欄淺綠底
+9. 跟團須知：4 個步驟，綠色數字圓圈＋虛線連接（選本數→成團狀態→印製寄出→到店付款）
+10. 常見問題：10 題 &lt;details&gt; 手風琴，＋／－切換，問題要覆蓋：跟免費版差在哪、發票、退貨、瑕疵、一次買兩本、已額滿為什麼還能買、何時拿到
+11. 結尾 CTA：大標題＋價格＋兩個行動按鈕＋「許願下一團」入口（顯示目前許願人數）
+12. 頁尾：深綠底，品牌名＋一句話＋連結（回主站／聯絡／隱私權）
+
+【互動功能】
+- 全書試讀對話框：左右滑動＋上一頁／下一頁＋頁碼滑桿＋全螢幕，手機可手勢滑動
+- 許願下一團對話框：信箱必填＋通知方式（信箱／LINE／簡訊）＋版本單選（平裝／精裝／都可以，附暫定價）＋本數＋同意勾選；同一信箱只計 1 人；許願不等於下單
+- 團爸／團媽合作登記對話框：姓名、信箱、LINE ID、預計揪幾本、同意勾選；送出後寫入 Google 試算表；要放 honeypot 隱藏欄位防機器人
+- 分享對話框：複製揪團文案、複製賣場連結、分享到 LINE、Canvas 自動生成 1080×1920 限動圖（含 QR Code、價格、截止日）
+- 成團進度：不要接即時 API。用一個手動常數（已售本數＋最後核對時間），每小時人工核對賣場庫存後改數字；頁面載入和切回分頁時重新整理
+- 許願人數：從 API 抓，失敗就顯示預設文字，不要讓整頁壞掉
+- GA4 事件：每個按鈕（跟團、試讀、分享、許願、合作登記）都要埋事件
+
+【文案原則】
+- 每一段只回答一個問題：這是什麼 → 適合誰 → 好在哪 → 為什麼現在買 → 怎麼買 → 買了有問題怎麼辦
+- 價格旁邊永遠要寫「省多少」和「為什麼現在買」（首刷限定、額滿提前結單）
+- 不要寫空泛形容詞（例如「最棒的」「超值」），寫具體事實：幾頁、幾公分、幾天出貨、運費多少
+- 痛點句用讀者的話寫，不要用商家的話寫
+- 信任訊息要具體：開發票、七日退貨、取貨再付款、瑕疵換貨運費我們出
+
+【技術要求】
+- 靜態三個檔案：index.html、book.css、book.js；圖片用語義化檔名；首屏圖片優先載入，其他 lazy
+- SEO：title、description、canonical、OG（標題／描述／封面圖）、Product + FAQPage 結構化資料
+- 無障礙：按鈕都要有 aria-label、對話框正確開關、鍵盤可以操作、支援減少動態偏好
+- 手機版斷點 820px、370px；底部 Dock 要留 safe-area；頁尾留出 Dock 高度
+- 圖片都要有 alt，裝飾圖 alt 留空
+
+【禁止】
+- 不要用任何前端框架、不要接購物車系統、不要讓使用者在頁面上付錢（付款一律去賣場）
+- 不要自己編數字：價格、頁數、本數、日期全部用我給的；不確定的寫「以賣場為準」</pre>
+      <div class="skill-actions">
+        <button class="btn b" type="button" id="copy-groupbuy-prompt">複製提示詞</button>
+        <a href="prompt.md" download>下載提示詞 .md</a>
+        <span id="groupbuy-copy-status" role="status"></span>
+      </div>
+    </div>
+
+    <h2 class="guide-heading">常見問題</h2>
+    <details class="card"><summary>一定要賣書才能用嗎？</summary><p>不用。提示詞裡的產品資訊全部留空給你填，繪本、課程、食品團購、手作課都可以用。</p></details>
+    <details class="card"><summary>不會寫程式能用嗎？</summary><p>可以。把提示詞貼給 AI，它會直接生出一個靜態網頁，你只要把檔案放上 GitHub Pages 或任何靜態空間就好。</p></details>
+    <details class="card"><summary>這是 Codex 當初的原話嗎？</summary><p>不是。原始提示詞沒有留存，這份是從成品頁原始碼反推的規格，照著做可以做出同級的頁面。</p></details>
+    <details class="card"><summary>要錢嗎？</summary><p>不用，免費拿去用。做出來覺得好用，回來跟我說一聲就好。</p></details>
+  </div>
+</section>
+<script>
+  const gbCopyButton = document.getElementById('copy-groupbuy-prompt');
+  const gbPrompt = document.getElementById('groupbuy-prompt');
+  const gbCopyStatus = document.getElementById('groupbuy-copy-status');
+  if (gbCopyButton && navigator.clipboard?.writeText) {
+    gbCopyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(gbPrompt.textContent);
+        gbCopyStatus.textContent = '已複製';
+      } catch {
+        gbCopyStatus.textContent = '複製失敗，請手動選取。';
+      }
+    });
+  }
+</script>
+</main>
+<footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="../../privacy/">隱私權政策</a>・<a href="../../disclaimer/">免責聲明</a>・<a href="../../family/">親子理財</a>・<a href="../../calculators/">試算工具</a>・<a href="../../tools/">慢慢推薦</a>・<a href="../../about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>
