@@ -230,8 +230,8 @@ function progressView(record,now){
   note:(ended?'':(rest?'還差 '+rest+' 本就成團 · ':'已達成團目標 · '))+(now-stamp>90*60000?'上次核對 ':'更新於 ')+date+(ended?'':' · 以賣場為準')};
 }
 // 手動進度（2026-12-22）：進度表回傳的已售本數停在 0，跟賣場實際不符，改用手動數字優先。賣場剩餘庫存變動時由每小時排程更新 MANUAL_SOLD 與 MANUAL_CHECKED_AT。
-const MANUAL_SOLD=9;
-const MANUAL_CHECKED_AT='2026-12-23T09:32:00+08:00';
+const MANUAL_SOLD=12;
+const MANUAL_CHECKED_AT='2026-12-23T10:32:00+08:00';
 const manualProgress=()=>({ok:true,store:'GM2612221616960',goal:salesGoal,sold:MANUAL_SOLD,checkedAt:MANUAL_CHECKED_AT});
 let progressLoading=false,lastProgress=null,lastAttempt=0;
 async function refreshSales(){
@@ -246,9 +246,9 @@ async function refreshSales(){
   const view=progressView(lastProgress,Date.now());
   meter.hidden=!view;
   if(view)meter.value=view.sold;
-  $('#soldCount').textContent=view?view.title:'已揪 9 / 15 本';
+  $('#soldCount').textContent=view?view.title:'已揪 12 / 15 本';
   $('#toGoal').textContent=view?view.text:'揪團中';
-  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'還差 6 本就成團 · 更新於 12/23 09:32 · 以賣場為準');
+  $('#stockNote').textContent=view?view.note:(Date.now()>=closesAt?'本團已截止':'還差 3 本就成團 · 更新於 12/23 10:32 · 以賣場為準');
  }
 }
 refreshSales();
