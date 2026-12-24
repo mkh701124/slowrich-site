@@ -1,5 +1,38 @@
 // Keep page text in reading order, including the cover and endpapers.
+// 第 05 本／儲蓄目標與延遲滿足（企劃中）
+// 兒童儲蓄目標、延遲滿足 繪本、存錢目標 學習單、壓歲錢存起來怎麼教
+// 把紅包或零用錢放進「藍色口袋」後，要等多久才能實現大願望？陪孩子畫出儲蓄進度條，學會等一等。
 const books = [
+  {
+    id:'three-pockets', no:'04', name:'慢慢的三個口袋', topic:'零用錢與金錢分配', pdf:'pockets', maxAge:6,
+    title:'《慢慢的三個口袋》零用錢與紅包怎麼分？兒童理財繪本與免費學習單 PDF',
+    intro:'叮噹！慢慢走一步，口袋就響一聲。三枚金幣擠在一起，一枚想買風車，一枚想存起來買腳踏車，還有一枚惦記著小兔子的生日。噓，聽聽看，誰又搶著說話了？',
+    summary:'慢慢有了三枚亮晶晶的金幣，可是她只有一個口袋，金幣每天都在吵架！黃色口袋、藍色口袋、紅色口袋，她決定替三枚金幣各做一個家。原來每一枚金幣，都可以有自己的任務。',
+    lesson:'小孩零用錢、壓歲錢怎麼教？用黃藍紅三個口袋，陪孩子學會花費、儲蓄與分享',
+    together:'讀這本兒童理財繪本時，和孩子一起幫金幣分出「今天用、留給以後、和別人分享」三個家。不管是平時的零用錢分配，還是過年拿到紅包壓歲錢，都能直接套用書末的「三口袋貼紙標籤」和「紅包／零用錢分配學習單」，只要準備三個信封或罐子就能開始玩。',
+    description:'陪 3–6 歲孩子讀《慢慢的三個口袋》，用風車、腳踏車和一朵花聊花費、儲蓄與分享。全書 34 頁可免費線上共讀，另有手機單頁版、親子跨頁版 PDF、口袋貼紙標籤與紅包／零用錢分配學習單。',
+    guide:{
+      title:'第一次給零用錢，陪孩子想想這筆錢可以做什麼',
+      opening:'讀《慢慢的三個口袋》時，先讓孩子幫三枚金幣配音。一枚急著出門，一枚想再等等，還有一枚想送朋友禮物。問問孩子，哪一枚的心情跟你最像？',
+      picture:26,alt:'慢慢鼓起腮幫子，幫小兔子把風車吹得轉呀轉。',caption:'「我來當風呀！」一支風車，兩個人也能一起玩。',
+      parts:[
+        [19,'黃、藍、紅，哪個口袋是你的？','請孩子找找太陽、月亮和愛心。太陽口袋裝今天想用的錢，月亮口袋留給以後的願望，愛心口袋留給想分享的人。','把一枚紙金幣放在孩子手心，問他「如果這枚金幣會說話，它想去哪裡？」讓他指給你看。'],
+        [24,'只有一支風車，兩個人怎麼玩？','先別急著翻頁。慢慢想再買一支風車，可是明天要送小兔子的花怎麼辦？請孩子替她想個辦法。','翻到下一個跨頁，一個人拿風車，一個人當風。換你們試試看，輪流吹一口氣，看看誰能讓風車轉得久一點。'],
+        [32,'收到紅包，先畫一個願望','準備三個信封，貼上書末的口袋標籤。請孩子在學習單上畫出想做的事，再用紙金幣試著分配壓歲錢或零用錢。','如果孩子把三枚都放進黃口袋，可以問「明天還想做什麼呢？」讓他自己決定要不要挪一枚。口袋可以留空，想法也可以改。']
+      ],
+      related:['family/storybooks/three-pockets/#download','下載口袋標籤和紅包分配學習單']
+    },
+    lead:'如果你也有三枚金幣呢？',hint:'挑一題聊聊，也可以請孩子畫給你看。',
+    questions:['今天可以用一枚金幣，你會拿它做什麼？','慢慢想存錢買腳踏車。你的藍口袋裡，藏著什麼願望？','如果好朋友明天過生日，你想跟他分享什麼？'],
+    marks:[[13,'找找金幣'],[19,'三個口袋'],[25,'一起玩風車']],
+    extras:[[30,'共讀指南'],[31,'口袋標籤'],[32,'分配學習單']],
+    game:'第四枚金幣，想住哪裡？',play:'請孩子用手指碰一碰金幣，帶它走到喜歡的口袋。換大人選一次，說說看，你們選的是同一個家嗎？',
+    faq:[
+      ['三個口袋一定要放一樣多的錢嗎？','不用。慢慢把三枚金幣分開放，因為她剛好有三個願望。孩子也可以把兩枚留給同一個願望，或讓一個口袋先空著。'],
+      ['只想印口袋標籤和學習單，要下載哪一份？','選「親子列印包」就好。第一頁是三個口袋的標籤和紙金幣，第二頁是紅包／零用錢分配學習單。請大人幫忙剪下標籤，貼在信封或罐子上。']
+    ],
+    end:'小恐龍和金幣在藍口袋裡睡著了，想要怪輕輕替牠們蓋好被子。'
+  },
   {
     id:'atm', no:'03', name:'提款機，給我一百萬！', topic:'工作與收入', pdf:'atm', maxAge:6,
     title:'《提款機，給我一百萬！》錢從哪裡來？兒童理財繪本｜線上閱讀與 PDF',
@@ -63,7 +96,7 @@ const books = [
     end:'小黃和小藍趴在蠟筆上睡著了。'
   },
   {
-    id:'snowball', no:'01', name:'小雪球，滾呀滾！', topic:'累積與複利', pdf:'snowball',
+    id:'snowball', next:'atm', no:'01', name:'小雪球，滾呀滾！', topic:'累積與複利', pdf:'snowball',
     title:'《小雪球，滾呀滾！》給孩子的複利繪本｜免費線上閱讀與 PDF',
     intro:'噗！紅毛帽一戴，小雪球怎麼不見了？跟慢慢一起找一條長長的雪坡，看看小雪球要滾幾圈，才能露出笑臉。',
     summary:'慢慢把紅毛帽送給小雪球，帽沿卻把它整張臉都遮住了。小雪球想長大一點，好看見慢慢的笑臉。可是第一圈才滾完，雪就全飛走了！換到黏黏的雪地上，這次會有什麼不一樣？',
@@ -106,10 +139,12 @@ const label=b=>`<div class="rubric">第 ${b.no} 本　／　${b.topic}</div>`;
 const series='慢慢的理財繪本';
 const age=b=>'3–'+(b.maxAge||5)+' 歲';
 const common=b=>[
-  ['幾歲可以開始親子共讀？',(b?'這本故事適合 '+age(b)+' 親子共讀。':'前兩本適合 3–5 歲，第三本《提款機，給我一百萬！》適合 3–6 歲。')+'先讓孩子看圖、模仿聲音，再用故事裡的情境聊聊錢，不必先認字或會算數。'],
+  ['幾歲可以開始親子共讀？',(b?'這本故事適合 '+age(b)+' 親子共讀。':'前兩本適合 3–5 歲，第三本《提款機，給我一百萬！》和第四本《慢慢的三個口袋》適合 3–6 歲。')+'先讓孩子看圖、模仿聲音，再用故事裡的情境聊聊錢，不必先認字或會算數。'],
   ['可以免費下載完整繪本 PDF 嗎？','可以。每本都有手機單頁版和親子跨頁版，直接下載就能離線閱讀，不用註冊或填寫信箱。']
 ];
-const shelfFaq=[...common(),['第一次讀，該從哪本開始？','孩子好奇錢從哪裡來，可以先跟著阿提逛一圈。孩子逛街時常說「我好想要」，就從想要怪開始。對「一點點怎麼變多」好奇，可以先讀小雪球。']];
+const shelfFaq=[...common(),['第一次讀，該從哪本開始？','孩子好奇錢從哪裡來，可以先跟著阿提逛一圈。孩子逛街時常說「我好想要」，就從想要怪開始。對「一點點怎麼變多」好奇，可以先讀小雪球。想開始練習給零用錢，或準備教孩子怎麼分配過年紅包，可以先讀《慢慢的三個口袋》。'],
+  ['過年紅包、壓歲錢也可以用這三個口袋來教嗎？','可以！《慢慢的三個口袋》雖然以日常金幣為故事起點，但背後的「花費、儲蓄、分享」三罐子理財法，非常適合用在 3–6 歲孩子的壓歲錢管理。家長可以下載書末的「紅包分配學習單」，陪孩子一起決定紅包要放進哪個口袋，不必一開始就規定平均分配，重點是讓孩子感覺「每一枚金幣都有自己的任務」。']
+];
 const faqBlock=items=>`<section class="book-faq"><h2>家長常問的問題</h2>${items.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
 const crumbs=b=>`<nav class="story-crumb" aria-label="所在位置"><a href="{R}family/">親子理財</a>　/　${b?`<a href="{R}${library}">原創繪本圖書館</a>　/　第 ${b.no} 本`:'原創繪本圖書館'}</nav>`;
 function reader(b){
@@ -117,7 +152,7 @@ function reader(b){
   if(text.length!==34)throw Error('Missing pages for '+b.id);
   text[0]='封面　'+b.name;
   text[32]=b.end;
-  const chapters=[[1,'封面'],[5,'故事開始'],...b.marks,[29,'動手玩'],[31,'共讀指南'],[34,'封底']];
+  const chapters=[[1,'封面'],[5,'故事開始'],...b.marks,[29,'動手玩'],...(b.extras||[[31,'共讀指南']]),[34,'封底']];
   return `<section class="read-zone" id="read" aria-label="線上閱讀">
     <noscript>請開啟 JavaScript 使用翻頁功能，或直接<a href="#download">下載完整 PDF</a>。</noscript>
     <div class="book-player" tabindex="0" data-book="${b.id}" role="group" aria-label="《${b.name}》翻頁閱讀">
@@ -140,22 +175,28 @@ function reader(b){
 }
 function downloads(b){
   const pdf=b.id==='snowball'?'{R}family/money-picture-books/snowball/snowball':b.pdf;
+  const files=[['pages','手機單頁版'],['story','親子跨頁版']];
+  const printable=b.id==='three-pockets';
+  if(printable)files.push(['print','親子列印包']);
   return `<section class="book-download" id="download">
-    <div><h2>把故事帶回家</h2><p>免費下載完整 PDF，離線也能讀。每份約 15 MB。</p></div>
-    <div class="book-actions">${[['pages','手機單頁版'],['story','親子跨頁版']].map(([k,t])=>`<a class="book-button" href="${pdf}-${k}.pdf" download="${b.name}-${t}.pdf">${t} ↓</a>`).join('')}</div>
+    <div><h2>把故事帶回家</h2><p>免費下載完整 PDF，離線也能讀。${printable?'繪本每份約 10 MB。親子列印包另附兩頁 A4，含口袋標籤、紙金幣和紅包／零用錢分配學習單。':'每份約 15 MB。'}</p></div>
+    <div class="book-actions">${files.map(([k,t])=>`<a class="book-button" href="${pdf}-${k}.pdf" download="${b.name}-${t}.pdf">${t} ↓</a>`).join('')}</div>
   </section>`
 }
 const printLink=label=>`<a class="print-edition" href="{R}${library}snowball/buy/">${label} →</a>`;
 function indexBody(){
   return `<div class="stories w">${crumbs()}
     <div class="shelf-title"><div class="rubric">${series}　／　3–6 歲親子共讀</div>
-    <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？三本原創理財故事書都能線上共讀，也能下載 PDF。</p>
-    ${printLink('《小雪球，滾呀滾！》實體書團購')}</div>
+    <h1>理財繪本圖書館</h1><p>今晚，想聽哪個故事？四本原創理財故事書都能線上共讀，也能免費下載 PDF。</p>
+    <div class="shelf-links">${printLink('《小雪球，滾呀滾！》實體書團購')}
+      <a class="new-story" href="{R}${pathFor(shelfBooks.at(-1))}">新書《${shelfBooks.at(-1).name}》線上讀 →</a>
+    </div></div>
+    <h2 class="shelf-heading">慢慢的原創理財繪本</h2>
     <div class="book-shelf">${shelfBooks.map(b=>panel(b,`<a class="book-choice" href="{R}${pathFor(b)}">
       <div class="book-art">${cover(b)}</div>
-      ${label(b)}<h2>${b.name}</h2>
+      ${label(b)}<h3>${b.name}</h3>
       <p>${b.summary}</p>
-      <h3>${b.lesson}</h3><p>${b.together}</p>
+      <h4>${b.lesson}</h4><p>${b.together}</p>
       <span>線上讀《${b.name}》 →</span></a>`)).join('')}</div>
     <div class="story-more"><a href="{R}family/money-picture-books/">按年齡挑書，看看另外 6 本兒童理財繪本推薦 →</a></div>
     ${faqBlock(shelfFaq)}
@@ -179,7 +220,7 @@ function guideBody({guide:g}){
   </article>`;
 }
 function detailBody(b){
-  const other=books[(books.indexOf(b)+1)%books.length];
+  const other=b.next?books.find(v=>v.id===b.next):books[(books.indexOf(b)+1)%books.length];
   return `<div class="stories w">${crumbs(b)}
     ${panel(b,`<div class="book-lead">
       <div class="book-art">${cover(b)}</div>
@@ -216,10 +257,10 @@ module.exports=function({page,out,SITE_URL}){
       {'@type':'BreadcrumbList',itemListElement:trail.map(([path,name],i)=>({'@type':'ListItem',position:i+1,item:url(path),name}))},
       {'@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
     ]};
-    out.push(page({p,title:b?b.title:'理財繪本圖書館｜3–6 歲兒童理財故事書 PDF',
-      desc:b?b.description:'適合 3–6 歲親子共讀的兒童理財繪本。《提款機，給我一百萬！》帶孩子找出錢從哪裡來，《可是，我好想要！》陪孩子分辨想要與需要，《小雪球，滾呀滾！》用雪花說明累積與複利。可線上閱讀、下載 PDF，書末附親子遊戲。',
+    out.push(page({p,title:b?b.title:'兒童理財繪本圖書館｜3–6 歲零用錢與金錢教育・免費 PDF',
+      desc:b?b.description:'適合 3–6 歲親子共讀的原創兒童理財繪本，從存錢、想要與需要、錢從哪裡來，到零用錢分配與紅包壓歲錢管理。提供線上閱讀、免費 PDF 下載及親子遊戲，陪孩子從故事中認識金錢。',
       image:'/'+pathFor(b||libraryShare)+'pages/p-01.jpg',noCta:true,cssVer:'12',jsonLd,
-      extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=${b?5:6}">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
+      extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=${!b||b.id==='three-pockets'?7:5}">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
       body:b?detailBody(b):indexBody()}));
   }
 };

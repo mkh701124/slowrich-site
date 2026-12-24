@@ -76,12 +76,13 @@ function addFamily(ctx) {
   <div class="books">
     <a href="{R}family/storybooks/snowball/"><img src="{R}family/money-picture-books/snowball/cover.jpg" width="680" height="680" alt="小雪球，滾呀滾！"></a>
     <a href="{R}family/storybooks/i-want-it/"><img src="{R}family/storybooks/i-want-it/pages/p-01.jpg" width="960" height="960" alt="可是，我好想要！"></a>
-    <a href="{R}family/storybooks/atm/"><img src="{R}family/storybooks/atm/pages/p-01.jpg" width="960" height="960" alt="提款機，給我一百萬！"><b>新書</b></a>
+    <a href="{R}family/storybooks/atm/"><img src="{R}family/storybooks/atm/pages/p-01.jpg" width="960" height="960" alt="提款機，給我一百萬！"></a>
+    <a href="{R}family/storybooks/three-pockets/"><img src="{R}family/storybooks/three-pockets/pages/p-01.jpg" width="960" height="960" alt="慢慢的三個口袋"><b>新書</b></a>
   </div>
   <div>
     <small>親子共讀　／　3–6 歲</small>
     <h2 id="reading-title"><a href="{R}family/storybooks/">慢慢的理財繪本館</a></h2>
-    <p>跟著阿提找找錢從哪裡來，和想要怪練習做選擇，再陪小雪球一點一點長大。三本都能線上讀，也能下載 PDF。</p>
+    <p>陪小雪球長大，和想要怪做選擇，跟阿提找找錢從哪裡來，再幫慢慢把零用錢分進三個口袋。四本都能線上讀，也能免費下載 PDF。</p>
     <div class="destinations">
       <a class="collection" href="{R}family/storybooks/">打開繪本館 →</a>
       <a href="{R}family/storybooks/snowball/buy/">《小雪球》實體書團購 →</a>

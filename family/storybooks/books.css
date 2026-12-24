@@ -13,11 +13,16 @@
 .shelf-title .print-edition:is(:hover,:focus-visible){background:#823017;text-decoration:none}
 .shelf-title .print-edition:focus-visible{outline:3px solid var(--b);outline-offset:4px}
 .book-shelf,.read-together,.book-lead,.book-download{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
-.book-shelf{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(22px,3vw,36px)}
+.book-shelf{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:clamp(22px,3vw,36px)}
+.shelf-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.shelf-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 24px;margin-top:18px}
+.shelf-links .print-edition{margin-top:0}
+.new-story{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;font-size:clamp(14px,4vw,16px)}
+.edition.three-pockets{--wash:#f5e1d8;--mark:#b44731;--tilt:3deg}
 .edition.atm{--wash:#dceee1;--mark:#197362;--tilt:-4deg}
 .book-shelf .i-want-it{--tilt:4deg}
 .book-shelf .snowball{--tilt:-3deg}
-.book-shelf h2{font-size:clamp(21px,2.4vw,26px)}
+.book-shelf h3{font:700 clamp(21px,2.4vw,26px)/1.45 var(--book);margin:6px 0 12px;color:var(--ink);text-wrap:pretty}
 .edition{--wash:#fae9d0;--mark:#b44731;--tilt:-5deg}
 .edition.snowball{--wash:#e0eded;--mark:#427584;--tilt:5deg}
 .book-art{position:relative;isolation:isolate;display:grid;place-items:center;min-height:0;padding:32px 0 38px}
@@ -26,13 +31,13 @@
 .book-art:after{content:"";position:absolute;right:11%;top:17%;height:24px;width:24px;background:var(--mark);clip-path:polygon(45% 0,60% 38%,100% 52%,60% 63%,48% 100%,37% 65%,0 50%,36% 38%);box-shadow:none}
 .snowball .book-art:after{left:10%}
 .book-choice{display:flex;flex-direction:column;height:100%;text-decoration:none}
-.book-choice h3{font:700 18px/1.55 var(--book);color:var(--b);margin:18px 0 6px;text-wrap:balance}
+.book-choice h4{font:700 18px/1.55 var(--book);color:var(--b);margin:18px 0 6px;text-wrap:balance}
 .book-choice p:last-of-type{margin-bottom:auto}
 .shelf-title p{text-wrap:balance}
 .book-choice .rubric{margin-top:17px}
 .book-choice p{max-width:28em}
 .book-choice span,.book-game a,.story-more a{display:inline-block;font-weight:700;margin-top:13px;text-underline-offset:5px}
-.book-choice:hover h2,.book-choice span{text-decoration:underline;text-underline-offset:6px}
+.book-choice:hover h3,.book-choice span{text-decoration:underline;text-underline-offset:6px}
 .story-more{text-align:center;background:#eaf0df;border-radius:12px;padding:18px;margin-top:34px}
 .story-more a{margin:0}
 .book-lead{grid-template-columns:1.2fr 1fr;padding:18px 0 42px}
@@ -111,7 +116,7 @@ html:has(.cinema[open]){overflow:hidden}
  .book-choice .book-art{padding:15px 0 26px}
  .book-choice img{width:min(55%,210px)}
  .book-choice .rubric{margin-top:10px}
- .book-choice h2{margin-bottom:5px}
+ .book-choice h3{margin-bottom:5px}
  .book-lead{display:flex;flex-direction:column;padding:0 0 24px;gap:14px}
  .book-lead .book-art{width:100%;padding:16px 0 24px}
  .book-lead img{width:min(52%,195px)}
@@ -166,6 +171,6 @@ body:has(.book-player) #ui-top{display:none}
 }
 
 @media(max-width:640px){
- .book-shelf h2{font-size:clamp(22px,6.3vw,26px)}
+ .book-shelf h3{font-size:clamp(22px,6.3vw,26px)}
  .atm .book-lead h1{font-size:clamp(25px,8vw,36px)}
 }
