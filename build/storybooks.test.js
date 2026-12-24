@@ -34,8 +34,13 @@ for(const id of ['',...titles]){
     assert.deepEqual(links,shelfOrder);
     assert.deepEqual(items.map(i=>i.item.url),shelfOrder);
     assert.deepEqual(items.map(i=>i.item.audience.suggestedMaxAge),[5,5,6]);
+    const share=site+'/'+base+'snowball/pages/p-01.jpg';
+    assert(html.includes('property="og:image" content="'+share+'"'));
+    assert(html.includes('name="twitter:image" content="'+share+'"'));
     continue;
   }
+  assert(html.includes('property="og:image" content="'+url+'pages/p-01.jpg"'));
+  assert(html.includes('name="twitter:image" content="'+url+'pages/p-01.jpg"'));
   const next=html.match(/class="next-story" href="([^"]+)"/)[1];
   assert.equal(new URL(next,url).href,site+'/'+base+titles[(titles.indexOf(id)+1)%titles.length]);
   const book=graph.find(x=>x['@type']==='Book');
