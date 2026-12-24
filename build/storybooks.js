@@ -97,6 +97,7 @@ const books = [
 ];
 const shelfBooks = [...books].sort((a,b)=>Number(a.no)-Number(b.no));
 const library='family/storybooks/';
+const libraryShare=books.find(b=>b.id==='snowball');
 const pathFor=b=>library+b.id+'/';
 const src=b=>'{R}'+pathFor(b)+'pages/p-01.jpg';
 const cover=b=>`<img src="${src(b)}" width="960" height="960" alt="《${b.name}》封面">`;
@@ -217,7 +218,7 @@ module.exports=function({page,out,SITE_URL}){
     ]};
     out.push(page({p,title:b?b.title:'理財繪本圖書館｜3–6 歲兒童理財故事書 PDF',
       desc:b?b.description:'適合 3–6 歲親子共讀的兒童理財繪本。《提款機，給我一百萬！》帶孩子找出錢從哪裡來，《可是，我好想要！》陪孩子分辨想要與需要，《小雪球，滾呀滾！》用雪花說明累積與複利。可線上閱讀、下載 PDF，書末附親子遊戲。',
-      image:'/'+pathFor(b||books[0])+'pages/p-01.jpg',noCta:true,cssVer:'12',jsonLd,
+      image:'/'+pathFor(b||libraryShare)+'pages/p-01.jpg',noCta:true,cssVer:'12',jsonLd,
       extraHead:`<link rel="stylesheet" href="${b?'../':''}books.css?v=${b?5:6}">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
       body:b?detailBody(b):indexBody()}));
   }
