@@ -200,8 +200,8 @@ const groupEndpoint=action=>leadEndpoint+'?action='+action;
 const salesGoal=15;
 const extraLimit=15;
 // Muse 每小時核對賣貨便，累計已售 = 30 − 追加剩餘庫存（15–30 本）。同步更新時間與 HTML 的 book.js 版本。
-const MANUAL_SOLD=29;
-const MANUAL_CHECKED_AT='2026-12-24T14:33:00+08:00';
+const MANUAL_SOLD=30;
+const MANUAL_CHECKED_AT='2026-12-24T17:32:00+08:00';
 function syncSale(){
  const now=Date.now(),stamp=Date.parse(MANUAL_CHECKED_AT);
  const rest=salesGoal+extraLimit-MANUAL_SOLD;
