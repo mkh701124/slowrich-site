@@ -1,7 +1,8 @@
 (async()=>{
 const base=new URL('.',document.currentScript.src)
 const dev=['localhost','127.0.0.1'].includes(location.hostname)
-const api=dev?location.origin:'' // 貼入核對過的 Apps Script /exec 網址後才啟用
+const endpoint='https://script.google.com/macros/s/AKfycbwHVKVODXHXjgrYdcsQsr8yJPJeL3dh6SYfgOMLyd78RKl45sexzc8AQf__S4pj75YGSA/exec'
+const api=dev?location.origin:endpoint
 const host=document.querySelector('[data-mailbox]')
 if(!host||!api)return
 try{const health=await fetch(api+(dev?'/health':'?action=health'),{signal:AbortSignal.timeout(12000)});if(!health.ok||!(await health.json()).ok)return}catch{return}
