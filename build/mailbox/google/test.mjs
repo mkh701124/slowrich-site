@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {randomUUID,createHash} from 'node:crypto'
 const props=new Map(),out=[],tabs=[],p={getProperty:k=>props.get(k),setProperty:(k,v)=>props.set(k,v),deleteProperty:k=>props.delete(k)}
 let quota=100,fail=false
-const g=vm.createContext({Date,Session:{getEffectiveUser:()=>({getEmail:()=>'slowrichnotes@gmail.com'})},PropertiesService:{getScriptProperties:()=>p},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},SpreadsheetApp:{flush(){}},Utilities:{getUuid:randomUUID,computeDigest:(_,a)=>createHash('sha256').update(a).digest(),base64EncodeWebSafe:b=>b.toString('base64url'),Charset:{UTF_8:1},DigestAlgorithm:{SHA_256:1}},MailApp:{sendEmail:m=>{if(fail)throw Error();out.push(m)},getRemainingDailyQuota:()=>quota},ScriptApp:{getService:()=>({getUrl:()=>'https://script.google.com/mock/exec'})},tabs})
+const g=vm.createContext({Date,Session:{getEffectiveUser:()=>({getEmail:()=>'slowrichnotes@gmail.com'})},PropertiesService:{getScriptProperties:()=>p},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},SpreadsheetApp:{flush(){}},Utilities:{getUuid:randomUUID,computeDigest:(_,a)=>createHash('sha256').update(a).digest(),base64EncodeWebSafe:b=>b.toString('base64url'),Charset:{UTF_8:1},DigestAlgorithm:{SHA_256:1}},MailApp:{sendEmail:m=>{if(fail)throw Error();out.push(m)},getRemainingDailyQuota:()=>quota},ScriptApp:{getService:()=>({getUrl:()=>'https://script.google.com/macros/s/mock/exec'})},tabs})
 for(let i=0;i<3;i++){
  const data=[[]]
  tabs.push({data,getDataRange:()=>({getValues:()=>structuredClone(data)}),getRange:(r,c)=>({setValues:([row])=>data[r-1]=structuredClone(row),setValue:x=>data[r-1][c-1]=x}),getLastRow:()=>data.length,appendRow:r=>data.push(r),deleteRow:r=>data.splice(r-1,1)})

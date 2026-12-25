@@ -53,8 +53,8 @@ function digest_(x){return Utilities.base64EncodeWebSafe(Utilities.computeDigest
 function code_(){return Utilities.getUuid()+Utilities.getUuid()}
 function send_(to,kind,token){
  owner_()
- const base=ScriptApp.getService().getUrl()
- if(!base||!base.endsWith('/exec'))throw Error('尚未部署')
+ const base=owner_().getProperty('WEB_URL')||ScriptApp.getService().getUrl()
+ if(kind!=='test'&&(!base||!base.startsWith('https://script.google.com/macros/s/')||!base.endsWith('/exec')))throw Error('尚未部署')
  const confirm=kind==='confirm',test=kind==='test'
  const title=confirm?'下一本故事，也想和你一起讀。':'《'+BOOK.title+'》'
  const lines=confirm?['你好，我是慢慢。','謝謝你，願意陪孩子慢慢長大。以後有新繪本，我就寫信邀你們一起來讀。','請在 24 小時內確認信箱，領取紀念明信片。']:['嗨，我是慢慢。',BOOK.intro,'讀完以後，可以問問孩子',BOOK.question]
