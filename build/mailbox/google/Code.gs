@@ -158,3 +158,18 @@ function deliverBatch_(){
   jobs.getRange(j+2,3).setValue('完成')
  })
 }
+
+// 僅限主帳號操作。匿名讀者或其他登入帳號一律拒絕。
+function editorOnly_(){
+ if(Session.getActiveUser().getEmail().toLowerCase()!==OWNER)throw Error('僅限主帳號')
+ return owner_()
+}
+function createMailbox(){editorOnly_();setupMailbox_()}
+function installMailboxTimer(){editorOnly_();installTimer_()}
+function sendOwnerPreview(){
+ const p=editorOnly_()
+ if(p.getProperty('TEST_ONCE')!=='yes')throw Error('請先核對收件地址與測試設定')
+ p.deleteProperty('TEST_ONCE')
+ testLetter_()
+}
+function queueApprovedBook(){editorOnly_();approveBatch_()}
