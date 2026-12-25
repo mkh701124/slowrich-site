@@ -10,6 +10,12 @@
   const wide=matchMedia('(min-width:760px), (orientation:landscape) and (min-width:520px)');
   const key='slowrich.story.'+player.dataset.book;
   let page=5,first=5,last=5;
+  let started=false;
+  function trackReading(){
+    if(started)return;
+    started=true;
+    window.srTrack?.('storybook_read',{book_id:player.dataset.book});
+  }
   function render(n,remember=true){
     page=Math.max(1,Math.min(text.length,n));
     first=wide.matches && page%2===0?page-1:page;
@@ -32,6 +38,7 @@
     prev.disabled=first===1;
     next.disabled=last===text.length;
     if(remember){
+      trackReading();
       try{localStorage.setItem(key,String(page))}catch{zone.querySelector('.player-tip').textContent='這個瀏覽器無法保存進度，仍可正常閱讀。'}
       start.textContent='繼續閱讀 ↓';
     }
@@ -100,5 +107,8 @@
   document.querySelectorAll('[data-leaf]').forEach(link=>{
     link.onclick=()=>enter(Number(link.dataset.leaf));
   });
-  start.onclick=()=>enter();
+  start.onclick=()=>{
+    trackReading();
+    enter();
+  };
 })();

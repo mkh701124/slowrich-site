@@ -30,6 +30,14 @@
   });
   filters.hidden = false;
   filterBooks();
+  // 年齡表可以連到目前篩選條件以外的書。
+  shelf.querySelector('#age-table').addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && document.getElementById(link.hash.slice(1))?.hidden) {
+      topic.value = 'all';
+      chooseAge(ages[0]);
+    }
+  });
   const reader = shelf.querySelector('.spreads');
   const nav = shelf.querySelector('.turn');
   const [prev, next] = nav.querySelectorAll('button');
@@ -62,3 +70,16 @@
   });
   update();
 })();
+
+// 從推薦頁進館或選書，僅記錄站內書籍代號與入口。
+document.querySelector('.shelf').addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || link.origin !== location.origin) return;
+  const match = link.pathname.match(/^\/family\/storybooks\/(?:([a-z-]+)\/)?$/);
+  if (!match) return;
+  const group = link.closest('.welcome, .questions, #snowball, #age-table, .closing, .snow-return');
+  window.srTrack?.(match[1] ? 'storybook_click' : 'library_click', {
+    book_id: match[1] || 'library',
+    link_location: group?.id || (group?.classList.contains('snow-return') ? 'footer' : group?.classList[0]) || 'other'
+  });
+});

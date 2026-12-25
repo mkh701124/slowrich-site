@@ -27,6 +27,7 @@ async function send(){
  if(!r.ok)throw Error(r.status)
  const result=await r.json();if(!result.ok)throw Error(result.error||503)
  form.hidden=true;links.hidden=false
+ if(!dev)window.srTrack?.('book_notice_request',{link_location:host.dataset.mailbox})
  msg.innerHTML='<b>✉　到信箱找找慢慢吧！</b><p>第一次加入，請在 24 小時內打開確認信。若已訂閱，就不用再確認。沒看到信？請看看垃圾郵件，稍等一分鐘再試。</p>'
  if(dev&&r.headers.get('X-Preview'))msg.innerHTML+='<a href="/inbox">本機模擬信箱（沒有實際寄出） →</a>'
  }catch(e){msg.textContent=e.message==='429'?'剛剛已經試過了，請稍等一分鐘再試。':e.message==='400'?'請確認 Email 格式。':'目前無法確認寄送結果，請稍後再試。'}

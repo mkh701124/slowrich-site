@@ -335,6 +335,7 @@ ${ETF_SOURCES.map(([href, label, note]) => sourceItem(href, label, note)).join('
 </div>
 </div></section>
 <section class="related-sec"><div class="w"><nav class="related-notes" aria-labelledby="family-calc-related"><h2 id="family-calc-related">接著可以看</h2><ul>
+<li><a href="{R}family/storybooks/"><span class="relcat">親子共讀</span>和孩子一起讀免費理財繪本</a></li>
 <li><a href="{R}learn/compound-interest/"><span class="relcat">新手入門</span>複利：時間是新手最大的優勢</a></li>
 <li><a href="{R}learn/dca-vs-lump-sum/"><span class="relcat">新手入門</span>定期定額 vs 單筆投入，新手該怎麼想？</a></li>
 <li><a href="{R}family/open-child-account/"><span class="relcat">親子理財</span>幫小孩開證券戶，爸媽先準備這 5 樣</a></li>
