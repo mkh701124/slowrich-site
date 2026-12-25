@@ -1,0 +1,58 @@
+# 慢慢變有錢 Slow Rich Notes
+
+> 慢慢變有錢是給投資新手的白話筆記（繁體中文，台灣），不報明牌、不帶單、不給買賣建議。
+> 內容僅供教育參考，非投資建議。站內數字以各頁標註的資料日與官方來源為準，請以官方揭露核對。
+> 完整網址清單見 sitemap：https://slowrichnotes.com/sitemap.xml
+
+## 開始
+
+- [首頁](https://slowrichnotes.com/)：投資新手的白話筆記，含百萬目標試算器
+- [新手入門](https://slowrichnotes.com/learn/)：給投資新手的白話文章，起步準備、觀念、工具與心態
+- [投資筆記](https://slowrichnotes.com/notes/)：把 IG 圖文寫成的短文，觀念為主
+- [股票新手翻譯器](https://slowrichnotes.com/terms/)：61 個股票、ETF、財經新聞常見名詞，用一句白話解釋
+
+## 新手入門文章
+
+- [還沒開始投資？先做好這 3 件事](https://slowrichnotes.com/learn/before-you-invest-3-things/)
+- [看不懂財經新聞？這 10 個詞先學起來](https://slowrichnotes.com/learn/10-terms-for-financial-news/)
+- [定期定額 vs 單筆投入，新手該怎麼想？](https://slowrichnotes.com/learn/dca-vs-lump-sum/)
+- [股票到底是什麼？用一間飲料店看懂](https://slowrichnotes.com/learn/what-is-a-stock/)
+- [複利：時間是新手最大的優勢](https://slowrichnotes.com/learn/compound-interest/)
+- [新手最常犯的 5 個錯，你中了幾個？](https://slowrichnotes.com/learn/5-beginner-mistakes/)
+- [ETF 是什麼？一次看懂](https://slowrichnotes.com/learn/what-is-etf/)
+- [第一次開證券戶？5 步驟懶人包](https://slowrichnotes.com/learn/open-brokerage-account/)
+- [投資前，先問自己這 5 個問題](https://slowrichnotes.com/learn/5-questions-before-investing/)
+- [外資提款 776 億美元，你的台幣變薄了？](https://slowrichnotes.com/learn/twd-fx-outflow/)
+- [上次國安基金宣布護盤隔天，台股還再跌約 1,000 點](https://slowrichnotes.com/learn/national-security-fund-what/)
+- [巴菲特交棒後第一年，波克夏單季回購創近年新高](https://slowrichnotes.com/learn/berkshire-q3-buyback/)
+- [台灣第一檔 ETF：0050 從 2003 走到今天，規模約 2.56 兆](https://slowrichnotes.com/learn/0050-intro/)
+- [0056 裡面，權重最高的不是台積電，是南亞約 10%](https://slowrichnotes.com/learn/0056-intro/)
+- [ETF 為什麼要換股？](https://slowrichnotes.com/learn/etf-rebalance-1201/)
+- [美股一天交易 23 小時，要注意什麼？](https://slowrichnotes.com/learn/us-23h-trading/)
+
+## 理財工具
+
+- [跟著股息找價差](https://slowrichnotes.com/dividends/)：台股 100 檔預估股利、預估殖利率與 5%、6%、7% 殖利率目標價，附信心度與公式失真警示；數字是資料快照，非即時報價
+- [股息站完整資料（JSON）](https://slowrichnotes.com/dividends/data/stocks.json)：100 檔的預估股利、殖利率、目標價與近 5 年配息紀錄，機器可讀
+- [試算工具](https://slowrichnotes.com/calculators/)：存錢、教育金等試算
+- [每月存多少，存到 18 歲有多少](https://slowrichnotes.com/family/save-to-18/)：教育金試算
+
+## 親子理財（3–8 歲）
+
+- [親子理財](https://slowrichnotes.com/family/)：親子理財文章與免費下載總覽
+- [理財繪本圖書館](https://slowrichnotes.com/family/storybooks/)：4 本原創理財繪本，3–6 歲，線上免費讀、免費下載 PDF，不用註冊
+- [兒童理財繪本推薦：6 本按年齡挑](https://slowrichnotes.com/family/money-picture-books/)：3–5 歲、5–8 歲、國小分齡書單，附書店價格
+- [親子理財著色練習本](https://slowrichnotes.com/family/money-coloring/)：一本一個觀念，5 頁著色＋英文單字＋家長提問，3–5 歲
+- [兒童零用錢記帳表](https://slowrichnotes.com/family/money-ledger/)：單頁 A4 可列印，一週 7 行
+- [恐龍著色畫免費下載](https://slowrichnotes.com/coloring/dinosaur/)：15 張 3–5 歲恐龍塗色圖，邊著色邊學英文單字
+
+## AI 工具區
+
+- [學習加速工具區](https://slowrichnotes.com/ai-tools/)：雙語隨看（英文字幕翻繁體中文）與團購頁提示詞
+- [雙語隨看安裝教學](https://slowrichnotes.com/ai-tools/sing-along/)
+- [團購頁提示詞](https://slowrichnotes.com/ai-tools/groupbuy-prompt/)
+
+## 關於本站
+
+- [關於慢慢變有錢](https://slowrichnotes.com/about/)
+- [慢慢推薦](https://slowrichnotes.com/tools/)：理財入門線上課程推薦

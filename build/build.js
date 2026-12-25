@@ -1,6 +1,8 @@
 // node build/build.js  → 產生所有頁面（clean URL：每頁一個資料夾 index.html，全部相對路徑）
 const fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..');
+// sitemap lastmod 對照表（重建前讀取；見 build/lastmod.js）。Article 的 dateModified 只從這裡來。
+const lastmod=require('./lastmod').load(ROOT);
 // 正式網址：目前預計 GitHub Pages 專案路徑；接自訂網域時只改這行（並加 CNAME，見 README）
 const SITE_URL=(process.env.SITE_URL||'https://slowrichnotes.com').replace(/\/$/,'');
 global.window={};require('./glossary-data.js');const G=window.GLOSSARY;
@@ -52,9 +54,11 @@ function igReturnBlock(entry){
   return `<section class="ig-return-sec"><div class="w"><a class="ig-return" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${aria}"><span class="ig-return-mark" aria-hidden="true">${IG_MARK}</span><span class="ig-return-copy"><span class="ig-return-kicker">${kicker}</span><span class="ig-return-title">${title}</span></span><span class="ig-return-go" aria-hidden="true">↗</span></a></div></section>`;
 }
 // 文章與筆記資料沒有發布日，Article 不填 datePublished，也不做 FAQ。
-function articleLd({headline,description,url,image,crumbs}){
+// dateModified 只填 sitemap lastmod（見 build/lastmod.js）；沒有 lastmod 的頁面不填、不編造。
+function articleLd({headline,description,url,image,crumbs,dateModified}){
   return {'@context':'https://schema.org','@graph':[
     {'@type':'Article',headline,description,url,mainEntityOfPage:url,image:image||ORG_LOGO,inLanguage:'zh-Hant-TW',
+      ...(dateModified?{dateModified}:{}),
       author:{'@type':'Organization',name:ORG_NAME,url:SITE_URL+'/'},
       publisher:{'@type':'Organization',name:ORG_NAME,url:SITE_URL+'/',logo:{'@type':'ImageObject',url:ORG_LOGO}}},
     {'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.url}))}
@@ -288,7 +292,7 @@ ARTS.forEach((a,i)=>{const rel=a.terms.length?`<h2>相關名詞</h2><div class="
  const nav=`<p style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px">${i>0?`<a href="{R}learn/${ARTS[i-1].slug}/">← ${esc(ARTS[i-1].title)}</a>`:'<span></span>'}${i<ARTS.length-1?`<a href="{R}learn/${ARTS[i+1].slug}/">${esc(ARTS[i+1].title)} →</a>`:''}</p>`;
  const learnUrl=SITE_URL+'/learn/'+a.slug+'/';
  const cover=learnCover(a);
- out.push(page({p:`learn/${a.slug}/`,type:'article',title:a.title,desc:a.desc,image:cover.image,cssVer:'11',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${require('./etf-data').box(a.slug)}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
+ out.push(page({p:`learn/${a.slug}/`,type:'article',title:a.title,desc:a.desc,image:cover.image,cssVer:'11',igCta:igReturnBlock(a),jsonLd:articleLd({headline:a.title,description:a.desc,url:learnUrl,image:cover.image?SITE_URL+cover.image:undefined,dateModified:lastmod.get(learnUrl),crumbs:crumbLd('新手入門',SITE_URL+'/learn/',a.title,learnUrl)}),body:head(esc(a.title),esc(a.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}learn/">新手入門</a> › ${a.cat}</div>`)+`<div class="w narrow"><article class="prose">${cover.html}${require('./etf-data').box(a.slug)}${a.body}${rel}<div class="warn">⚠️ 本內容僅供教育參考，非投資建議，投資有風險，請自行評估。</div>${nav}</article></div>`}));});
 // NOTES（IG 短文；/learn/ 課程文保持不變）
 // 筆記列表只交叉連結既有 /learn/ 文章（NOTE_REDIRECTS），不寫回 build/notes.js、也不當權威筆記頁。
 // etf-rebalance-1201、us-23h-trading 是新寫的入門文，只留 /notes/ 轉址，不進「新手入門也有這些」。
@@ -311,7 +315,7 @@ function relatedNotesHtml(n){
   const items=picked.map(x=>`<li><a href="{R}notes/${x.slug}/"><span class="relcat">${esc(x.cat)}</span>${esc(x.title)}</a></li>`).join('');
   return `<section class="related-sec"><div class="w"><nav class="related-notes" aria-labelledby="related-notes-heading"><h2 id="related-notes-heading">相關筆記</h2><ul>${items}</ul></nav></div></section>`;
 }
-NOTES.forEach(n=>{const noteUrl=SITE_URL+'/notes/'+n.slug+'/';const noteImage=SITE_URL+'/notes/'+n.slug+'/cover.png';const related=relatedNotesHtml(n);out.push(page({p:`notes/${n.slug}/`,type:'article',title:noteHeadTitle(n),desc:noteHeadDesc(n),image:`/notes/${n.slug}/cover.png`,cssVer:'9',afterCta:related,igCta:igReturnBlock(n),jsonLd:articleLd({headline:n.title,description:n.desc,url:noteUrl,image:noteImage,crumbs:crumbLd('筆記',SITE_URL+'/notes/',n.title,noteUrl)}),body:head(esc(n.title),esc(n.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}notes/">筆記</a> › ${esc(n.cat)}</div>`)+`<div class="w narrow"><article class="prose"><figure class="coverfig"><img src="{R}notes/${n.slug}/cover.png" alt="${esc(n.coverAlt)}" width="${n.w}" height="${n.h}"></figure>${n.body}<div class="warn">⚠️ 僅供教育參考，非投資建議。文中若有數字，皆為假設例子，請依自己的狀況調整。投資有風險，請自行評估。</div><p style="margin-top:18px"><a href="{R}notes/">← 回筆記</a></p></article></div>`}));});
+NOTES.forEach(n=>{const noteUrl=SITE_URL+'/notes/'+n.slug+'/';const noteImage=SITE_URL+'/notes/'+n.slug+'/cover.png';const related=relatedNotesHtml(n);out.push(page({p:`notes/${n.slug}/`,type:'article',title:noteHeadTitle(n),desc:noteHeadDesc(n),image:`/notes/${n.slug}/cover.png`,cssVer:'9',afterCta:related,igCta:igReturnBlock(n),jsonLd:articleLd({headline:n.title,description:n.desc,url:noteUrl,image:noteImage,dateModified:lastmod.get(noteUrl),crumbs:crumbLd('筆記',SITE_URL+'/notes/',n.title,noteUrl)}),body:head(esc(n.title),esc(n.desc),`<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}notes/">筆記</a> › ${esc(n.cat)}</div>`)+`<div class="w narrow"><article class="prose"><figure class="coverfig"><img src="{R}notes/${n.slug}/cover.png" alt="${esc(n.coverAlt)}" width="${n.w}" height="${n.h}"></figure>${n.body}<div class="warn">⚠️ 僅供教育參考，非投資建議。文中若有數字，皆為假設例子，請依自己的狀況調整。投資有風險，請自行評估。</div><p style="margin-top:18px"><a href="{R}notes/">← 回筆記</a></p></article></div>`}));});
 // 舊 /notes/<slug>/：canonical 與 meta refresh 指向 /learn/<slug>/。不 push 進 out，因此不進 sitemap、也不出現在列表。
 for(const slug of NOTE_REDIRECTS){const a=artBySlug[slug];const target=SITE_URL+'/learn/'+slug+'/';
  page({p:`notes/${slug}/`,title:a.title,desc:'這篇已整理到新手入門。',canonical:target,ogUrl:target,noCta:true,extraHead:`<meta http-equiv="refresh" content="0;url=${target}">`,body:`<div class="w narrow"><article class="prose"><p>這篇已整理到新手入門：<a href="{R}learn/${slug}/">${esc(a.title)}</a>。</p></article></div>`});}
@@ -407,7 +411,7 @@ out.push(page({
 require('./tools.js')({page,head,out,SITE_URL});
 // FAMILY：親子理財。內容在 build/family.js，頁殼仍由 page() 產生。
 require('./storybooks')({page,out,SITE_URL});
-familyApi({page,head,out,articleLd,crumbLd,SITE_URL});
+familyApi({page,head,out,articleLd,crumbLd,SITE_URL,lastmod});
 // 404 分支：不輸出指向 /404/ 的 canonical；noindex；og:url 為首頁；無 JSON-LD。檔案仍是根目錄 404.html。
 page({p:'404/',title:'找不到這一頁',desc:'找不到這一頁。',canonical:false,ogUrl:SITE_URL+'/',robots:'noindex',body:prose('找不到這一頁','網址可能打錯了，或這一頁已經搬家。',`<p>你可以：</p><ul><li><a href="/">回首頁</a></li><li><a href="/">到股票新手翻譯器查名詞</a></li></ul>`),noCta:true});
 fs.rmSync(path.join(ROOT,'404'),{recursive:true,force:true});

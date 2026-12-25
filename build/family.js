@@ -52,7 +52,8 @@ function crumb(tail) {
 }
 
 function addFamily(ctx) {
-  const { page, head, out, articleLd, crumbLd, SITE_URL } = ctx;
+  const { page, head, out, articleLd, crumbLd, SITE_URL, lastmod } = ctx;
+  const dm = (url) => (lastmod ? lastmod.get(url) : undefined);
   const guideUrl = SITE_URL + '/family/open-child-account/';
   const calcUrl = SITE_URL + '/family/save-to-18/';
 
@@ -140,6 +141,7 @@ function addFamily(ctx) {
       headline: GUIDE_TITLE,
       description: GUIDE_DESC,
       url: guideUrl,
+      dateModified: dm(guideUrl),
       crumbs: crumbLd('親子理財', SITE_URL + '/family/', GUIDE_TITLE, guideUrl)
     }),
     body: head(GUIDE_TITLE, GUIDE_DESC, crumb('開戶')) + `
@@ -210,6 +212,7 @@ function addFamily(ctx) {
       headline: ETF_TITLE,
       description: ETF_DESC,
       url: etfUrl,
+      dateModified: dm(etfUrl),
       crumbs: crumbLd('親子理財', SITE_URL + '/family/', ETF_TITLE, etfUrl)
     }),
     body: head(ETF_TITLE, ETF_DESC, crumb('存股')) + `
