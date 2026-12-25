@@ -35,3 +35,24 @@ g.sendOwnerPreview()
 assert.equal(out.at(-1).to,'slowrichnotes@gmail.com')
 assert.throws(()=>g.sendOwnerPreview())
 console.log('OK anonymous administration rejected, one-time test gate')
+
+g.ContentService={
+ MimeType:{JSON:'json'},
+ createTextOutput:body=>({body,setMimeType(){return this}})
+}
+const post=email=>JSON.parse(g.doPost({postData:{contents:JSON.stringify({email,source:'library',consent:'books-v1'})}}).body)
+p.setProperty('ACCEPTING','pilot')
+const beforePilot=out.length
+assert.equal(post('reader@example.com').error,503)
+assert.equal(out.length,beforePilot)
+assert.equal(post('slowrichnotes@gmail.com').ok,true)
+assert.equal(out.length,beforePilot+1)
+assert.equal(out.at(-1).to,'slowrichnotes@gmail.com')
+assert.equal(confirm().gift,true)
+const pilotRow=tabs[0].data.find(row=>row[0]==='slowrichnotes@gmail.com')
+assert.equal(pilotRow[1],'已確認')
+g.applyChoice('stop',pilotRow[8])
+assert.equal(tabs[0].data.find(row=>row[0]==='slowrichnotes@gmail.com')[1],'已退訂')
+p.deleteProperty('ACCEPTING')
+assert.equal(post('slowrichnotes@gmail.com').error,503)
+console.log('OK pilot POST restricted to owner, confirmation gift, opt-out, registration closed')

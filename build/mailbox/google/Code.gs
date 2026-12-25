@@ -76,7 +76,8 @@ function doPost(e){
  }catch(err){return json_({error:503})}
 }
 function subscribe_(email,source){
- if(owner_().getProperty('ACCEPTING')!=='yes')return {error:503}
+ const mode=owner_().getProperty('ACCEPTING')
+ if(mode!=='yes' && !(mode==='pilot' && email===OWNER))return {error:503}
  const s=sheets_()[0],rows=rows_(s),i=rows.findIndex(r=>r[0]===email),r=rows[i]||[]
  if(r[1]==='已確認'||r[1]==='停寄')return {ok:true}
  const now=new Date(),within=now-r[10]<3600000,count=within?Number(r[9]):0
