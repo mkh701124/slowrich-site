@@ -525,5 +525,4 @@
   });
   downloadBtn.addEventListener('click', downloadCard);
   shareBtn.addEventListener('click', shareCard);
-  ensureFonts();
 })();
