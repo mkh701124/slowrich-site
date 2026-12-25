@@ -47,15 +47,6 @@
 .age-table{width:100%;max-width:100%}
 .age-table td a{font-weight:650}
 .closing > section > p + p{margin-top:12px}
-.library-rec{background:#fcf9ef;border:2px solid #174f40;border-radius:20px;padding:28px 30px;margin:8px 0 32px}
-.library-rec-eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;color:#974328;margin:0 0 8px}
-.library-rec h2{color:#1e372f;margin:0 0 12px}
-.library-rec p{color:var(--ink)}
-.library-rec-books{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px}
-.library-rec-books li{line-height:1.7}
-.library-rec-books a{font-weight:700}
-.library-rec .btn{margin-top:2px}
-.library-rec-note{font-size:14px;color:var(--mut);margin:14px 0 0}
 #empty{padding:18px 0 28px}
 #empty button{margin:8px}
 #snowball{background:#ecefdf;padding:52px 0}
