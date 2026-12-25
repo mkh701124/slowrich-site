@@ -1,0 +1,12 @@
+.mb-confirm{max-width:940px;width:94%;margin:36px auto 48px;color:#203f33;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.mb-confirm .mb-body h1{font:700 clamp(24px,3vw,32px)/1.4 "Noto Sans TC",sans-serif;margin:12px 0;color:#1f4736}
+.mb-confirm .mb-preview{margin:8px 0 0;font-size:13px;color:#95412c}
+.mb-confirm .mb-frame>img{object-position:50% 38%}
+.mb-confirm #confirm-gift{margin-top:18px}
+.mb-confirm #confirm-gift img{display:block;width:100%;max-height:280px;object-fit:contain;background:#fff8e8;border-radius:16px;box-shadow:0 8px 20px #55391518}
+.mb-confirm .mb-save,.mb-confirm .mb-next{font-size:15px;color:#554d3f}
+.mb-confirm .mb-download{display:inline-block;margin-top:4px;padding:12px 20px;border-radius:28px;background:#1e533d;color:#fffbea;font-weight:700;text-decoration:none}
+.mb-confirm .mb-download:hover{background:#113927}
+.mb-confirm .mb-next{margin-top:18px}
+.mb-confirm .mb-next a{color:#235a44}
+@media(max-width:740px){.mb-confirm{width:92%;margin-top:24px}}

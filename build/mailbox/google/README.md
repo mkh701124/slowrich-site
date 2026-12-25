@@ -8,3 +8,4 @@
 4. 私下測試與明確同意後才在指令碼屬性設定 TEST_ONCE=yes，再執行 sendOwnerPreview，僅寄給站主。正式發送必須另經站主同意，於試寄後 24 小時內設定 APPROVE 為「確認寄出《書名》」再執行 queueApprovedBook。同一代號只准排一次。僅寄給試寄時已確認且當下仍訂閱者。新書請更改 BOOK，前一本完成後再排下一本。
 5. installMailboxTimer 只需一次。每 15 分鐘清除過期待確認資料，並對已核准的新書按剩餘額度寄出至多 10 封，保留 20 名額給其他用途。當 Google 額度恢復才續寄。停下來可將排程改為暫停。處理中或待查核的收件人不會自動重寄，應核實結果後才改為已寄出或另行補寄。MailApp 接受信件不保證已送達，退信須由站主查看 Gmail 並停寄。
 6. 本機測試 node build/mailbox/google/test.mjs。網站預覽與此測試完全不寄信。正式網站設定完成之前，主站隱藏表單。
+7. 確認信與退訂連結改走自有網域 `https://slowrichnotes.com/family/storybooks/mailbox/confirm/`。頁面以不帶 cookie 的 fetch 呼叫 `?action=confirm|stop&format=json&token=...`。舊信若仍直接打開 `script.google.com/.../exec?action=confirm&key=...`，原本的 HtmlService 按鈕流程仍可使用。更新程式後請同步更新原部署版本，沿用同一組 /exec 網址；若更換部署網址，需同時改 `family/storybooks/mailbox/mail.js` 與 `family/storybooks/mailbox/confirm/confirm.js` 的 endpoint。
