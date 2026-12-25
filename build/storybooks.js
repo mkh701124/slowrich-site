@@ -4,7 +4,7 @@
 // 把紅包或零用錢放進「藍色口袋」後，要等多久才能實現大願望？陪孩子畫出儲蓄進度條，學會等一等。
 const books = [
   {
-    id:'three-pockets', no:'04', name:'慢慢的三個口袋', topic:'零用錢與金錢分配', pdf:'pockets', maxAge:6,
+    id:'three-pockets', no:'04', name:'慢慢的三個口袋', topic:'零用錢與金錢分配', schemaAbout:'過年紅包、壓歲錢、零用錢與金錢分配', pdf:'pockets', maxAge:6,
     title:'《慢慢的三個口袋》零用錢與紅包怎麼分？兒童理財繪本與免費學習單 PDF',
     intro:'叮噹！慢慢走一步，口袋就響一聲。三枚金幣擠在一起，一枚想買風車，一枚想存起來買腳踏車，還有一枚惦記著小兔子的生日。噓，聽聽看，誰又搶著說話了？',
     summary:'慢慢有了三枚亮晶晶的金幣，可是她只有一個口袋，金幣每天都在吵架！黃色口袋、藍色口袋、紅色口袋，她決定替三枚金幣各做一個家。原來每一枚金幣，都可以有自己的任務。',
@@ -12,7 +12,7 @@ const books = [
     together:'讀這本兒童理財繪本時，和孩子一起幫金幣分出「今天用、留給以後、和別人分享」三個家。不管是平時的零用錢分配，還是過年拿到紅包壓歲錢，都能直接套用書末的「三口袋貼紙標籤」和「紅包／零用錢分配學習單」，只要準備三個信封或罐子就能開始玩。',
     description:'陪 3–6 歲孩子讀《慢慢的三個口袋》，用風車、腳踏車和一朵花聊花費、儲蓄與分享。全書 34 頁可免費線上共讀，另有手機單頁版、親子跨頁版 PDF、口袋貼紙標籤與紅包／零用錢分配學習單。',
     guide:{
-      title:'第一次給零用錢，陪孩子想想這筆錢可以做什麼',
+      title:'收到過年紅包或第一次給零用錢，陪孩子想想這筆錢可以做什麼',
       opening:'讀《慢慢的三個口袋》時，先讓孩子幫三枚金幣配音。一枚急著出門，一枚想再等等，還有一枚想送朋友禮物。問問孩子，哪一枚的心情跟你最像？',
       picture:26,alt:'慢慢鼓起腮幫子，幫小兔子把風車吹得轉呀轉。',caption:'「我來當風呀！」一支風車，兩個人也能一起玩。',
       parts:[
@@ -20,7 +20,8 @@ const books = [
         [24,'只有一支風車，兩個人怎麼玩？','先別急著翻頁。慢慢想再買一支風車，可是明天要送小兔子的花怎麼辦？請孩子替她想個辦法。','翻到下一個跨頁，一個人拿風車，一個人當風。換你們試試看，輪流吹一口氣，看看誰能讓風車轉得久一點。'],
         [32,'收到紅包，先畫一個願望','準備三個信封，貼上書末的口袋標籤。請孩子在學習單上畫出想做的事，再用紙金幣試著分配壓歲錢或零用錢。','如果孩子把三枚都放進黃口袋，可以問「明天還想做什麼呢？」讓他自己決定要不要挪一枚。口袋可以留空，想法也可以改。']
       ],
-      related:['family/storybooks/three-pockets/#download','下載口袋標籤和紅包分配學習單']
+      related:['family/storybooks/three-pockets/#download','下載口袋標籤和紅包分配學習單'],
+      relatedMore:[['../../money-coloring-hongbao/','搭配《紅包怎麼處理》著色練習本']]
     },
     lead:'如果你也有三枚金幣呢？',hint:'挑一題聊聊，也可以請孩子畫給你看。',
     questions:['今天可以用一枚金幣，你會拿它做什麼？','慢慢想存錢買腳踏車。你的藍口袋裡，藏著什麼願望？','如果好朋友明天過生日，你想跟他分享什麼？'],
@@ -29,6 +30,9 @@ const books = [
     game:'第四枚金幣，想住哪裡？',play:'請孩子用手指碰一碰金幣，帶它走到喜歡的口袋。換大人選一次，說說看，你們選的是同一個家嗎？',
     faq:[
       ['三個口袋一定要放一樣多的錢嗎？','不用。慢慢把三枚金幣分開放，因為她剛好有三個願望。孩子也可以把兩枚留給同一個願望，或讓一個口袋先空著。'],
+      ['過年紅包（壓歲錢）應該全由爸媽收起來，還是讓孩子自己分？','不用二選一。大額壓歲錢可以先跟孩子說明，由爸媽代為存進孩子的專屬帳戶；再抽出一小筆（或換成零錢、紙金幣），讓孩子用三個口袋練習分配。這樣既不會亂花，也能讓孩子真正參與管理紅包。'],
+      ['3–6 歲還不會算數，怎麼用三個口袋分壓歲錢？','不用照大人的 333 百分比算，也不必硬分三等份。印出「親子列印包」的口袋標籤貼在三個信封上，讓孩子用畫畫或紙金幣決定哪些給「今天想用的」、哪些留給「以後的願望」、哪些想「分享給別人」就好。'],
+      ['分到「以後用（藍色口袋）」的壓歲錢，接下來要放哪裡？','小額可以先放在透明罐子或貼好標籤的信封裡，讓孩子看得到錢慢慢累積；如果過年收到的金額較大，爸媽可以參考「<a href="../../open-child-account/">幫小孩開證券戶</a>」或用「<a href="../../save-to-18/">存到 18 歲試算</a>」規劃長期存錢。','小額可以先放在透明罐子或貼好標籤的信封裡，讓孩子看得到錢慢慢累積；如果過年收到的金額較大，爸媽可以幫孩子開立專屬帳戶，或規劃長期定期存入，把每年的壓歲錢慢慢累積到 18 歲。'],
       ['只想印口袋標籤和學習單，要下載哪一份？','選「親子列印包」就好。第一頁是三個口袋的標籤和紙金幣，第二頁是紅包／零用錢分配學習單。請大人幫忙剪下標籤，貼在信封或罐子上。']
     ],
     end:'小恐龍和金幣在藍口袋裡睡著了，想要怪輕輕替牠們蓋好被子。'
@@ -213,7 +217,7 @@ function guideBody({guide:g}){
         <p>${first}</p><p>${second}</p>
         <a href="#read" data-leaf="${n}">一起翻到第 ${n} 頁 ↑</a>`).join('')}
         <div class="guide-links"><a href="{R}${g.related[0]}">${g.related[1]} →</a>
-        ${g.source?`<a href="${g.source}">複利定義參考 · Investor.gov</a>`:''}</div>
+        ${(g.relatedMore||[]).map(([href,label])=>`<a href="${href}">${label} →</a>\n        `).join('')}${g.source?`<a href="${g.source}">複利定義參考 · Investor.gov</a>`:''}</div>
       </div>
       <figure><img loading="lazy" width="960" height="960" src="pages/p-${g.picture}.jpg" alt="${g.alt}">
       <figcaption>${g.caption}</figcaption></figure>
@@ -254,10 +258,11 @@ module.exports=function({page,out,SITE_URL}){
     const faq=b?[...b.faq,...common(b)]:shelfFaq;
     const trail=[['','首頁'],['family/','親子理財'],[library,'原創繪本圖書館']];
     if(b)trail.push([p,b.name]);
+    const bookLd=b?{...bookData(b),...(b.schemaAbout?{about:b.schemaAbout}:{})}:null;
     const jsonLd={'@context':'https://schema.org','@graph':[
-      b?bookData(b):{'@type':'CollectionPage',name:series,url:url(p),mainEntity:{'@type':'ItemList',itemListElement:shelfBooks.map((v,i)=>({'@type':'ListItem',position:i+1,item:bookData(v)}))}},
+      b?bookLd:{'@type':'CollectionPage',name:series,url:url(p),mainEntity:{'@type':'ItemList',itemListElement:shelfBooks.map((v,i)=>({'@type':'ListItem',position:i+1,item:bookData(v)}))}},
       {'@type':'BreadcrumbList',itemListElement:trail.map(([path,name],i)=>({'@type':'ListItem',position:i+1,item:url(path),name}))},
-      {'@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+      {'@type':'FAQPage',mainEntity:faq.map(([name,text,plain])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text:plain||text}}))}
     ]};
     out.push(page({p,title:b?b.title:'兒童理財繪本圖書館｜3–6 歲零用錢與金錢教育・免費 PDF',
       desc:b?b.description:'適合 3–6 歲親子共讀的原創兒童理財繪本，從存錢、想要與需要、錢從哪裡來，到零用錢分配與紅包壓歲錢管理。提供線上閱讀、免費 PDF 下載及親子遊戲，陪孩子從故事中認識金錢。',

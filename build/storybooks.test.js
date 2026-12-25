@@ -18,8 +18,15 @@ for(const id of ['',...titles,'three-pockets/']){
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
   assert.equal(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item,url);
   const faq=graph.find(x=>x['@type']==='FAQPage').mainEntity;
-  const visible=Array.from(html.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g),m=>m.slice(1));
-  assert.deepEqual(visible,faq.map(x=>[x.name,x.acceptedAnswer.text]));
+  const visible=Array.from(html.matchAll(/<details><summary>([^<]+)<\/summary><p>([\s\S]*?)<\/p><\/details>/g),m=>m.slice(1));
+  assert.equal(visible.length,faq.length);
+  visible.forEach(([q,a],i)=>{
+    assert.equal(q,faq[i].name);
+    const plain=faq[i].acceptedAnswer.text;
+    assert(!plain.includes('<'));
+    if(a.includes('<'))assert(a.replace(/<[^>]+>/g,'').trim());
+    else assert.equal(a,plain);
+  });
   for(const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     const target=new URL(href,url);
     if(target.origin!==site)continue;
@@ -61,6 +68,23 @@ for(const id of ['',...titles,'three-pockets/']){
     assert(alt[27].replace(/\s+/g,'').includes('我們還要存多久，才能買那台腳踏車啊？'));
     for(const mode of ['pages','story','print'])assert(html.includes('href="pockets-'+mode+'.pdf"'));
     assert(html.includes('3–6 歲親子共讀'));
+    assert.equal(faq.length,7);
+    assert(html.includes('<h2 id="guide-title">收到過年紅包或第一次給零用錢，陪孩子想想這筆錢可以做什麼</h2>'));
+    assert(html.includes('下載口袋標籤和紅包分配學習單 →'));
+    assert(html.includes('href="../../money-coloring-hongbao/">搭配《紅包怎麼處理》著色練習本 →</a>'));
+    assert(html.includes('href="../../open-child-account/">幫小孩開證券戶</a>'));
+    assert(html.includes('href="../../save-to-18/">存到 18 歲試算</a>'));
+    assert.equal(book.about,'過年紅包、壓歲錢、零用錢與金錢分配');
+    assert.equal(faq[1].name,'過年紅包（壓歲錢）應該全由爸媽收起來，還是讓孩子自己分？');
+    assert.equal(faq[2].name,'3–6 歲還不會算數，怎麼用三個口袋分壓歲錢？');
+    assert.equal(faq[3].name,'分到「以後用（藍色口袋）」的壓歲錢，接下來要放哪裡？');
+    assert.equal(faq[3].acceptedAnswer.text,'小額可以先放在透明罐子或貼好標籤的信封裡，讓孩子看得到錢慢慢累積；如果過年收到的金額較大，爸媽可以幫孩子開立專屬帳戶，或規劃長期定期存入，把每年的壓歲錢慢慢累積到 18 歲。');
+    assert.equal(faq[4].name,'只想印口袋標籤和學習單，要下載哪一份？');
+    assert.equal(faq[5].name,'幾歲可以開始親子共讀？');
+    assert.equal(faq[6].name,'可以免費下載完整繪本 PDF 嗎？');
+    assert(!html.includes('noindex'));
+    assert(html.includes('G-THWY4LWZ07'));
+    assert(html.includes('<h1>慢慢的三個口袋</h1>'));
   }
   if(id==='atm/'){
     assert.deepEqual(links.map(m=>+m[1]),[12,23,26]);
