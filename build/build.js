@@ -368,9 +368,10 @@ out.push(page({p:'privacy/',title:'隱私權政策',desc:'慢慢變有錢如何�
 <h2>利用期間</h2><p>自你同意起，至你退訂或要求刪除為止。</p>
 <h2>你的權利：查詢、更正、刪除</h2><p>依個資法第 3 條，你可以請求查詢、閱覽、製給複本、補充或更正、停止蒐集處理利用或刪除你的資料。請用你登記的 Email 寄信到 <a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a>，說明你要查詢或刪除，我們收到後會處理並回覆你。每封信件也都附有退訂方式。</p>
 <h2>不提供的影響</h2><p>Email 與同意為必要；若不提供，將無法寄送清單。</p>
+<h2>慢慢的新書信箱</h2><p>家長可自願填寫 Email，確認後只接收新繪本上架通知。免費閱讀、下載與團購許願都不需要訂閱。慢慢變有錢使用 Cloudflare 和 Resend 處理信箱、來源頁、同意時間與版本、投遞狀態及新書連結點擊紀錄，資料可能在境外處理。未確認連結一天後失效。為防止大量寄送，暫時記錄 IP 以限制申請頻率，每日清理。每封通知可退訂，退訂後停止寄送並保留必要的停寄紀錄。如需查詢、更正或刪除資料，請聯絡 slowrichnotes@gmail.com。</p>
 <h2>網站其他技術</h2><p>本網站使用 Google Fonts 載入字型。本網站使用 Google Analytics 4（GA4）與 Cookie 記錄匿名瀏覽與點擊事件，以改善網站內容，不收集個人姓名或信箱等識別資料。</p>
 <h2>聯絡方式</h2><p>慢慢變有錢｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></p>
-<p class="note">最後更新：2026 年 10 月</p>`)}));
+<p class="note">最後更新：2026 年 12 月</p>`)}));
 out.push(page({p:'disclaimer/',title:'免責聲明',desc:'慢慢變有錢的所有內容僅供教育參考，非投資建議。',body:prose('免責聲明','僅供教育參考，非投資建議。',`
 <ul><li>本網站、IG @slow.rich.notes 及《投資新手入門清單》的內容，僅供投資理財教育參考，不構成任何投資建議、要約或推薦。</li>
 <li>我們不推薦特定個股、ETF、基金或券商，也不提供買賣時機建議。</li>

@@ -1,0 +1,10 @@
+{
+ "name":"slowrich-story-letters",
+ "main":"worker.mjs",
+ "compatibility_date":"2026-07-01",
+ "workers_dev":false,
+ "routes":[{"pattern":"letters.slowrichnotes.com","custom_domain":true}],
+ "d1_databases":[{"binding":"DB","database_name":"story-letters","database_id":"REPLACE_WITH_D1_ID"}],
+ "triggers":{"crons":["17 18 * * *"]},
+ "vars":{"SITE":"https://slowrichnotes.com","BASE":"https://letters.slowrichnotes.com","TEST_TO":"slowrichnotes@gmail.com"}
+}
