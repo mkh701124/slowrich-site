@@ -4,7 +4,7 @@ AADC。僅新繪本通知，家長自願填 Email。書架、四本書及實體�
 
 ## 乾淨環境預覽
 
-Node 24，在本目錄執行 npm ci、node test.mjs 和 node preview.mjs。前往 http://127.0.0.1:8392/family/storybooks/#new-books 。使用 example.com 測試信箱，表單成功後點本機模擬信箱。/inbox 顯示最後一封，/sample 預覽新書，/example 預覽確認信。/admin 的本機金鑰為 preview，資料存記憶體，重啟清空，絕不真的寄信。preview.mjs 不可用於正式部署。
+Node 24，在本目錄執行 npm ci、node test.mjs 和 node preview.mjs。前往 http://127.0.0.1:8392/family/storybooks/#new-books 。使用 example.com 測試信箱，表單成功後點本機模擬信箱。/inbox 顯示最後一封，/sample 預覽新書，/example 預覽確認信。確認頁本機畫面：http://127.0.0.1:8392/family/storybooks/mailbox/confirm/?preview=ok 。其他狀態可用 preview=loading、already、expired、invalid、missing、network。/admin 的本機金鑰為 preview，資料存記憶體，重啟清空，絕不真的寄信。preview.mjs 不可用於正式部署。
 
 ## 正式環境啟用前
 

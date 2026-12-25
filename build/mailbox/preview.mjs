@@ -22,7 +22,24 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  http.createServer(async(req,res)=>{
  try{
  const url=new URL(req.url,env.BASE),path=url.pathname
- if(req.headers.host!=='127.0.0.1:8392')return res.writeHead(403).end()
+ if(!['127.0.0.1:8392','localhost:8392'].includes(req.headers.host))return res.writeHead(403).end()
+ if(path==='/mailbox-api'){
+  const action=url.searchParams.get('action')||'confirm'
+  const token=url.searchParams.get('token')||url.searchParams.get('key')||''
+  const okToken='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'+'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+  const alreadyToken='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'+'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
+  const expiredToken='cccccccc-cccc-cccc-cccc-cccccccccccc'+'cccccccc-cccc-cccc-cccc-cccccccccccc'
+  const stopToken='dddddddd-dddd-dddd-dddd-dddddddddddd'+'dddddddd-dddd-dddd-dddd-dddddddddddd'
+  let payload={ok:false,status:'invalid',message:'連結無效'}
+  if(action==='health')payload={ok:true}
+  else if(!/^[a-f0-9-]{72}$/.test(token))payload={ok:false,status:'invalid',message:'連結無效'}
+  else if(action==='stop'&&token===stopToken)payload={ok:true,status:'stopped',message:'已停止'}
+  else if(action==='confirm'&&token===okToken)payload={ok:true,status:'confirmed',gift:true,message:'已確認'}
+  else if(action==='confirm'&&token===alreadyToken)payload={ok:true,status:'already',gift:true,message:'已確認過'}
+  else if(action==='confirm'&&token===expiredToken)payload={ok:false,status:'expired',message:'已過期'}
+  res.writeHead(200,{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store'})
+  return res.end(JSON.stringify(payload))
+ }
  if(path==='/inbox'||path==='/sample'||path==='/example'){
   res.setHeader('Content-Type','text/html;charset=utf-8')
   return res.end(path==='/inbox'?inbox.at(-1)?.html||'尚未寄信':letter(env,{confirmKey:'preview',stopKey:path==='/sample'?'preview':null},path==='/sample'?'preview':null).html)
