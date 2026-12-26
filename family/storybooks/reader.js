@@ -9,7 +9,7 @@
   const start=document.querySelector('[data-start]');
   const wide=matchMedia('(min-width:760px), (orientation:landscape) and (min-width:520px)');
   const key='slowrich.story.'+player.dataset.book;
-  let page=5,first=5,last=5;
+  let page=1,first=1,last=1;
   let started=false;
   function trackReading(){
     if(started)return;

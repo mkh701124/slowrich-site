@@ -168,7 +168,7 @@ function reader(b){
       <div class="paper-pages"></div>
       <div class="book-bar">
         <button class="prev" type="button">← 上一頁</button>
-        <input type="range" min="1" max="${text.length}" value="5" aria-label="閱讀進度">
+        <input type="range" min="1" max="${text.length}" value="1" aria-label="閱讀進度">
         <button class="next" type="button">下一頁 →</button>
       </div>
       <script type="application/json" class="page-text">${JSON.stringify(text).replace(/</g,'\\u003c')}</script>
@@ -273,7 +273,7 @@ module.exports=function({page,out,SITE_URL}){
     out.push(page({p,title:b?b.title:'兒童理財繪本圖書館｜3–6 歲零用錢與金錢教育・免費 PDF',
       desc:b?b.description:'適合 3–6 歲親子共讀的原創兒童理財繪本，從存錢、想要與需要、錢從哪裡來，到零用錢分配與紅包壓歲錢管理。提供線上閱讀、免費 PDF 下載及親子遊戲，陪孩子從故事中認識金錢。',
       image:'/'+pathFor(b||libraryShare)+'pages/p-01.jpg',noCta:true,cssVer:'12',jsonLd,
-      extraHead:`<link rel="stylesheet" href="/family/storybooks/mailbox/mail.css"><script defer src="/family/storybooks/mailbox/mail.js"></script><link rel="stylesheet" href="${b?'../':''}books.css?v=${!b||b.id==='three-pockets'?7:5}">${b?'<script defer src="../reader.js?v=2"></script>':''}`,
+      extraHead:`<link rel="stylesheet" href="/family/storybooks/mailbox/mail.css"><script defer src="/family/storybooks/mailbox/mail.js"></script><link rel="stylesheet" href="${b?'../':''}books.css?v=${!b||b.id==='three-pockets'?7:5}">${b?'<script defer src="../reader.js?v=3"></script>':''}`,
       body:b?detailBody(b):indexBody()}));
   }
 };
