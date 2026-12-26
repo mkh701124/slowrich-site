@@ -16,3 +16,5 @@
 .lw-card p{font-size:16px}
 .lw-card:hover h2{text-decoration:underline}
 .lw-nav a{background:#eaf0dd;color:#185540;font-size:16px}
+.lw-about .lw-about-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:0}
+.lw-about .lw-about-links .lw-play{margin:0}

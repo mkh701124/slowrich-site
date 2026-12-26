@@ -21,7 +21,7 @@ module.exports = function buildListen({page,out,articleLd,crumbLd,SITE_URL,esc})
     key, title:topics[key][1], path:base+topics[key][0]+'/', items:stories.filter(s=>s.topic===key)
   })).filter(g=>g.items.length)
   const home = '<a href="{R}family/listen/">兒童新聞故事</a>'
-  const about = '<div class="lw-about"><h2>誰陪孩子聽世界？</h2><p>我們是<a href="{R}about/">慢慢變有錢</a>。每天從世界各地挑三則孩子能想像、能和你聊的消息，核對原文、日期和數字，再用故事說給孩子聽。每篇都附上消息來源，方便你和孩子一起找答案。</p><a href="{R}family/storybooks/">去繪本圖書館挑一本 →</a></div>'
+  const about = '<div class="lw-about"><h2>誰陪孩子聽世界？</h2><p>「慢慢聽世界」是<a href="{R}about/">慢慢變有錢</a>做的每日兒童聲音新聞：五分鐘，聽見全世界。每天從世界各地挑三則孩子能想像、能聊的新聞，核對原文、日期和數字，做成國語與台語雙語聲音故事。第一則免費聽，適合早餐或睡前和孩子一起聽、一起找答案。</p><p class="lw-about-links"><a class="lw-play" href="https://listen.slowrichnotes.com/">免費聽慢慢聽世界 →</a><a href="{R}family/storybooks/">去繪本圖書館挑一本 →</a></p></div>'
   function emit(options) {
     out.push(page({...options,noCta:true,extraHead:'<link rel="stylesheet" href="/assets/listen.css">'.replace('/assets/', '../'.repeat(options.p.split('/').length-1)+'assets/'),
       body:'<div class="lw w">'+options.body+'</div>'}))
