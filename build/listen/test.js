@@ -1,0 +1,27 @@
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const read = file=>fs.readFileSync(file,'utf8')
+const map = read('sitemap.xml')
+const library = JSON.parse(read('assets/library.json'))
+const home = read('family/listen/index.html')
+assert.ok(read('family/index.html').includes('family/listen/'))
+for(const file of fs.readdirSync(__dirname).filter(f=>f.endsWith('.json'))){
+  const date = file.slice(0,10)
+  const stories = JSON.parse(read(__dirname+'/'+file))
+  assert.equal(stories.length,3)
+  stories.forEach((s,i)=>{
+    const path = 'family/listen/'+date+'-'+(i+1)+'/'
+    const url = 'https://slowrichnotes.com/'+path
+    const html = read(path+'index.html')
+    assert.ok(map.includes('<loc>'+url+'</loc>') && library.some(row=>row.path===path))
+    assert.ok(home.includes(path) && html.includes('rel="canonical" href="'+url+'"'))
+    assert.equal(html.match(/<h1[ >]/g).length,1)
+    assert.ok(html.includes('serviceWorker.register') && html.includes('date='+date+'&amp;story='+(i+1)))
+    const graph = JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+    assert.equal(graph[0].citation,s.source_url)
+    assert.equal(graph[1]['@type'],'BreadcrumbList')
+    assert.ok(fs.existsSync(new URL(graph[0].image).pathname.slice(1)))
+    assert.ok(html.includes('<aside>') && html.includes('og:description'))
+  })
+  console.log(date,'OK 3 stories')
+}

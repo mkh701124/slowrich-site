@@ -1,0 +1,18 @@
+.lw{padding-block:36px;color:#203e35;font-size:18px;line-height:1.9}
+.lw article,.lw-about{max-width:680px;margin:auto}
+.lw img{display:block;width:100%;height:auto;border-radius:18px}
+.lw h1{font-size:clamp(26px,4vw,39px);line-height:1.4;margin:12px 0 24px;text-wrap:balance}
+.lw h2{font-size:21px;line-height:1.5;margin:25px 0 6px}
+.lw p{margin:15px 0}
+.lw small{color:#855129;font-size:14px}
+.lw a{text-decoration:underline;text-underline-offset:4px}
+.lw aside,.lw-about{background:#eaf0dd;border-radius:18px;padding:20px;margin-block:28px}
+.lw aside h2,.lw-about h2{margin-top:0}
+.lw .lw-play,.lw-nav a{display:inline-block;background:#185540;color:white;padding:9px 18px;border-radius:30px;text-decoration:none;margin:0 12px 8px 0}
+.lw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px;margin-top:20px}
+.lw .lw-card{text-decoration:none;background:white;border:1px solid #dedccc;border-radius:18px;overflow:hidden}
+.lw-card div{padding:16px}
+.lw-card h2{margin-top:6px}
+.lw-card p{font-size:16px}
+.lw-card:hover h2{text-decoration:underline}
+.lw-nav a{background:#eaf0dd;color:#185540;font-size:16px}

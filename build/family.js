@@ -88,6 +88,7 @@ function addFamily(ctx) {
       <a class="collection" href="{R}family/storybooks/">打開繪本館 →</a>
       <a href="{R}family/storybooks/snowball/buy/">《小雪球》實體書團購 →</a>
       <a href="{R}family/money-picture-books/">按年齡挑 6 本好書</a>
+      <a href="{R}family/listen/">慢慢聽世界・讀兒童新聞故事 →</a>
     </div>
   </div>
 </aside>
