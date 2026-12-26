@@ -25,3 +25,8 @@ for(const file of fs.readdirSync(__dirname).filter(f=>f.endsWith('.json'))){
   })
   console.log(date,'OK 3 stories')
 }
+const front = read('index.html')
+assert.equal((front.match(/href="\.\/family\/listen\/\d{4}-\d\d-\d\d-[123]\//g)||[]).length,3)
+assert.ok(front.includes('親子專區') && front.includes('今天，和孩子聊什麼？'))
+assert.ok(read('family/storybooks/index.html').includes('和慢慢一起聽世界'))
+assert.ok(home.includes('location.replace(card.href)'))

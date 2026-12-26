@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const LANDING_DESC = '從理財繪本、著色本到零用錢記帳表，陪孩子認識錢。家長也能查開戶流程、試算教育金。';
+const LANDING_DESC = '和孩子聽世界、讀繪本，從生活裡學理財。這裡也有免費學習單、開戶指南和教育金試算。';
 const GUIDE_TITLE = '幫小孩開證券戶，爸媽先準備這 5 樣';
 const GUIDE_DESC = '幫小孩開證券戶，法定代理人要準備哪些證件、印章和小孩名下的交割戶？這篇用 5 樣清單和 4 個步驟說明誰要到場、能不能線上開，以及贈與稅、股利合併申報要注意什麼。不推薦任何券商。';
 const CALC_TITLE = '每月存多少，存到 18 歲有多少';
@@ -39,7 +39,7 @@ const ETF_SOURCES = [
 ];
 
 function learnCard() {
-  return `<a class="card" href="{R}family/etf-types/"><small>親子理財</small><br><b>${ETF_TITLE}</b><p>${ETF_DESC}</p><span class="more">閱讀 →</span></a>`;
+  return `<a class="card" href="{R}family/etf-types/"><small>親子專區</small><br><b>${ETF_TITLE}</b><p>${ETF_DESC}</p><span class="more">閱讀 →</span></a>`;
 }
 
 function sourceItem(href, label, note) {
@@ -48,7 +48,7 @@ function sourceItem(href, label, note) {
 }
 
 function crumb(tail) {
-  return `<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}family/">親子理財</a> › ${tail}</div>`;
+  return `<div class="crumb"><a href="{R}">首頁</a> › <a href="{R}family/">親子專區</a> › ${tail}</div>`;
 }
 
 function addFamily(ctx) {
@@ -59,19 +59,27 @@ function addFamily(ctx) {
 
   out.push(page({
     p: 'family/',
-    title: '親子理財',
+    title: '親子專區',
     desc: LANDING_DESC,
     extraHead: '<link rel="stylesheet" href="reading.css?v=3">',
     cssVer: '10',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: '親子理財',
+      name: '親子專區',
       description: LANDING_DESC,
       url: SITE_URL + '/family/',
       inLanguage: 'zh-Hant-TW'
     },
-    body: head('親子理財', LANDING_DESC) + `
+    body: head('親子專區', LANDING_DESC) + `
+<nav class="w daily-links" aria-label="親子專區捷徑">
+<a href="https://listen.slowrichnotes.com/">慢慢聽世界</a>
+<a href="{R}family/listen/">兒童新聞故事</a>
+<a href="{R}family/storybooks/">理財繪本館</a>
+<a href="#worksheets">免費學習單</a>
+<a href="#finance">親子理財文章</a>
+<a href="{R}family/save-to-18/">教育金試算</a>
+</nav>
 <div class="w">
 <aside class="family-reading" aria-labelledby="reading-title">
   <div class="books">
@@ -88,19 +96,19 @@ function addFamily(ctx) {
       <a class="collection" href="{R}family/storybooks/">打開繪本館 →</a>
       <a href="{R}family/storybooks/snowball/buy/">《小雪球》實體書團購 →</a>
       <a href="{R}family/money-picture-books/">按年齡挑 6 本好書</a>
-      <a href="{R}family/listen/">慢慢聽世界・讀兒童新聞故事 →</a>
+
     </div>
   </div>
 </aside>
 </div>
 <section><div class="w">
 <div class="hello"><img class="portrait" src="{R}assets/portrait.svg" width="96" height="96" alt="慢慢"><p class="bubble">幫小孩存、幫小孩開戶，先把觀念和工具放在一起。</p></div>
-<h2>入門必看</h2>
+<h2 id="finance">入門必看</h2>
 <p class="sub">開戶清單和存股比較已經寫好。還沒寫完的只標即將推出，不放連結。</p>
 <div class="grid g3">
 <a class="card" href="{R}family/open-child-account/"><small>開戶</small><br><b>幫小孩開證券戶，爸媽先準備這 5 樣</b><p>法定代理人要準備哪些證件、印章和小孩名下的交割戶。不推薦任何券商。</p><span class="more">閱讀 →</span></a>
 <a class="card" href="{R}family/etf-types/"><small>存股</small><br><b>${ETF_TITLE}</b><p>先想清楚目標是成長還是現金流、配息要不要再投入，以及費用和成分。代號僅為舉例，非推薦。</p><span class="more">閱讀 →</span></a>
-<a class="card" href="{R}family/money-coloring-hongbao/"><small>紅包</small><br><b>紅包怎麼處理</b><p>親子理財著色練習本第二本。5 頁可列印著色頁，打開紅包數一數，分成花、存、分享三份，每一份怎麼用，最後寫進我的紅包計畫表。</p><span class="more">打開練習本 →</span></a>
+<a id="worksheets" class="card" href="{R}family/money-coloring-hongbao/"><small>紅包</small><br><b>紅包怎麼處理</b><p>親子理財著色練習本第二本。5 頁可列印著色頁，打開紅包數一數，分成花、存、分享三份，每一份怎麼用，最後寫進我的紅包計畫表。</p><span class="more">打開練習本 →</span></a>
 <a class="card" href="{R}family/money-coloring-earn/"><small>賺錢</small><br><b>錢從哪裡來</b><p>親子理財著色練習本第三本。5 頁可列印著色頁，爸爸媽媽工作賺錢，我幫忙也可以賺錢，錢不是變出來的，最後寫進我的工作表。</p><span class="more">打開練習本 →</span></a>
 <a class="card" href="{R}family/money-coloring-dino/"><small>恐龍</small><br><b>恐龍理財著色練習本：錢會長大</b><p>親子理財著色練習本第四本。5 頁可列印著色頁，暴龍把錢存起來，三角龍每天存一點，長頸龍等一等，劍龍挖到化石寶藏，最後寫下我的存錢目標。</p><span class="more">打開練習本 →</span></a>
 <a class="card" href="{R}family/money-ledger/"><small>記帳</small><br><b>兒童零用錢記帳表</b><p>免費可列印，A4 一頁。幫忙賺到的錢、拿到的零用錢，一週 7 行寫下來，大格子，3–5 歲也能用。</p><span class="more">打開記帳表 →</span></a>
@@ -143,7 +151,7 @@ function addFamily(ctx) {
       description: GUIDE_DESC,
       url: guideUrl,
       dateModified: dm(guideUrl),
-      crumbs: crumbLd('親子理財', SITE_URL + '/family/', GUIDE_TITLE, guideUrl)
+      crumbs: crumbLd('親子專區', SITE_URL + '/family/', GUIDE_TITLE, guideUrl)
     }),
     body: head(GUIDE_TITLE, GUIDE_DESC, crumb('開戶')) + `
 <div class="w narrow"><article class="prose">
@@ -197,8 +205,8 @@ function addFamily(ctx) {
 <li><a href="{R}learn/what-is-a-stock/"><span class="relcat">新手入門</span>股票到底是什麼？用一間飲料店看懂</a></li>
 <li><a href="{R}learn/what-is-etf/"><span class="relcat">新手入門</span>ETF 是什麼？一次看懂</a></li>
 <li><a href="{R}learn/dca-vs-lump-sum/"><span class="relcat">新手入門</span>定期定額 vs 單筆投入，新手該怎麼想？</a></li>
-<li><a href="{R}family/save-to-18/"><span class="relcat">親子理財</span>每月存多少，存到 18 歲有多少</a></li>
-<li><a href="{R}family/"><span class="relcat">親子理財</span>回親子理財</a></li>
+<li><a href="{R}family/save-to-18/"><span class="relcat">親子專區</span>每月存多少，存到 18 歲有多少</a></li>
+<li><a href="{R}family/"><span class="relcat">親子專區</span>回親子專區</a></li>
 </ul></nav></div></section>`
   }));
 
@@ -214,7 +222,7 @@ function addFamily(ctx) {
       description: ETF_DESC,
       url: etfUrl,
       dateModified: dm(etfUrl),
-      crumbs: crumbLd('親子理財', SITE_URL + '/family/', ETF_TITLE, etfUrl)
+      crumbs: crumbLd('親子專區', SITE_URL + '/family/', ETF_TITLE, etfUrl)
     }),
     body: head(ETF_TITLE, ETF_DESC, crumb('存股')) + `
 <div class="w narrow"><article class="prose">
@@ -229,10 +237,10 @@ ${ETF_SOURCES.map(([href, label, note]) => sourceItem(href, label, note)).join('
 </article></div>
 <section class="related-sec"><div class="w"><nav class="related-notes" aria-labelledby="family-etf-related"><h2 id="family-etf-related">接著可以看</h2><ul>
 <li><a href="{R}learn/what-is-etf/"><span class="relcat">新手入門</span>ETF 是什麼？一次看懂</a></li>
-<li><a href="{R}family/save-to-18/"><span class="relcat">親子理財</span>每月存多少，存到 18 歲有多少</a></li>
-<li><a href="{R}family/open-child-account/"><span class="relcat">親子理財</span>幫小孩開證券戶，爸媽先準備這 5 樣</a></li>
+<li><a href="{R}family/save-to-18/"><span class="relcat">親子專區</span>每月存多少，存到 18 歲有多少</a></li>
+<li><a href="{R}family/open-child-account/"><span class="relcat">親子專區</span>幫小孩開證券戶，爸媽先準備這 5 樣</a></li>
 <li><a href="{R}learn/compound-interest/"><span class="relcat">新手入門</span>複利：時間是新手最大的優勢</a></li>
-<li><a href="{R}family/"><span class="relcat">親子理財</span>回親子理財</a></li>
+<li><a href="{R}family/"><span class="relcat">親子專區</span>回親子專區</a></li>
 </ul></nav></div></section>`
   }));
 
@@ -245,7 +253,7 @@ ${ETF_SOURCES.map(([href, label, note]) => sourceItem(href, label, note)).join('
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'WebPage', name: CALC_TITLE, description: CALC_DESC, url: calcUrl, inLanguage: 'zh-Hant-TW', isPartOf: SITE_URL + '/family/' },
-        { '@type': 'BreadcrumbList', itemListElement: crumbLd('親子理財', SITE_URL + '/family/', CALC_TITLE, calcUrl).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }
+        { '@type': 'BreadcrumbList', itemListElement: crumbLd('親子專區', SITE_URL + '/family/', CALC_TITLE, calcUrl).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }
       ]
     },
     body: `<div class="pagehead calc-head"><div class="w narrow">${crumb('試算')}<h1>${CALC_TITLE}</h1><p>${CALC_DESC}</p></div></div>
@@ -339,8 +347,8 @@ ${ETF_SOURCES.map(([href, label, note]) => sourceItem(href, label, note)).join('
 <li><a href="{R}family/storybooks/"><span class="relcat">親子共讀</span>和孩子一起讀免費理財繪本</a></li>
 <li><a href="{R}learn/compound-interest/"><span class="relcat">新手入門</span>複利：時間是新手最大的優勢</a></li>
 <li><a href="{R}learn/dca-vs-lump-sum/"><span class="relcat">新手入門</span>定期定額 vs 單筆投入，新手該怎麼想？</a></li>
-<li><a href="{R}family/open-child-account/"><span class="relcat">親子理財</span>幫小孩開證券戶，爸媽先準備這 5 樣</a></li>
-<li><a href="{R}family/"><span class="relcat">親子理財</span>回親子理財</a></li>
+<li><a href="{R}family/open-child-account/"><span class="relcat">親子專區</span>幫小孩開證券戶，爸媽先準備這 5 樣</a></li>
+<li><a href="{R}family/"><span class="relcat">親子專區</span>回親子專區</a></li>
 <li><a href="{R}calculators/"><span class="relcat">試算工具</span>更多試算工具</a></li>
 </ul>
 <p class="sub">想先弄懂開戶流程，看〈<a href="{R}family/open-child-account/">幫小孩開證券戶，爸媽先準備這 5 樣</a>〉。</p>
@@ -360,7 +368,7 @@ module.exports.learnCard = learnCard;
 
 function verifyFamily(SITE_URL) {
   const pages = [
-    ['family/index.html', '親子理財｜慢慢變有錢', '親子理財', SITE_URL + '/family/'],
+    ['family/index.html', '親子專區｜慢慢變有錢', '親子專區', SITE_URL + '/family/'],
     ['family/open-child-account/index.html', GUIDE_TITLE + '｜慢慢變有錢', GUIDE_TITLE, SITE_URL + '/family/open-child-account/'],
     ['family/etf-types/index.html', ETF_TITLE + '｜慢慢變有錢', ETF_TITLE, SITE_URL + '/family/etf-types/'],
     ['family/save-to-18/index.html', CALC_TITLE + '｜慢慢變有錢', CALC_TITLE, SITE_URL + '/family/save-to-18/']
@@ -372,7 +380,7 @@ function verifyFamily(SITE_URL) {
     if (!html.includes('rel="canonical" href="' + canonical + '"')) throw new Error('canonical 不符：' + rel);
     if ((html.match(/class="warn"/g) || []).length !== 1) throw new Error('免責框不是一個：' + rel);
     if (html.split('僅供教育參考，非投資建議').length - 1 !== 2) throw new Error('免責句應為內文一次、頁尾一次：' + rel);
-    if (!html.includes('>親子理財</a>')) throw new Error('導覽沒有親子理財：' + rel);
+    if (!html.includes('>親子專區</a>')) throw new Error('導覽沒有親子專區：' + rel);
     if (!html.includes('>試算工具</a>')) throw new Error('導覽沒有試算工具：' + rel);
     if (html.includes('aria-current="page">試算工具</a>')) throw new Error('親子理財頁不該把試算工具標成目前頁：' + rel);
     if (rel === 'family/save-to-18/index.html' && !html.includes('href="../../calculators/"><span class="relcat">試算工具</span>更多試算工具</a>')) throw new Error('試算頁沒有連回試算工具：' + rel);
@@ -382,7 +390,7 @@ function verifyFamily(SITE_URL) {
   }
   verifyLearnListing();
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  if (!home.includes('>親子理財</a>')) throw new Error('首頁導覽沒有親子理財');
+  if (!home.includes('>親子專區</a>')) throw new Error('首頁導覽沒有親子專區');
   const latestStart = home.indexOf('<h2>最新筆記</h2>');
   const notesStart = home.indexOf('<h2>筆記</h2>');
   if (latestStart < 0 || notesStart < latestStart) throw new Error('首頁最新筆記區塊不見了');

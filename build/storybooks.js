@@ -150,7 +150,7 @@ const shelfFaq=[...common(),['第一次讀，該從哪本開始？','孩子好�
   ['過年紅包、壓歲錢也可以用這三個口袋來教嗎？','可以！《慢慢的三個口袋》雖然以日常金幣為故事起點，但背後的「花費、儲蓄、分享」三罐子理財法，非常適合用在 3–6 歲孩子的壓歲錢管理。家長可以下載書末的「紅包分配學習單」，陪孩子一起決定紅包要放進哪個口袋，不必一開始就規定平均分配，重點是讓孩子感覺「每一枚金幣都有自己的任務」。']
 ];
 const faqBlock=items=>`<section class="book-faq"><h2>家長常問的問題</h2>${items.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
-const crumbs=b=>`<nav class="story-crumb" aria-label="所在位置"><a href="{R}family/">親子理財</a>　/　${b?`<a href="{R}${library}">原創繪本圖書館</a>　/　第 ${b.no} 本`:'原創繪本圖書館'}</nav>`;
+const crumbs=b=>`<nav class="story-crumb" aria-label="所在位置"><a href="{R}family/">親子專區</a>　/　${b?`<a href="{R}${library}">原創繪本圖書館</a>　/　第 ${b.no} 本`:'原創繪本圖書館'}</nav>`;
 function reader(b){
   const text=require('./story-'+b.id+'.json').slice();
   if(text.length!==34)throw Error('Missing pages for '+b.id);
@@ -202,6 +202,12 @@ function indexBody(){
       <p>${b.summary}</p>
       <h4>${b.lesson}</h4><p>${b.together}</p>
       <span>線上讀《${b.name}》 →</span></a>`)).join('')}</div>
+    <aside class="family-invite">
+      <h2>今天的繪本讀完了嗎？</h2>
+      <p>慢慢每天還會帶回三個來自世界各地的新故事。有時候是動物，有時候是太空，有時候是你想也想不到的小發現。</p>
+      <a href="https://listen.slowrichnotes.com/">和慢慢一起聽世界 →</a>
+      <p><a href="{R}family/listen/">挑一篇兒童新聞來讀 →</a></p>
+    </aside>
     <div class="story-more"><a href="{R}family/money-picture-books/">按年齡挑書，看看另外 6 本兒童理財繪本推薦 →</a></div>
     <section id="new-books" data-mailbox="library"></section>
     ${faqBlock(shelfFaq)}

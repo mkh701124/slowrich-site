@@ -30,10 +30,17 @@ module.exports = function buildListen({page,out,articleLd,crumbLd,SITE_URL,esc})
     return `<img src="{R}${s.image.slice(1)}" alt="${esc(s.image_alt)}" width="${s.width}" height="${s.height}" ${lazy?'loading="lazy"':'fetchpriority="high"'}>`
   }
   function listing(path,title,desc,items,nav) {
-    const cards = items.map((s,i)=>`<a class="lw-card" href="{R}${s.path}">${cover(s,i>0)}<div><small>${s.date}　·　${topics[s.topic][1]}</small><h2>${esc(s.seo_title)}</h2><p>${esc(s.description)}</p></div></a>`).join('')
+    const cards = items.map((s,i)=>`<a class="lw-card" id="read-${s.date}-${s.index}" href="{R}${s.path}">${cover(s,i>0)}<div><small>${s.date}　·　${topics[s.topic][1]}</small><h2>${esc(s.seo_title)}</h2><p>${esc(s.description)}</p></div></a>`).join('')
+    const redirect = path===base ? `<script>
+      const requestedStory = location.hash.slice(1)
+      if (/^read-[0-9]{4}-[0-9]{2}-[0-9]{2}-[123]$/.test(requestedStory)) {
+        const card = document.getElementById(requestedStory)
+        if (card) location.replace(card.href)
+      }
+    </script>` : ''
     emit({p:path,title,desc,image:items[0].image,
       jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:SITE_URL+'/'+path,description:desc},
-      body:`<small>慢慢聽世界　／　五分鐘，聽見全世界</small><h1>${title}</h1><p>${desc}</p><div class="lw-nav">${nav}</div><div class="lw-grid">${cards}</div>${about}`})
+      body:`<small>慢慢聽世界　／　五分鐘，聽見全世界</small><h1>${title}</h1><p>${desc}</p><div class="lw-nav">${nav}</div><div class="lw-grid">${cards}</div>${redirect}${about}`})
   }
   const nav = groups.map(g=>`<a href="{R}${g.items.length>=3?g.path:g.items[0].path}">${g.title}</a>`).join('')
   listing(base,'兒童新聞故事','每天三個新發現，和孩子一起讀真實世界的小故事。挑一個好奇的問題，從這裡開始聊。',stories,nav)

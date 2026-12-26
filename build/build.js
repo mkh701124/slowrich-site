@@ -96,6 +96,7 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
   const canonTag=canonHref?`<link rel="canonical" href="${esc(canonHref)}">`:'';
   const ogUrlTag=ogHref?`<meta property="og:url" content="${esc(ogHref)}">`:'';
   const ld=jsonLd?`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g,'\\u003c')}</script>`:'';
+  if(['','family/','family/storybooks/'].includes(p))extraHead+=`<link rel="stylesheet" href="${R}assets/family-daily.css">`;
   const html=`<!doctype html><html lang="zh-Hant-TW"><head>${require("./analytics")}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">${robotsTag}${canonTag}${english.alternates(SITE_URL,p)}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}">${ogUrlTag}<meta property="og:image" content="${ogImage}"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}">
@@ -103,7 +104,7 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}-c3">${extraHead}${english.routes.includes(p)?'<link rel="stylesheet" href="'+R+'assets/language.css?v=1">':''}<link rel="stylesheet" href="${R}assets/interface.css?v=3"><link rel="stylesheet" href="${R}assets/journal.css?v=1"><script defer src="${R}assets/interface.js?v=1" data-path="${p}"></script>${ld}</head><body data-area="${p.split('/')[0]}">
 ${ui.header(R,p,english.language(R,p))}
 <main id="ui-main">${extraHead.includes('http-equiv="refresh"')?rel(body):ui.decorate({R,p,title,desc,robots,body:rel(body)})}${igCta}${rel(afterCta)}${noCta?'':cta(R)}</main>
-<footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子理財</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>`;
+<footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子專區</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>`;
   const dir=path.join(ROOT,p);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,p==='404/'?'../404.html':'index.html'),html);
   return p;
 }
@@ -145,6 +146,7 @@ function homeGoalSection(){
 </aside></div>
 <img src="{R}assets/manman.svg" width="600" height="411" fetchpriority="high" alt="戴圓眼鏡的慢慢在桌前記帳，旁邊的計算機顯示三千元">
 </div>
+${require("./listen/home")(esc)}
 <section id="home-start" class="w reading-route">
 <h2>新手閱讀路線 <i>Reading list</i></h2>
 <div class="route-list">

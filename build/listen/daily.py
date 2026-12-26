@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as tmp:
     header = (root/'family/index.html').read_text().split('<head>',1)[1].split('<!-- Google tag',1)[0]
     if 'serviceWorker.register' not in header or len(header)>1500:
         raise ValueError('請檢查親子首頁的 PWA 標記')
-    pages = [stage/'family/index.html',*(stage/'family/listen').rglob('index.html')]
+    pages = [stage/'index.html',stage/'family/storybooks/index.html',stage/'family/index.html',*(stage/'family/listen').rglob('index.html')]
     for page in pages:
         text = page.read_text()
         if 'serviceWorker.register' not in text:
