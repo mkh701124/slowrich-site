@@ -1,28 +1,31 @@
 """Import only public story fields from a reviewed episode."""
-import json, sys, subprocess, tempfile, re
+import json, sys, tempfile, re
 from pathlib import Path
 from datetime import date
 
 def convert_image(src, dest):
-    """Convert art PNG to JPEG (max 1200px, quality 82), same output as sips.
+    """Convert art PNG to the article JPEG.
 
-    Prefer Pillow (works on Linux and macOS); fall back to sips on macOS
-    when Pillow is unavailable. Verified 2026-12-27: Pillow output matches
-    sips output (PSNR 37-39 dB, same 1200px dimensions, visually identical)
-    on the 12/26 art, so daily publishing no longer needs a Mac.
+    Crop to the player-visible window first: rows [0.1484375*W, 0.9296875*W]
+    of the source (1024-wide art: rows 152-952; 1254-wide: rows 186-1166).
+    That band is verified 100% real picture; the stretched fill above and
+    below it shows as a blurry band on article pages, which display the
+    whole image (seen 2026-12-27 on the baboon story). Then fit within
+    1200px and save JPEG quality 82, 4:4:4. Pillow is required: sips cannot
+    express this crop, so a sips fallback would silently bring the blur back.
     """
     try:
         from PIL import Image
     except ImportError:
-        Image = None
-    if Image is not None:
-        im = Image.open(src).convert('RGB')
-        im.thumbnail((1200, 1200), Image.LANCZOS)
-        im.save(dest, 'JPEG', quality=82, subsampling=0)
-        return im.size
-    subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '82', '-Z', '1200', src, '--out', dest], check=True, stdout=subprocess.DEVNULL)
-    info = subprocess.check_output(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', dest], text=True)
-    return tuple(map(int, re.findall(r'pixel\w+: (\d+)', info)))
+        raise RuntimeError('文章圖裁切需要 Pillow，請 pip install Pillow 後再跑')
+    im = Image.open(src).convert('RGB')
+    w, h = im.size
+    top = int(0.1484375 * w)
+    bottom = min(int(0.9296875 * w), h)
+    im = im.crop((0, top, w, bottom))
+    im.thumbnail((1200, 1200), Image.LANCZOS)
+    im.save(dest, 'JPEG', quality=82, subsampling=0)
+    return im.size
 
 
 folder = Path(__file__).resolve().parent
