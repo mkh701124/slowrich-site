@@ -15,7 +15,7 @@
 
 topic 可沿用 story.topic，限動物、太空、海洋、自然、科學、世界、生活。問題與短答要獨立可讀。請核對插畫、答案與原始消息。可選 paragraphs 段落陣列與 summary 摘要，預設重用 news、knowledge 和短答。已刊故事勿調換順序。只有修正當期才重新匯入當期。
 
-在主站根目錄使用 Python 3、Node。圖片轉檔用 Pillow（Linux、macOS 皆可；未裝 Pillow 時才用 macOS 的 sips，輸出相同：寬 1200、JPEG 品質 82）。將下列路徑及日期換成當期版本。
+在主站根目錄使用 Python 3、Node。圖片轉檔用 Pillow（Linux、macOS 皆可；未裝 Pillow 時請 pip install Pillow，sips 無法表達裁切所以沒有備援）。轉檔時先裁成播放器看得到的橫幅範圍（寬 W 的圖取 rows 0.1484375×W 至 0.9296875×W），再縮到寬 1200、JPEG 品質 82——整張轉會把上下填充的模糊段也放進文章圖。將下列路徑及日期換成當期版本。
 
 ```sh
 python3 build/listen/daily.py ../manman-listen 2026-12-26
