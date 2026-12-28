@@ -39,3 +39,28 @@ for (const file of ['family/listen/index.html',...fs.readdirSync('family/listen'
 const nav = read('assets/interface.js')
 assert.ok(nav.includes("summary.textContent='親子專區'") && nav.includes("family.textContent='親子專區首頁'") && nav.includes("['listen/','兒童新聞故事']"), '導覽列親子專區選單不符')
 assert.ok(!nav.includes('親子理財'), '導覽列仍有親子理財')
+const taigi=read('family/listen/taigi/index.html')
+assert.ok(map.includes('/family/listen/taigi/')&&home.includes('family/listen/taigi/'))
+assert.ok(taigi.includes('也聽懂阿公阿嬤的話')&&taigi.includes('data-ask='))
+for(const file of fs.readdirSync(__dirname).filter(f=>/^\d{4}-.*\.json$/.test(f))){
+ const date=file.slice(0,10)
+ JSON.parse(read(__dirname+'/'+file)).forEach((s,i)=>{
+  const page=read('family/listen/'+date+'-'+(i+1)+'/index.html')
+  assert.ok(page.includes('&amp;lang=tw')&&page.includes('&amp;lang=zh'))
+  assert.equal(page.includes('AudioObject'),i===0&&date!=='2026-12-24')
+  assert.equal(page.includes('<audio '),i===0&&date!=='2026-12-24')
+  if(i)assert.ok(!page.includes('.mp3'))
+  if(s.taigi)assert.ok(s.taigi.length===3&&s.ask&&s.taigi.every(w=>page.includes('/su/'+w[3]+'/')))
+ })
+}
+assert.ok(taigi.includes('台語三代共聽計畫')&&taigi.includes('慢慢聽，慢慢講'))
+assert.ok(taigi.includes('data-tell=')&&taigi.includes('three-generations.jpg'))
+assert.ok(fs.existsSync('assets/listen/three-generations.jpg'))
+const faq=taigi.split('id="faq"')[1].split('</section>')[0]
+assert.equal((faq.match(/<summary>/g)||[]).length,7)
+assert.ok(faq.includes('href="#today"')&&faq.includes('href="#talk"')&&faq.includes('lang=tw&amp;mode=night'))
+assert.ok(!taigi.includes('FAQPage'))
+const newest=fs.readdirSync(__dirname).filter(n=>/^\d{4}-\d\d-\d\d\.json$/.test(n)).sort().at(-1).slice(0,10)
+assert.ok(faq.includes(newest+'-1/#words')&&faq.includes('date='+newest+'&amp;story=1&amp;lang=tw'))
+assert.ok(taigi.includes(newest.replaceAll('-','')+'-freeday-tw.mp3'))
+assert.ok(taigi.includes('rel="canonical" href="https://slowrichnotes.com/family/listen/taigi/"'))

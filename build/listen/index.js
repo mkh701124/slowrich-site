@@ -42,7 +42,8 @@ module.exports = function buildListen({page,out,articleLd,crumbLd,SITE_URL,esc})
       jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:SITE_URL+'/'+path,description:desc},
       body:`<small>慢慢聽世界　／　五分鐘，聽見全世界</small><h1>${title}</h1><p>${desc}</p><div class="lw-nav">${nav}</div><div class="lw-grid">${cards}</div>${redirect}${about}`})
   }
-  const nav = groups.map(g=>`<a href="{R}${g.items.length>=3?g.path:g.items[0].path}">${g.title}</a>`).join('')
+  const tw=require("./taigi")({stories,emit,cover,esc,home,base,SITE_URL})
+  const nav = tw.nav+groups.map(g=>`<a href="{R}${g.items.length>=3?g.path:g.items[0].path}">${g.title}</a>`).join('')
   listing(base,'兒童新聞故事','每天三個新發現，和孩子一起讀真實世界的小故事。挑一個好奇的問題，從這裡開始聊。',stories,nav)
   for (const g of groups.filter(g=>g.items.length>=3)) {
     listing(g.path,g.title+'｜兒童新聞故事','陪孩子讀懂'+g.title+'的新聞，從真實故事認識世界。',g.items,home)
@@ -64,8 +65,7 @@ module.exports = function buildListen({page,out,articleLd,crumbLd,SITE_URL,esc})
       ${s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')}
       <aside><h2>${esc(s.primary_keyword)}</h2>${esc(s.short_answer)}</aside>
       <h2>和孩子聊一聊</h2><p>${esc(s.question)}</p>
-      <a class="lw-play" href="https://listen.slowrichnotes.com/?date=${s.date}&amp;story=${s.index}">▶　聽慢慢說這個故事</a>
-      <small>${s.index===1?'免費試聽':'完整收聽需有體驗或會員資格'}</small>
+      ${tw.block(s,jsonLd["@graph"][0])}
       <p><small>繪本插畫示意　·　消息來源　<a href="${esc(s.source_url)}">${esc(s.source_name)} ↗</a></small></p>
       <h2>${matches.length?'你可能也好奇':'同一天的故事'}</h2><ul>${links}</ul>${about}</article>`
     emit({p:s.path,title:s.seo_title,desc:s.description,type:'article',image:s.image,jsonLd,body})

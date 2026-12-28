@@ -49,6 +49,15 @@ with tempfile.TemporaryDirectory(dir=folder) as tmp:
         record = {key:story[key] for key in ['title','question','source_url','source_name','published']}
         for key in ['topic','seo_title','primary_keyword','tags','short_answer','image_alt']:
             record[key] = web[key] if key in web else story[key]
+        words=web.get('taigi')
+        if not isinstance(words,list) or len(words)!=3 or any(
+            not isinstance(w,list) or len(w)!=4 or
+            not all(isinstance(t,str) and t.strip() for t in w[:3]) or
+            type(w[3]) is not int or w[3]<=0 for w in words) or len({w[3] for w in words})!=3:
+            raise ValueError(art+' 需三個已核音及查辭典的詞彙')
+        record['taigi']=words
+        record['tell']=web['tell'].strip()
+        record['ask']=web['ask'].strip()
         record['paragraphs'] = web.get('paragraphs',[story['news'],story['knowledge']])
         record['description'] = web.get('summary',record['short_answer'])
         if not re.match(r'^https://[^/]+/',record['source_url']) or not all(record.values()):
