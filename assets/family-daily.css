@@ -12,3 +12,6 @@
 .daily-row a{flex:0 0 84%}
 .daily-links{font-size:14px}
 }
+.seasonEntry{display:flex;align-items:center;gap:clamp(12px,3vw,32px);margin:20px auto;padding:12px;background:#fff3dc;border:1px solid #e9cf9c;border-radius:20px;color:#174e40;text-decoration:none;font-size:clamp(14px,2vw,17px);line-height:1.55}
+.seasonEntry img{width:34%;max-width:270px;object-fit:cover;height:clamp(115px,20vw,145px);border-radius:14px}
+.seasonEntry strong,.seasonEntry small{display:block}.seasonEntry small{color:#904821}.seasonEntry strong{font-size:clamp(18px,3vw,26px);margin:5px auto}

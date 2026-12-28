@@ -1,7 +1,7 @@
 module.exports=function taigi({stories,emit,cover,esc,home,base,SITE_URL}){
  const player='https://listen.slowrichnotes.com/'
  const url=s=>player+'?date='+s.date+'&amp;story='+s.index+'&amp;lang='
- const free=s=>player+(s.date==='2026-12-25'?'25':s.date.replaceAll('-','')+'-')+'freeday-tw.mp3'
+ const free=s=>s.date==='2026-12-24'?player+'day-tw.mp3#t=0,155.59':player+(s.date==='2026-12-25'?'25':s.date.replaceAll('-','')+'-')+'freeday-tw.mp3'
  const path=base+'taigi/'
  const nav='<a href="{R}'+path+'">台語故事線上聽</a>'
  const promo='讓孩子聽懂世界，也聽懂阿公阿嬤的話。'
@@ -25,6 +25,7 @@ module.exports=function taigi({stories,emit,cover,esc,home,base,SITE_URL}){
  const desc='每天三則兒童新聞故事，第一則國語、台語都免費。從早餐聊到睡前，聽一段台語，再問阿公阿嬤一個小時候的故事。'
  const schema=s=>({'@type':'AudioObject',name:s.title+'（台語版）',inLanguage:'nan-TW',contentUrl:free(s),encodingFormat:'audio/mpeg'})
  const collection=stories.filter(s=>s.index===1)
+ const shelf=require('./shelf')({collection,cover,esc,free,url})
  const vocab=new Map()
  for(const s of stories)for(const [w,r,z,id] of s.taigi||[])if(!vocab.has(id))vocab.set(id,`<a href="{R}${s.path}#words">${esc(w)} · ${esc(z)}</a>`)
  emit({p:path,title,desc,image:'/assets/listen/three-generations.jpg',jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:SITE_URL+'/'+path,description:desc,hasPart:[schema(latest)]},
@@ -33,17 +34,17 @@ module.exports=function taigi({stories,emit,cover,esc,home,base,SITE_URL}){
  <h1>慢慢聽，慢慢講</h1>
  <p>讓孩子聽懂世界，也聽懂阿公阿嬤的話。</p></div>
  <img class="tw-family" src="{R}assets/listen/three-generations.jpg" alt="慢慢和阿公阿嬤圍在收音機旁，分享剛聽到的故事" fetchpriority="high">
- <div id="today" class="tw-now"><div class="tw-feature">${cover(latest,true)}<div><small>台語故事線上聽　·　首則免費</small><h2>${esc(latest.title)}</h2></div></div>
- ${audio(latest,"metadata")}<div class="tw-switch"><a href="${url(latest)}zh">換國語聽</a><a href="${url(latest)}tw&amp;mode=night">☾ 台語睡前版</a></div></div></div>
+ <link rel="stylesheet" href="{R}assets/shelf.css">${shelf.hero}</div>
  <aside class="tw-talk" id="talk"><small>今年過年，帶一個故事回家</small>
  <h2>孩子說世界，阿公阿嬤說從前</h2>
  <details open><summary>今天，換我說給你聽</summary><p>「${esc(latest.tell||latest.title)}」</p>
  <b>再問問阿公阿嬤</b><p>「${esc(latest.ask||latest.question)}」</p>
  ${share(latest)}<p><a href="{R}${latest.path}#words">跟著故事學三個台語詞 →</a></p></details></aside>
- <h2>挑一則台語故事，一起聽</h2><div class="lw-grid">${collection.slice(0,6).map(s=>`<section class="lw-card">${cover(s,true)}<div><small>${s.date} · 免費</small><h3>${esc(s.title)}</h3><a class="lw-play" href="${url(s)}tw">▶ 聽台語</a><a href="{R}${s.path}">讀故事</a></div></section>`).join('')}</div>
+ <a class="tg-link" href="{R}${path}grandparents-conversation/"><span class="fan" aria-hidden="true"><img src="{R}assets/listen/chat-1.jpg" alt=""><img src="{R}assets/listen/taigi-entry.jpg" alt=""><img src="{R}assets/listen/chat-0.jpg" alt=""></span><span class="fanCopy"><small>✦　過年回家 · 30 張有聲台語卡　✦</small><strong>阿公阿嬤，我想問你！</strong><span>聽一句台語，聊一段小時候。</span><b>抽一張聊天卡　→</b></span></a>
+ ${shelf.list}
  ${vocab.size?'<h2>我們家的台語小詞庫</h2><p>挑一個詞，回到故事裡聽聽看。</p><div class="lw-nav">'+[...vocab.values()].slice(0,18).join('')+'</div>':''}
  <h2>讀讀這一期的三則故事</h2>
- <ul>${stories.slice(0,3).map(s=>`<li><a href="{R}${s.path}">${esc(s.seo_title)}</a></li>`).join('')}</ul>${faq}${script}`})
+ <ul>${stories.slice(0,3).map(s=>`<li><a href="{R}${s.path}">${esc(s.seo_title)}</a></li>`).join('')}</ul><div class="lw-nav"><a href="{R}${path}parents-dont-speak-taigi/">爸媽不會台語，怎麼陪孩子聽？</a></div>${faq}${script}`})
  function block(s,graph){
   const embedded=s.index===1&&s.date!=='2026-12-24'
   if(embedded)graph.audio=schema(s)
@@ -51,7 +52,7 @@ module.exports=function taigi({stories,emit,cover,esc,home,base,SITE_URL}){
   ${embedded?audio(s):''}<p><a class="lw-play" href="${url(s)}tw">聽台語版</a><a href="${url(s)}zh">聽國語版</a></p>
   <div id="words">${words(s)}</div>
 ${s.ask?'<aside class="tw-talk"><details open><summary>換我說給你聽</summary><p>'+esc(s.tell||s.title)+'</p><b>換你問阿公阿嬤</b><p>'+esc(s.ask)+'</p></details>'+(s.index===1?share(s)+script:'')+'</aside>':''}
-  <p>${nav}　·　${promo}</p>`
+  <aside><b>${promo}</b><p>${nav}　·　<a href="{R}${path}grandparents-conversation/">抽一張祖孫聊天卡 →</a></p></aside>`
  }
  return {nav,block}
 }

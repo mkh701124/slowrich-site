@@ -146,6 +146,7 @@ function homeGoalSection(){
 </aside></div>
 <img src="{R}assets/manman.svg" width="600" height="411" fetchpriority="high" alt="戴圓眼鏡的慢慢在桌前記帳，旁邊的計算機顯示三千元">
 </div>
+${process.env.TAIGI_NEW_YEAR!=='0'?'<div class="w"><a class="seasonEntry" href="{R}family/listen/taigi/grandparents-conversation/"><img src="{R}assets/listen/taigi-entry.jpg" alt=""><span><small>慢慢聽，慢慢講　✦　過年特別企劃</small><strong>今年過年，換孩子問，阿公阿嬤說。</strong>抽一張有聲台語聊天卡，回家聊聊 →</span></a></div>':''}
 ${require("./listen/home")(esc)}
 <section id="home-start" class="w reading-route">
 <h2>新手閱讀路線 <i>Reading list</i></h2>

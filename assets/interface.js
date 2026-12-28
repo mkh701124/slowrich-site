@@ -14,11 +14,11 @@
     family.replaceWith(group);
     family.textContent='親子專區首頁';
     links.append(family);
-    for(const [href,label] of [['listen/','兒童新聞故事'],['storybooks/','理財繪本'],['money-picture-books/','兒童繪本推薦'],['money-coloring/','理財著色本']]){
+    for(const [href,label] of [['listen/','兒童新聞故事'],['listen/taigi/','台語故事・祖孫聊天卡'],['storybooks/','理財繪本'],['money-picture-books/','兒童繪本推薦'],['money-coloring/','理財著色本']]){
       const a=document.createElement('a');
       a.href=new URL('family/'+href,root).href;
       a.textContent=label;
-      if(path==='family/'+href||(href==='listen/'&&path.startsWith('family/listen/')))a.setAttribute('aria-current','page');
+      if(path==='family/'+href||(href==='listen/'&&path.startsWith('family/listen/')&&!path.startsWith('family/listen/taigi/'))||(href==='listen/taigi/'&&path.startsWith('family/listen/taigi/')))a.setAttribute('aria-current','page');
       links.append(a);
     }
     group.append(summary,links);

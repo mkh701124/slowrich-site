@@ -5,7 +5,7 @@ const map = read('sitemap.xml')
 const library = JSON.parse(read('assets/library.json'))
 const home = read('family/listen/index.html')
 assert.ok(read('family/index.html').includes('family/listen/'))
-for(const file of fs.readdirSync(__dirname).filter(f=>f.endsWith('.json'))){
+for(const file of fs.readdirSync(__dirname).filter(f=>/^\d{4}-\d\d-\d\d\.json$/.test(f))){
   const date = file.slice(0,10)
   const stories = JSON.parse(read(__dirname+'/'+file))
   assert.equal(stories.length,3)
@@ -64,3 +64,29 @@ const newest=fs.readdirSync(__dirname).filter(n=>/^\d{4}-\d\d-\d\d\.json$/.test(
 assert.ok(faq.includes(newest+'-1/#words')&&faq.includes('date='+newest+'&amp;story=1&amp;lang=tw'))
 assert.ok(taigi.includes(newest.replaceAll('-','')+'-freeday-tw.mp3'))
 assert.ok(taigi.includes('rel="canonical" href="https://slowrichnotes.com/family/listen/taigi/"'))
+for(const slug of ['parents-dont-speak-taigi','grandparents-conversation']){
+ const route='family/listen/taigi/'+slug+'/'
+ const html=read(route+'index.html')
+ assert.ok(taigi.includes(route)&&map.includes(route)&&html.includes('taigi/#today'))
+ if(slug.startsWith('grand'))assert.equal(new Set(html.match(/data-id="[0-9]{2}"/g)).size,30)
+}
+
+const chatPath='family/listen/taigi/grandparents-conversation/'
+const deckHtml=read(chatPath+'index.html')
+const chatCards=[...deckHtml.matchAll(/<a href="\?card=(\d\d)" data-id="\1"[^>]+>/g)]
+assert.equal(chatCards.length,30)
+assert.equal(new Set(chatCards.map(([tag])=>tag.match(/data-scene="([^"]+)"/)[1])).size,30)
+assert.equal((deckHtml.match(/class="next-q"/g)||[]).length,30)
+assert.ok(read('assets/listen.css').includes('nan-Latn-TW'))
+for(const [tag,id] of chatCards){
+ const attr=k=>tag.match(new RegExp('data-'+k+'="([^"]*)"'))[1]
+ assert.ok(attr('alt')&&attr('ask'),id)
+ assert.ok(fs.existsSync(chatPath+attr('scene')),id)
+ {
+  assert.ok(attr('tw')&&attr('roman'),id)
+  for(const rate of ['normal','slow']){
+   assert.ok(attr(rate).endsWith('/v3/'+id+'-'+rate+'.mp3'))
+   assert.ok(fs.existsSync(chatPath+attr(rate)))
+  }
+ }
+}

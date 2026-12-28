@@ -13,3 +13,11 @@
 ## 首次上線與追蹤
 
 先發布播放器支援 lang、mode 的版本，確認公開音檔，再發布主站。確認專區與三篇均 200、可索引、各自 canonical、站內連結、主站 sitemap.xml、分享圖及手機播放。Search Console 用網址檢查確認 Google 可讀內容，送出主站 sitemap；主題頁有重要改動再要求索引。每週觀察「台語故事／臺語故事、免費線上聽、睡前、阿公阿嬤」曝光、點擊、CTR，對照實際試聽與分享操作。分享操作不等於成功轉傳或收聽。禁止傳送邀請碼、個資或聊天內容至分析服務。
+
+## 家長指南模板
+
+沿用 build/listen/guides.js 的 guide(slug,title,desc,content)，一頁回答一個問題，先給爸媽今晚能做的第一步，再以真實故事示範，最後回到專區 #today。發布前在 taigi.js 加入口並在 test.js 檢查連結與 sitemap。請 Grok 接續 learn-taigi-naturally（依年齡與作息比較共聽方式）和 free-taigi-resources（逐一實測，列來源、登入條件、免費範圍、查核日期）。避免重寫五分鐘流程。
+
+## 祖孫聊天卡試作
+
+聊天卡位於 family/listen/taigi/grandparents-conversation/。共用一個 canonical，?card=NN 用來分享指定題目。主問題、追問及已核定的台文和台羅由 guides.js 寫入靜態清單。保留 nan-Latn-TW 字型規則，驗看 o̍、a̍、i̍ 以及手機換行。每張圖對應 chat-scenes.js 的題號順序，需檢查人物手指、物品朝向及構圖。第 01、06、12 題使用 v3。待收 27 題另存並驗聽，確認後一併調整 samples、音檔路徑、試聽說明和測試。聊天卡的台羅輸入決定僅適用本企劃，不改每日新聞。未核定不發布。
