@@ -4,7 +4,7 @@ module.exports=({emit,base,esc})=>{
   const deck=slug==='grandparents-conversation'
   emit({p:base+'taigi/'+slug+'/',title:deck?'30 張台語聊天卡｜過年和阿公阿嬤聊什麼？':title,desc:deck?'過年返鄉，孩子跟阿公阿嬤聊什麼？從年菜、上學到童年遊戲，30 個祖孫聊天問題，每題都有一句追問。先聽 3 題台語正常版和慢速版，對照台文與台羅拼音。':desc,image:deck?'/assets/listen/cards/01.jpg':'/assets/listen/three-generations.jpg',body:`<article class="tg-guide"><a href="${hub}">慢慢聽，慢慢講　／　台語三代共聽計畫</a><h1>${esc(title)}</h1><p>${esc(desc)}</p>${content}<p><a class="lw-play" href="${hub}#today">聽今天的台語故事 →</a></p><small>每天第一則，台語和國語都能免費聽。</small></article>`})
  }
- guide('parents-dont-speak-taigi','爸媽不會講台語，怎麼教孩子？每天 5 分鐘，在家就能開始的親子共學方法','今晚，把「這個台語怎麼說？」留給阿嬤。你和孩子只要先找出一個，兩個人都想知道的詞。',`
+ guide('parents-dont-speak-taigi','爸媽台語不太輪轉，也能陪孩子一起聽嗎？','今晚，把「這個台語怎麼說？」留給阿嬤。你和孩子只要先找出一個，兩個人都想知道的詞。',`
  <aside class="tw-talk"><small>今晚就試試　·　早餐也可以</small><h2>你小時候，怎麼去上學？</h2><p>先和孩子看看那輛沒有方向盤的車。問他「如果明天它來接你，你想坐哪裡？」讓他先說自己的答案。</p><a href="{R}family/listen/2026-12-28-1/">看圖，聽聽這輛車的故事 →</a></aside>
  <h2>第 1 分鐘，先讓孩子看懂</h2><p>指著圖找找誰在開車。如果孩子一臉疑惑，先播一小段國語，聽到他能接著說下去就好。</p>
  <h2>接下來 2 分鐘，換台語找聲音</h2><p>換成台語，請孩子當小偵探。聽到像「車」的聲音就握住想像中的方向盤。大人也可以猜錯，再一起倒回去聽。</p>
@@ -45,5 +45,5 @@ module.exports=({emit,base,esc})=>{
  <div class="tg-controls"><button id="prev">← 上一張</button><button id="share">分享這張 ↗</button></div><small id="msg" role="status"></small></section>
  <p>過年回家，孩子不知道跟阿公阿嬤聊什麼？先挑一張，一起看圖。阿嬤說「走路去上學」時，孩子可以接著問「下雨的時候，誰陪你走？」</p>
  <section class="tw-faq card-list"><h2>自己挑一題</h2><p>想先跟著念？試聽 <a href="?card=01">過年吃什麼</a>、<a href="?card=06">怎麼去上學</a>、<a href="?card=12">夏天吃什麼冰</a>。</p>${list}</section>
- <p><a href="${hub}parents-dont-speak-taigi/">爸媽不會台語？試試五分鐘共聽 →</a></p><script defer src="{R}assets/taigi-pick.js?v=cards6"></script>`)
+ <p><a href="${hub}parents-dont-speak-taigi/">爸媽台語不太輪轉，也能陪孩子一起聽嗎？ →</a></p><script defer src="{R}assets/taigi-pick.js?v=cards6"></script>`)
 }

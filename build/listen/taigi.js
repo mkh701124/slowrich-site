@@ -44,7 +44,7 @@ module.exports=function taigi({stories,emit,cover,esc,home,base,SITE_URL}){
  ${shelf.list}
  ${vocab.size?'<h2>我們家的台語小詞庫</h2><p>挑一個詞，回到故事裡聽聽看。</p><div class="lw-nav">'+[...vocab.values()].slice(0,18).join('')+'</div>':''}
  <h2>讀讀這一期的三則故事</h2>
- <ul>${stories.slice(0,3).map(s=>`<li><a href="{R}${s.path}">${esc(s.seo_title)}</a></li>`).join('')}</ul><div class="lw-nav"><a href="{R}${path}parents-dont-speak-taigi/">爸媽不會台語，怎麼陪孩子聽？</a></div>${faq}${script}`})
+ <ul>${stories.slice(0,3).map(s=>`<li><a href="{R}${s.path}">${esc(s.seo_title)}</a></li>`).join('')}</ul><div class="lw-nav"><a href="{R}${path}parents-dont-speak-taigi/">爸媽台語不太輪轉，也能陪孩子一起聽嗎？</a></div>${faq}${script}`})
  function block(s,graph){
   const embedded=s.index===1&&s.date!=='2026-12-24'
   if(embedded)graph.audio=schema(s)
