@@ -34,13 +34,14 @@ module.exports=function taigi({stories,emit,cover,esc,home,base,SITE_URL}){
  <h1>慢慢聽，慢慢講</h1>
  <p>讓孩子聽懂世界，也聽懂阿公阿嬤的話。</p></div>
  <img class="tw-family" src="{R}assets/listen/three-generations.jpg" alt="慢慢和阿公阿嬤圍在收音機旁，分享剛聽到的故事" fetchpriority="high">
- <link rel="stylesheet" href="{R}assets/shelf.css">${shelf.hero}</div>
- <aside class="tw-talk" id="talk"><small>今年過年，帶一個故事回家</small>
- <h2>孩子說世界，阿公阿嬤說從前</h2>
- <details open><summary>今天，換我說給你聽</summary><p>「${esc(latest.tell||latest.title)}」</p>
- <b>再問問阿公阿嬤</b><p>「${esc(latest.ask||latest.question)}」</p>
- ${share(latest)}<p><a href="{R}${latest.path}#words">跟著故事學三個台語詞 →</a></p></details></aside>
+ <link rel="stylesheet" href="{R}assets/shelf.css?v=duo">
  <a class="tg-link" href="{R}${path}grandparents-conversation/"><span class="fan" aria-hidden="true"><img src="{R}assets/listen/chat-1.jpg" alt=""><img src="{R}assets/listen/taigi-entry.jpg" alt=""><img src="{R}assets/listen/chat-0.jpg" alt=""></span><span class="fanCopy"><small>✦　過年回家 · 30 張有聲台語卡　✦</small><strong>阿公阿嬤，我想問你！</strong><span>聽一句台語，聊一段小時候。</span><b>抽一張聊天卡　→</b></span></a>
+ </div>
+ <div class="dailyPair">${shelf.hero}
+ <aside class="tw-talk" id="talk"><h2>聽完了，換我們聊聊</h2>
+ <div class="say"><i aria-hidden="true"></i><div><small>慢慢想告訴阿公阿嬤</small><p>${esc(latest.tell||latest.title)}</p></div></div>
+ <div class="say ask"><i aria-hidden="true"></i><div><small>換我問問阿公阿嬤</small><p>${esc(latest.ask||latest.question)}</p></div></div>
+ ${share(latest)}<a href="{R}${latest.path}#words">跟著故事學三個台語詞 →</a></aside></div>
  ${shelf.list}
  ${require("./reading").menu()}
  ${vocab.size?'<h2>我們家的台語小詞庫</h2><p>挑一個詞，回到故事裡聽聽看。</p><div class="lw-nav">'+[...vocab.values()].slice(0,18).join('')+'</div>':''}

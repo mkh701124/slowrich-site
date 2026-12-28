@@ -6,28 +6,43 @@ for(const c of cards){
  const el=q=>c.querySelector(q),a=el('audio'),play=el('.shelfPlay'),bar=el('.shelfProgress'),seek=el('input'),mark=el('.shelfPic span'),key='taigi-heard-'+c.dataset.date
  const limit=()=>Number(a.src.split('#t=0,')[1])||a.duration
  try{mark.hidden=!localStorage.getItem(key)}catch{}
+ const buttons=[play,el('.cnPlay'),el('.nightPlay')].filter(Boolean)
+ const sources=[a.src,a.dataset.cn,a.dataset.night]
+ const titles=['聽台語','聽國語','台語睡前版']
+ let choice=0,version=0
+ function labels(prefix){
+  buttons.forEach((button,i)=>{
+   const on=i===choice
+   button.textContent=(on&&prefix?prefix:i===2?'☾ ':'▶ ')+titles[i]
+   button.setAttribute('aria-pressed',String(on&&!a.paused))
+  })
+ }
  function finish(){
- a.pause();a.currentTime=0;bar.hidden=true;play.textContent='▶ 再聽一次'
- mark.hidden=false;try{localStorage.setItem(key,'1')}catch{}
+  a.pause();a.currentTime=0;bar.hidden=true;labels()
+  mark.hidden=false;try{localStorage.setItem(key,'1')}catch{}
  }
  function update(){
- const end=limit()
- if(!Number.isFinite(end))return
- if(a.currentTime>=end-.05&&a.currentTime>0){finish();return}
- seek.value=a.currentTime/end*100
- el('output').textContent=fmt(a.currentTime)+' / '+fmt(end)
+  const end=limit()
+  if(!Number.isFinite(end))return
+  if(el('em'))el('em').textContent=fmt(end)
+  if(a.currentTime>=end-.05&&a.currentTime>0){finish();return}
+  seek.value=a.currentTime/end*100
+  el('output').textContent=fmt(a.currentTime)+' / '+fmt(end)
  }
  a.ontimeupdate=a.onloadedmetadata=update
  a.onended=finish
  seek.oninput=()=>{if(Number.isFinite(limit()))a.currentTime=limit()*seek.value/100}
- a.onpause=()=>{if(!bar.hidden)play.textContent='▶ 繼續聽'}
- a.onplaying=()=>{play.textContent='Ⅱ 暫停';update()}
- el('.shelfPic').onclick=play.onclick=async()=>{
- if(!a.paused){a.pause();return}
- if(active&&active!==c){active.querySelector('audio').pause();active.querySelector('.shelfProgress').hidden=true;active.querySelector('.shelfPlay').textContent='▶ 繼續聽'}
- active=c;bar.hidden=false;play.textContent='載入中…'
- try{await a.play()}catch(e){if(e.name!=='AbortError'){play.textContent='▶ 重新播放';bar.hidden=true}}
- }
+ a.onpause=()=>{if(a.paused)labels()}
+ a.onplaying=()=>{labels('Ⅱ ');update()}
+ buttons.forEach((button,i)=>button.onclick=async()=>{
+  const request=++version
+  if(i===choice&&!a.paused){a.pause();return}
+  if(active&&active!==c){active.querySelector('audio').pause();active.querySelector('.shelfProgress').hidden=true}
+  if(i!==choice){a.pause();choice=i;a.src=sources[i];seek.value=0;el('output').textContent='';el('em').textContent=''}
+  active=c;bar.hidden=false;labels('… ')
+  try{await a.play()}catch(e){if(request===version&&e.name!=='AbortError'){labels();button.textContent='重試'+titles[i];bar.hidden=true}}
+ })
+ el('.shelfPic').onclick=()=>play.click()
 }
 const filters=document.querySelectorAll('.shelfFilters button')
 for(const b of filters)b.onclick=()=>{

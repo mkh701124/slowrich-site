@@ -38,3 +38,26 @@
 .fanCopy>span{font-size:15px}
 .lw .fanCopy b{color:white;background:#a54724;border-radius:40px;padding:10px 24px;line-height:1.5;font-size:16px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.lw .tg-link:hover .fan img:nth-child(2){transform:translateY(-6px) rotate(1deg)}}
+.lw .tw-hero .tg-link{margin:0;width:100%;box-sizing:border-box}
+.dailyPair{display:grid;gap:18px;margin-top:28px;align-items:center}
+@media(min-width:800px){.tw-hero .tg-link{grid-column:2;grid-row:1/3}.dailyPair{grid-template-columns:1fr 1fr;gap:28px}}
+.lw #today h2{font-size:21px;margin:0 0 12px}
+.lw .shelfHero{gap:10px;padding:12px}
+.shelfPic em{position:absolute;bottom:9px;right:9px;background:#18392ed9;color:#fff;border-radius:20px;font:600 13px/1.5 system-ui;padding:3px 10px}
+.shelfPic em:empty{display:none}
+.lw .shelfHero .shelfActions,.shelfLinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lw .shelfHero .shelfActions button{font:bold 16px/1.5 system-ui;border-radius:30px;padding:11px 0}
+.shelfHero .cnPlay{background:#e4edd9}
+.lw .shelfLinks{border-top:1px solid #eadfc6;padding-top:5px;gap:0}
+.lw .shelfLinks>*{font:600 15px/1.6 system-ui;text-align:center;color:#215546;text-decoration:none;padding:8px 0}
+.lw .shelfLinks a{border-left:1px solid #eadfc6}
+.shelfLinks [aria-pressed=true]{color:#8a451b}
+.lw #talk{margin:0;padding:20px 16px;border-radius:22px;text-align:center;background:#edf1df}
+.say{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:18px 0}
+.say i{flex:none;width:48px;height:48px;border-radius:50%;background:url(listen/three-generations.jpg) 50% 51%/340% auto;box-shadow:0 0 0 3px #fff}
+.ask{flex-direction:row-reverse;text-align:right}
+.ask i{background-position:93% 51%}
+.lw .say small{color:#645534;letter-spacing:.02em;font-size:13px}
+.lw .say p{margin:4px 0 0;padding:10px 14px;text-align:left;border-radius:0 16px 16px;background:#fffdf7;line-height:1.7;font-size:16px}
+.lw .ask p{border-radius:16px 0 16px 16px;background:#ffedc6}
+.lw #talk>a{display:block;font-size:14px}
