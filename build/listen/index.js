@@ -23,7 +23,7 @@ module.exports = function buildListen({page,out,articleLd,crumbLd,SITE_URL,esc})
   const home = '<a href="{R}family/listen/">兒童新聞故事</a>'
   const about = '<div class="lw-about"><h2>誰陪孩子聽世界？</h2><p>「慢慢聽世界」是<a href="{R}about/">慢慢變有錢</a>做的每日兒童聲音新聞：五分鐘，聽見全世界。每天從世界各地挑三則孩子能想像、能聊的新聞，核對原文、日期和數字，做成國語與台語雙語聲音故事。第一則免費聽，適合早餐或睡前和孩子一起聽、一起找答案。</p><p class="lw-about-links"><a class="lw-play" href="https://listen.slowrichnotes.com/">免費聽慢慢聽世界 →</a><a href="{R}family/storybooks/">去繪本圖書館挑一本 →</a></p></div>'
   function emit(options) {
-    out.push(page({...options,noCta:true,extraHead:'<link rel="stylesheet" href="/assets/listen.css?v=trial4'+(options.p.endsWith('grandparents-conversation/')?'-cards5':'')+'">'.replace('/assets/', '../'.repeat(options.p.split('/').length-1)+'assets/'),
+    out.push(page({...options,noCta:true,extraHead:'<link rel="stylesheet" href="/assets/listen.css?v=reading1'+(options.p.endsWith('grandparents-conversation/')?'-cards5':'')+'">'.replace('/assets/', '../'.repeat(options.p.split('/').length-1)+'assets/'),
       body:'<div class="lw w">'+options.body+'</div>'}))
   }
   function cover(s,lazy=false) {
@@ -42,6 +42,7 @@ module.exports = function buildListen({page,out,articleLd,crumbLd,SITE_URL,esc})
       jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:title,url:SITE_URL+'/'+path,description:desc},
       body:`<small>慢慢聽世界　／　五分鐘，聽見全世界</small><h1>${title}</h1><p>${desc}</p><div class="lw-nav">${nav}</div><div class="lw-grid">${cards}</div>${redirect}${about}`})
   }
+  require("./reading").build({emit,stories,SITE_URL})
   require("./guides")({emit,base,esc})
   const tw=require("./taigi")({stories,emit,cover,esc,home,base,SITE_URL})
   const nav = tw.nav+groups.map(g=>`<a href="{R}${g.items.length>=3?g.path:g.items[0].path}">${g.title}</a>`).join('')

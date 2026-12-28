@@ -42,9 +42,10 @@ module.exports=function taigi({stories,emit,cover,esc,home,base,SITE_URL}){
  ${share(latest)}<p><a href="{R}${latest.path}#words">跟著故事學三個台語詞 →</a></p></details></aside>
  <a class="tg-link" href="{R}${path}grandparents-conversation/"><span class="fan" aria-hidden="true"><img src="{R}assets/listen/chat-1.jpg" alt=""><img src="{R}assets/listen/taigi-entry.jpg" alt=""><img src="{R}assets/listen/chat-0.jpg" alt=""></span><span class="fanCopy"><small>✦　過年回家 · 30 張有聲台語卡　✦</small><strong>阿公阿嬤，我想問你！</strong><span>聽一句台語，聊一段小時候。</span><b>抽一張聊天卡　→</b></span></a>
  ${shelf.list}
+ ${require("./reading").menu()}
  ${vocab.size?'<h2>我們家的台語小詞庫</h2><p>挑一個詞，回到故事裡聽聽看。</p><div class="lw-nav">'+[...vocab.values()].slice(0,18).join('')+'</div>':''}
  <h2>讀讀這一期的三則故事</h2>
- <ul>${stories.slice(0,3).map(s=>`<li><a href="{R}${s.path}">${esc(s.seo_title)}</a></li>`).join('')}</ul><div class="lw-nav"><a href="{R}${path}parents-dont-speak-taigi/">爸媽台語不太輪轉，也能陪孩子一起聽嗎？</a></div>${faq}${script}`})
+ <ul>${stories.slice(0,3).map(s=>`<li><a href="{R}${s.path}">${esc(s.seo_title)}</a></li>`).join('')}</ul>${faq}${script}`})
  function block(s,graph){
   const embedded=s.index===1&&s.date!=='2026-12-24'
   if(embedded)graph.audio=schema(s)

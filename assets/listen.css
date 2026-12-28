@@ -40,8 +40,9 @@
 .lw .tw-talk h2{margin:2px 0 10px;font-size:clamp(18px,4.9vw,24px)}
 @media(min-width:800px){
  .tw-hero{grid-template-columns:1fr 1fr;column-gap:28px}
- .tw-family{grid-column:1;grid-row:1/3;height:100%!important;object-fit:cover}
- .tw-intro,.tw-now{grid-column:2}
+ .tw-family{grid-column:1;grid-row:2;align-self:start;aspect-ratio:2/1;object-fit:contain}
+ .tw-intro{grid-column:1;grid-row:1;align-self:end}
+ .tw-hero #today{grid-column:2;grid-row:1/3}
  .lw .tw-intro h1{font-size:38px}
 }
 .lw .tw-faq{margin:36px auto 60px;max-width:760px;padding:24px clamp(16px,4vw,32px);background:#fffdf6;border:1px solid #e9dac1;border-radius:24px}
@@ -67,3 +68,32 @@
 .tg-guide .card-list li{padding:.6rem 0}
 .tg-guide .card-list li small,.tg-guide .card-list li span{display:block;margin-top:.2em;color:#495d50;font-size:.95rem}
 .tg-guide .card-list li .next-q{color:#865328}
+.lw .readAlong,.lw .familyReads{max-width:720px;margin:24px auto 55px;color:#193f35}
+.lw .readAlong header{display:block;position:static;background:none;border:0;padding:24px 0 0;height:auto}
+.lw .readAlong h1{font-size:clamp(26px,5vw,37px);line-height:1.44;margin:8px 0 20px;text-wrap:balance}
+.lw .readAlong h2,.lw .familyReads h2{font-size:clamp(22px,4vw,27px);line-height:1.5;margin:36px 0 12px;scroll-margin-top:90px}
+.lw .readAlong h3{font-size:19px;margin:20px 0 4px;line-height:1.6}
+.lw .readAlong p{line-height:1.95;margin:9px 0 18px;color:#35463e;font-size:17px}
+.lw .readAlong img{width:100%;height:auto;display:block;margin:0;border-radius:20px}
+.lw .readAlong figure{margin:32px 0 20px}
+.lw .readAlong figcaption,.lw .readAlong small,.lw .familyReads small{font:600 14px/1.7 system-ui;color:#91512a}
+.lw .readAlong blockquote{margin:24px 0;padding:18px;border-left:4px solid #d9a45f;background:#fff1d8;font:600 19px/1.8 serif;border-radius:0 15px 15px 0}
+.lw .readDemo,.lw .pickResource{background:#edf0dd;border-radius:20px;padding:20px;margin:16px 0}
+.lw .readDemo h3,.lw .pickResource h3,.lw .familyReads h2{margin:4px 0 12px}
+.lw .readDemo div,.lw .readAlong nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lw .readAlong nav a,.lw .readDemo button{padding:10px 15px;border:0;border-radius:30px;color:white;background:#175544;font:600 15px/1.6 system-ui;text-decoration:none;cursor:pointer}
+.lw .readDemo button+button{background:#fffdf3;color:#175544}
+.lw .readAlong table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;table-layout:fixed}
+.readAlong th,.readAlong td{text-align:left;padding:10px 6px;border-bottom:1px solid #d8cfb7;overflow-wrap:anywhere}
+.readAlong th{background:#ebeeda}.readAlong th:last-child{width:46%}
+.lw .readAlong summary{cursor:pointer;padding:14px 0;font-weight:bold}
+.lw .readAlong details{border-bottom:1px solid #ded5c0}
+.lw .pickResource{background:#fffdf5;border:1px solid #e5d8bc}
+.lw .pickResource footer{background:none;color:#705943;font-size:14px;padding:10px 0 0;margin:0;border-top:1px dashed #dfd1b9}
+.lw .familyReads{padding-top:25px;border-top:1px solid #dfcfaa;scroll-margin-top:76px}
+.lw .familyReads>div{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.lw .familyReads a{display:block;background:#fffcf1;border-radius:17px;overflow:hidden;text-decoration:none;color:#174d3e;border:1px solid #eadbbe;box-shadow:0 3px #ecdfc4}
+.lw .familyReads img{width:100%;height:auto;margin:0;border-radius:0;display:block}
+.familyReads span{display:block;padding:14px}.familyReads strong{display:block;line-height:1.6;margin-top:4px}
+@media(max-width:540px){.lw .familyReads a{display:flex;align-items:center}.lw .familyReads img{width:32%;align-self:stretch;object-fit:cover}.familyReads span{padding:10px;font-size:15px}}
+.lw .readAlong h1{font-size:clamp(23px,6.3vw,37px);text-wrap:initial;word-break:keep-all;overflow-wrap:anywhere}
