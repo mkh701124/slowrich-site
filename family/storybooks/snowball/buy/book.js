@@ -258,7 +258,7 @@ hostForm.onsubmit=async e=>{
   }
   hostForm.reset();
   hostFeedback(localPreview?'測試完成，未送出合作登記。':'已收到合作登記！我們會透過你留下的方式聯絡你。',false);
- }catch{hostFeedback('無法確認是否送出，請用同一信箱重試，或來信 slowrichnotes@gmail.com。',true)}
+ }catch{hostFeedback('無法確認是否送出，請用同一信箱重試，或來信 hello@slowrichnotes.com。',true)}
  finally{sendingHost=false;hostSend.disabled=false;hostSend.textContent='送出合作登記';if(!$('#host').open){hostForm.reset();hostResult.hidden=true}}
 };
 

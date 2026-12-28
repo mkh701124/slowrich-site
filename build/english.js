@@ -76,7 +76,7 @@ function build({ROOT,SITE_URL:site,esc}){
   ${p?'':`<script defer src="${R}assets/save-to-18.js?v=en1"></script><script defer src="${R}assets/en-calculator.js?v=2"></script>`}</head>
   <body><header class="top"><div class="w en-nav"><a class="logo" href="${E}">${brand}<span>.</span></a><nav aria-label="Main"><a href="${E}learn/">Guides</a><a href="${E}#calculator">Calculator</a><a class="lang-link" href="${R}${originals.includes(p)?'':p}" hreflang="zh-Hant" lang="zh-Hant">${originals.includes(p)?'中文首頁':'中文'}</a></nav></div></header>
   <main>${article||hero+collection+hub+(p?'':calculator)+cards}</main>
-  <footer><div class="w"><strong>Slow Rich Notes.</strong> Build wealth, one step at a time.<p>For educational purposes only. Investing involves risk, including loss of principal. This site does not provide personal investment advice.</p><a href="mailto:slowrichnotes@gmail.com">Contact</a> · <a href="${R}">Taiwan site (Traditional Chinese)</a></div></footer></body></html>`;
+  <footer><div class="w"><strong>Slow Rich Notes.</strong> Build wealth, one step at a time.<p>For educational purposes only. Investing involves risk, including loss of principal. This site does not provide personal investment advice.</p><a href="mailto:hello@slowrichnotes.com">Contact</a> · <a href="${R}">Taiwan site (Traditional Chinese)</a></div></footer></body></html>`;
   const dir=path.join(ROOT,'en',p);
   fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
  }

@@ -30,11 +30,11 @@ const copy={
  },
  stop:{
   loading:{title:'慢慢正在處理退訂…',lead:'請稍等一下，完成後就不會再收到新繪本通知。',status:'正在讀取退訂連結。'},
-  missing:{title:'這封退訂信少了連結資料',lead:'請重新打開通知信最下方的「取消訂閱」。',status:'也可以來信 slowrichnotes@gmail.com，請慢慢協助停寄。'},
+  missing:{title:'這封退訂信少了連結資料',lead:'請重新打開通知信最下方的「取消訂閱」。',status:'也可以來信 hello@slowrichnotes.com，請慢慢協助停寄。'},
   stopped:{title:'已停止新書通知',lead:'之後不會再寄新繪本通知。繪本仍可免費閱讀與下載。',status:'若之後想再收到新書信，可以回到圖書館重新申請。'},
   already_stopped:{title:'這個信箱先前已經退訂了',lead:'新繪本通知已經停止。繪本仍可免費閱讀與下載。',status:'若之後想再收到新書信，可以回到圖書館重新申請。'},
-  invalid:{title:'這個退訂連結無法使用',lead:'連結可能不完整或已失效。',status:'請來信 slowrichnotes@gmail.com，並附上要停寄的 Email，慢慢會協助處理。'},
-  network:{title:'目前無法完成退訂',lead:'網路不穩，或退訂服務暫時沒有回應。',status:'請稍後重新整理這一頁。也可以來信 slowrichnotes@gmail.com 請慢慢停寄。'}
+  invalid:{title:'這個退訂連結無法使用',lead:'連結可能不完整或已失效。',status:'請來信 hello@slowrichnotes.com，並附上要停寄的 Email，慢慢會協助處理。'},
+  network:{title:'目前無法完成退訂',lead:'網路不穩，或退訂服務暫時沒有回應。',status:'請稍後重新整理這一頁。也可以來信 hello@slowrichnotes.com 請慢慢停寄。'}
  }
 }
 

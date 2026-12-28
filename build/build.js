@@ -31,7 +31,7 @@ for(const t of G.terms){const asc=[t.name,...t.aliases].find(x=>/^[\x20-\x7e]+$/
 const T=Object.fromEntries(G.terms.map(t=>[t.id,t]));const C=Object.fromEntries(G.categories.map(c=>[c.id,c]));
 const cta=R=>`<section><div class="w"><div class="leadbox"><div><div class="tag l">免費下載</div><h2>《投資新手入門清單》</h2><p class="sub">開始投資前，你該知道的 10 件事，加上 12 個新手名詞小抄。留下 Email，清單寄到你的信箱。</p><a class="btn g" href="${R}lead/">免費領取 →</a></div><div class="prom"><div>✔ 開始投資前該知道的 10 件事</div><div>✔ 12 個新手名詞小抄</div><div>✔ 白話說明，零基礎也看得懂</div></div></div></div></section>`;
 const ORG_NAME='慢慢變有錢';
-const ORG_EMAIL='slowrichnotes@gmail.com';
+const ORG_EMAIL='hello@slowrichnotes.com';
 const ORG_LOGO=SITE_URL+'/assets/journal-zh.png';
 const IG_URL='https://www.instagram.com/slow.rich.notes/';
 // 文末「導回 IG」整塊是一個連結。筆記／入門可選 igUrl 或 instagramUrl（https）；沒填就用帳號首頁。
@@ -104,7 +104,7 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${R}assets/site.css?v=${cssVer}-c3">${extraHead}${english.routes.includes(p)?'<link rel="stylesheet" href="'+R+'assets/language.css?v=1">':''}<link rel="stylesheet" href="${R}assets/interface.css?v=3"><link rel="stylesheet" href="${R}assets/journal.css?v=1"><script defer src="${R}assets/interface.js?v=2" data-path="${p}"></script>${ld}</head><body data-area="${p.split('/')[0]}">
 ${ui.header(R,p,english.language(R,p))}
 <main id="ui-main">${extraHead.includes('http-equiv="refresh"')?rel(body):ui.decorate({R,p,title,desc,robots,body:rel(body)})}${igCta}${rel(afterCta)}${noCta?'':cta(R)}</main>
-<footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></div><div><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子專區</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>`;
+<footer><div class="w foot-grid"><div><b style="color:#fff">慢慢變有錢</b>｜IG <a href="https://www.instagram.com/slow.rich.notes/" rel="noopener">@slow.rich.notes</a>｜<a href="mailto:hello@slowrichnotes.com">hello@slowrichnotes.com</a></div><div><a href="${R}privacy/">隱私權政策</a>・<a href="${R}disclaimer/">免責聲明</a>・<a href="${R}family/">親子專區</a>・<a href="${R}calculators/">試算工具</a>・<a href="${R}tools/">慢慢推薦</a>・<a href="${R}about/">關於</a></div><div><span class="d">僅供教育參考，非投資建議</span>　© 2026 慢慢變有錢</div></div></footer></body></html>`;
   const dir=path.join(ROOT,p);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,p==='404/'?'../404.html':'index.html'),html);
   return p;
 }
@@ -365,18 +365,18 @@ out.push(page({p:'about/',title:'關於慢慢變有錢',desc:'慢慢變有錢是
 <h2>我們在做什麼</h2><p>「慢慢變有錢」是給投資新手的白話筆記，同步經營 IG <a href="https://www.instagram.com/slow.rich.notes/">@slow.rich.notes</a>。我們把常見的投資名詞和觀念翻成人話，幫你在花第一塊錢之前，先把基礎打好。</p>
 <h2>我們的原則</h2><ul><li>不報明牌、不帶單、不推薦特定個股、ETF 或券商。</li><li>只講觀念，用白話說明；文章裡的數字都會標明是「假設例子」。</li><li>提醒風險與成本：投資會漲也會跌，過去績效不代表未來。</li></ul>
 <h2>你可以從這裡開始</h2><ul><li><a href="{R}learn/">新手入門筆記</a>：從起步準備讀起。</li><li><a href="{R}notes/">筆記</a>：IG 圖文寫成短文。</li><li><a href="{R}terms/">股票新手翻譯器</a>：看不懂的名詞，查一下。</li><li><a href="{R}lead/">《投資新手入門清單》</a>：免費領取，跟著勾選。</li></ul>
-<h2>聯絡我們</h2><p>Email：<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a><br>IG：<a href="https://www.instagram.com/slow.rich.notes/">@slow.rich.notes</a></p>`)}));
+<h2>聯絡我們</h2><p>Email：<a href="mailto:hello@slowrichnotes.com">hello@slowrichnotes.com</a><br>IG：<a href="https://www.instagram.com/slow.rich.notes/">@slow.rich.notes</a></p>`)}));
 out.push(page({p:'privacy/',title:'隱私權政策',desc:'慢慢變有錢如何蒐集、使用與保存你的個人資料，以及如何查詢或刪除。',body:prose('隱私權政策','依《個人資料保護法》說明我們如何處理你的資料。',`
 <p>慢慢變有錢（以下稱「本單位」）重視你的個人資料。本政策說明你在本網站領取《投資新手入門清單》或《一人公司：下載員工清單》時，我們如何蒐集、處理與利用你的資料。</p>
 <h2>蒐集哪些資料</h2><ul><li>Email（必填）</li><li>稱呼（選填，不填不影響領取）</li><li>同意紀錄：同意時間、同意文字版本、來源頁面</li></ul>
 <h2>蒐集目的</h2><p>寄送《投資新手入門清單》或《一人公司：下載員工清單》、教育內容電子報與相關活動通知（行銷、消費者及客戶管理與服務）。我們不會出售你的資料，也不會提供給其他第三人。</p>
 <h2>如何儲存</h2><p>你送出的資料會儲存在本單位的 Google 試算表（Google Sheet），並透過 Google 服務寄送 Email。利用地區包含中華民國境內，以及 Google 雲端服務主機所在地區。利用對象為本單位及受託處理寄信、資料儲存之服務提供者。</p>
 <h2>利用期間</h2><p>自你同意起，至你退訂或要求刪除為止。</p>
-<h2>你的權利：查詢、更正、刪除</h2><p>依個資法第 3 條，你可以請求查詢、閱覽、製給複本、補充或更正、停止蒐集處理利用或刪除你的資料。請用你登記的 Email 寄信到 <a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a>，說明你要查詢或刪除，我們收到後會處理並回覆你。每封信件也都附有退訂方式。</p>
+<h2>你的權利：查詢、更正、刪除</h2><p>依個資法第 3 條，你可以請求查詢、閱覽、製給複本、補充或更正、停止蒐集處理利用或刪除你的資料。請用你登記的 Email 寄信到 <a href="mailto:hello@slowrichnotes.com">hello@slowrichnotes.com</a>，說明你要查詢或刪除，我們收到後會處理並回覆你。每封信件也都附有退訂方式。</p>
 <h2>不提供的影響</h2><p>Email 與同意為必要；若不提供，將無法寄送清單。</p>
-<h2>慢慢的新書信箱</h2><p>家長可自願填寫 Email，確認後只接收新繪本上架通知。免費閱讀、下載與團購許願都不需要訂閱。慢慢變有錢透過 Google 試算表與 Apps Script 保存信箱、來源頁、同意時間與版本、確認與退訂狀態及寄送紀錄，資料可能在境外處理。確認連結一天後失效，過期待確認資料會定期清除。每封通知可退訂，退訂後停止寄送並保留必要的停寄紀錄。如需查詢、更正或刪除資料，請聯絡 slowrichnotes@gmail.com。</p>
+<h2>慢慢的新書信箱</h2><p>家長可自願填寫 Email，確認後只接收新繪本上架通知。免費閱讀、下載與團購許願都不需要訂閱。慢慢變有錢透過 Google 試算表與 Apps Script 保存信箱、來源頁、同意時間與版本、確認與退訂狀態及寄送紀錄，資料可能在境外處理。確認連結一天後失效，過期待確認資料會定期清除。每封通知可退訂，退訂後停止寄送並保留必要的停寄紀錄。如需查詢、更正或刪除資料，請聯絡 hello@slowrichnotes.com。</p>
 <h2>網站其他技術</h2><p>本網站使用 Google Fonts 載入字型。本網站使用 Google Analytics 4（GA4）與 Cookie 記錄匿名瀏覽與點擊事件，以改善網站內容，不收集個人姓名或信箱等識別資料。</p>
-<h2>聯絡方式</h2><p>慢慢變有錢｜<a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a></p>
+<h2>聯絡方式</h2><p>慢慢變有錢｜<a href="mailto:hello@slowrichnotes.com">hello@slowrichnotes.com</a></p>
 <p class="note">最後更新：2026 年 12 月</p>`)}));
 out.push(page({p:'disclaimer/',title:'免責聲明',desc:'慢慢變有錢的所有內容僅供教育參考，非投資建議。',body:prose('免責聲明','僅供教育參考，非投資建議。',`
 <ul><li>本網站、IG @slow.rich.notes 及《投資新手入門清單》的內容，僅供投資理財教育參考，不構成任何投資建議、要約或推薦。</li>
@@ -385,7 +385,7 @@ out.push(page({p:'disclaimer/',title:'免責聲明',desc:'慢慢變有錢的所�
 <li>投資有風險，價格會漲也會跌，可能損失本金。過去績效不代表未來。</li>
 <li>名詞解釋為簡化說明，實際定義與規則請以主管機關、交易所、發行機構或券商的官方資料為準。</li>
 <li>做任何投資決定前，請依自己的財務狀況、目標與風險承受度自行評估，必要時諮詢合格專業人士。</li></ul>
-<p>如有內容錯誤，歡迎來信 <a href="mailto:slowrichnotes@gmail.com">slowrichnotes@gmail.com</a> 告訴我們。</p>`)}));
+<p>如有內容錯誤，歡迎來信 <a href="mailto:hello@slowrichnotes.com">hello@slowrichnotes.com</a> 告訴我們。</p>`)}));
 // TOOLS：新手理財課程推薦頁。網址維持 /tools/。試算工具在 /calculators/。
 {const card=(n,r,b)=>`<div class="card tl"><span class="ex-badge">範例</span><b>${n}</b><p>${r}</p><a class="btn g tbtn" href="#" aria-disabled="true" rel="sponsored nofollow" onclick="return false">${b}</a></div>`;
 const rc=(n,by,r,pr,st,u)=>`<div class="card tl"><b>${n}</b><small class="meta">${by}</small><p>${r}</p><div class="price"><b>${pr}</b> <small>價格以平台為準</small></div><small class="meta">${st}（資料以平台為準）</small><a class="btn g tlive" href="${u}" target="_blank" rel="sponsored nofollow noopener">看課程介紹 ↗</a></div>`;

@@ -74,7 +74,7 @@ function build(){
  <link rel="icon" href="/assets/favicon.svg">${['site','home','en','journal','vi'].map(x=>`<link rel="stylesheet" href="/assets/${x}.css?v=vi1">`).join('')}
  ${url===V?'<script defer src="/assets/save-to-18.js?v=vi1"></script>':''}<script defer src="/assets/vi.js"></script></head>
  <body><header class="top"><div class="w en-nav"><a href="/vi/" class="logo">Chậm mà giàu<span>.</span></a><nav aria-label="Điều hướng"><a href="${L}">Bài học</a><a href="${D}">Từ điển</a><a href="${C}">Lãi kép</a></nav><div class="langs"><a lang="zh-Hant" href="${zh||'/'}">${zh?'中文':'中文首頁'}</a><a lang="en" href="${en||'/en/'}">${en?'EN':'EN home'}</a><b>VI</b></div></div></header>
- <main>${body}</main><footer><div class="w"><strong>Chậm mà giàu · Slow Rich Notes</strong><p>Nội dung chỉ phục vụ mục đích học tập, không phải tư vấn đầu tư cá nhân. Đầu tư có rủi ro mất vốn.</p><a href="mailto:slowrichnotes@gmail.com">Liên hệ</a> · <a href="/vi/">Trang chủ</a></div></footer></body></html>`;
+ <main>${body}</main><footer><div class="w"><strong>Chậm mà giàu · Slow Rich Notes</strong><p>Nội dung chỉ phục vụ mục đích học tập, không phải tư vấn đầu tư cá nhân. Đầu tư có rủi ro mất vốn.</p><a href="mailto:hello@slowrichnotes.com">Liên hệ</a> · <a href="/vi/">Trang chủ</a></div></footer></body></html>`;
  const dir=path.join(root,url);
  fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
  for(const p of [en,zh].filter(Boolean)){

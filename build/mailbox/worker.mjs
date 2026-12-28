@@ -5,7 +5,7 @@ const ok=data=>Response.json(data??{ok:true})
 const bad=(status=400)=>new Response('請確認操作或稍後再試。',{status})
 const key=()=>crypto.randomUUID()
 async function send(env,to,mail,id){
- const payload={from:brand+' <story@slowrichnotes.com>',reply_to:'slowrichnotes@gmail.com',to:[to],...mail}
+ const payload={from:brand+' <story@slowrichnotes.com>',reply_to:'hello@slowrichnotes.com',to:[to],...mail}
  if(env.fakeSend)return env.fakeSend(payload)
  if(!env.RESEND_API_KEY)throw Error('Missing sender')
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':id},body:JSON.stringify(payload)})
