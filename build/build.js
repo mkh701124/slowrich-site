@@ -96,7 +96,7 @@ function page({p,title,desc,body,type='website',noCta=false,extraHead='',image='
   const canonTag=canonHref?`<link rel="canonical" href="${esc(canonHref)}">`:'';
   const ogUrlTag=ogHref?`<meta property="og:url" content="${esc(ogHref)}">`:'';
   const ld=jsonLd?`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g,'\\u003c')}</script>`:'';
-  if(['','family/','family/storybooks/'].includes(p))extraHead+=`<link rel="stylesheet" href="${R}assets/family-daily.css">`;
+  if(['','family/','family/storybooks/'].includes(p))extraHead+=`<link rel="stylesheet" href="${R}assets/family-daily.css?v=20261228">`;
   const html=`<!doctype html><html lang="zh-Hant-TW"><head>${require("./analytics")}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">${robotsTag}${canonTag}${english.alternates(SITE_URL,p)}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="慢慢變有錢"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}">${ogUrlTag}<meta property="og:image" content="${ogImage}"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}">
