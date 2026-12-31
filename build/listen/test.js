@@ -64,12 +64,24 @@ const newest=fs.readdirSync(__dirname).filter(n=>/^\d{4}-\d\d-\d\d\.json$/.test(
 assert.ok(faq.includes(newest+'-1/#words')&&faq.includes('date='+newest+'&amp;story=1&amp;lang=tw'))
 assert.ok(taigi.includes(newest.replaceAll('-','')+'-freeday-tw.mp3'))
 assert.ok(taigi.includes('rel="canonical" href="https://slowrichnotes.com/family/listen/taigi/"'))
-for(const slug of ['parents-dont-speak-taigi','grandparents-conversation']){
+for(const slug of ['parents-dont-speak-taigi','learn-taigi-naturally','free-taigi-resources','grandparents-conversation']){
  const route='family/listen/taigi/'+slug+'/'
  const html=read(route+'index.html')
  assert.ok(taigi.includes(route)&&map.includes(route)&&html.includes('taigi/#today'))
  if(slug.startsWith('grand'))assert.equal(new Set(html.match(/data-id="[0-9]{2}"/g)).size,30)
+ else{
+  assert.ok(html.includes('G-THWY4LWZ07')&&html.includes('BreadcrumbList')&&!html.includes('FAQPage')&&!html.includes('{#'))
+  assert.ok(html.includes('"dateModified":"2026-12-31"')&&map.includes('<loc>https://slowrichnotes.com/'+route+'</loc><lastmod>2026-12-31</lastmod>'))
+  assert.equal(html.match(/<h1[ >]/g).length,1)
+  for(const tag of html.match(/<a\b[^>]*href="https?:[^"]+"[^>]*>/g)||[])assert.ok(tag.includes('rel="noopener"'),tag)
+ }
 }
+assert.ok(fs.existsSync('assets/listen/covers/learn-taigi-naturally-cover.webp')&&fs.existsSync('assets/listen/covers/free-taigi-resources-cover.webp'))
+assert.ok(fs.existsSync('assets/listen/cards/06.jpg')&&fs.existsSync('assets/listen/cards/13.jpg')&&fs.existsSync('assets/listen/cards/08.jpg'))
+assert.ok(read('family/listen/taigi/parents-dont-speak-taigi/index.html').includes('assets/listen/cards/06.jpg')&&read('family/listen/taigi/parents-dont-speak-taigi/index.html').includes('聊天卡 06')&&read('family/listen/taigi/parents-dont-speak-taigi/index.html').includes('每天第一則免費'))
+assert.ok(read('family/listen/taigi/learn-taigi-naturally/index.html').includes('assets/listen/covers/learn-taigi-naturally-cover.webp')&&read('family/listen/taigi/learn-taigi-naturally/index.html').includes('聊天卡 13'))
+assert.ok(read('family/listen/taigi/free-taigi-resources/index.html').includes('assets/listen/covers/free-taigi-resources-cover.webp')&&read('family/listen/taigi/free-taigi-resources/index.html').includes('id="r0"')&&read('family/listen/taigi/free-taigi-resources/index.html').includes('id="r8"')&&read('family/listen/taigi/free-taigi-resources/index.html').includes('聊天卡 08')&&read('family/listen/taigi/free-taigi-resources/index.html').includes('保護級')&&!read('family/listen/taigi/free-taigi-resources/index.html').includes('睡前版的片頭比較輕柔'))
+assert.ok(taigi.includes('covers/learn-taigi-naturally-cover.webp')&&taigi.includes('covers/free-taigi-resources-cover.webp')&&taigi.includes('cards/06.jpg'))
 
 const chatPath='family/listen/taigi/grandparents-conversation/'
 const deckHtml=read(chatPath+'index.html')
